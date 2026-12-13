@@ -8,7 +8,7 @@ and the lab figures behind every grade.
 
 ## What you get
 
-- **Ranking** of 90 phones sold new in India in 2026, from ₹30,000 midrangers to ₹1.9 lakh flagships and foldables.
+- **Ranking** of 115 phones sold new in India in 2026, from ₹16,000 budget phones to ₹1.9 lakh flagships and foldables. Phones not sold in India (such as the Sony Xperia 1 VIII) are listed with grades but not ranked.
 - **Your own weights.** Move the sliders or pick a preset (Balanced, Camera first, Gaming, Value).
 - **Score vs price scatter** with an **efficient-frontier line** (no cheaper phone scores higher) and a **best-value zone**. Switch the vertical axis between Index, Camera, Performance and Display.
 - **Camera vs performance** scatter, with dot size showing price.
@@ -119,7 +119,7 @@ No dependencies. Needs Node 18 or later.
 ```
 
 Set a region to `null` when the phone isn't sold there. `status` is one of
-`listed`, `out_of_stock`, `unverified`, `preorder`, `launch_msrp` or `tracker_price`.
+`listed`, `out_of_stock`, `unverified`, `preorder`, `launch_price`, `launch_msrp` or `tracker_price`.
 
 Offer fields: `type` is `bank`, `exchange`, `student` or `coupon`. Give `amount` or
 `percent` (with an optional `cap`), and optionally `min_spend`, `storage_gb` (list of

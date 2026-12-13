@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": "2026.12.11b",
-  "updated": "2026-12-11",
+  "version": "2026.12.13",
+  "updated": "2026-12-13",
   "grade_scale": "0-10, higher is better",
   "regions": {
    "IN": {
@@ -8594,6 +8594,1646 @@
      }
     ]
    },
+   "scenarios": []
+  },
+  {
+   "id": "galaxy-a37",
+   "name": "Galaxy A37 5G",
+   "brand": "Samsung",
+   "grades": {
+    "camera": 6.8,
+    "display": 7.4,
+    "cpu": 3
+   },
+   "provisional": true,
+   "provisional_note": "No lab camera/display tests found; cpu estimated from Exynos 1480 (~3.3k GB6).",
+   "chipset": "Exynos 1480",
+   "india_launch": "2026-03",
+   "screen_in": 6.7,
+   "battery_mah": 5000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/samsung-galaxy-a37-5g-launched-in-india-key-specifications-price-availability",
+     "https://telecomtalk.info/samsung-galaxy-a37-5g-galaxy-a57-5g/1011168/",
+     "https://www.smartprix.com/mobiles/samsung-galaxy-a37-5g-ppd1shako18z",
+     "https://www.samsung.com/in/multistore/in_1001/galaxy-a37/buy/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 38990,
+     "ram_gb": 8,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://www.smartprix.com/mobiles/samsung-galaxy-a37-5g-ppd1shako18z",
+     "note": "Samsung raised prices in Nov 2026 to Rs 43,999 / 50,499 / 57,999 (TelecomTalk), yet street price on Amazon is lower (Rs 38,990, Smartprix 6 Nov). 256GB launch price conflicts (47,499 vs 47,999).",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 128,
+       "launch_price": 41999,
+       "price": 38990,
+       "site": "Amazon.in",
+       "url": "https://www.smartprix.com/mobiles/samsung-galaxy-a37-5g-ppd1shako18z",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 38990,
+         "url": "https://www.smartprix.com/mobiles/samsung-galaxy-a37-5g-ppd1shako18z",
+         "in_stock": true
+        }
+       ]
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 47499,
+       "price": 47499,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Samsung.com",
+      "bank": "select banks",
+      "card": "credit card",
+      "amount": 5500,
+      "note": "base variant. Samsung buy page shows 'starting Rs 31,653 incl. Rs 5,500 instant bank discount'; date of page not confirmed.",
+      "url": "https://www.samsung.com/in/multistore/in_1001/galaxy-a37/buy/"
+     },
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "Axis (Flipkart Axis card)",
+      "card": "credit card",
+      "amount": 2100,
+      "cap": 2100,
+      "note": "Undated deal report.",
+      "url": "https://www.timesbull.com/gadgets/samsung-galaxy-a37-5g-discount-gets-%E2%82%B95000-price-cut-on-flipkart-check-full-specs-749232.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "galaxy-m47",
+   "name": "Galaxy M47 5G",
+   "brand": "Samsung",
+   "grades": {
+    "camera": 6,
+    "display": 7.2,
+    "cpu": 2.6
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 6 Gen 3 (~2.9k GB6).",
+   "chipset": "Snapdragon 6 Gen 3",
+   "india_launch": "2026-06",
+   "screen_in": 6.7,
+   "battery_mah": 6000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.smartprix.com/bytes/samsung-galaxy-m47-launched-in-india-with-snapdragon-6-gen-3-6000-mah-battery/",
+     "https://gadgets.beebom.com/news/samsung-galaxy-m47-5g-launched-in-india-key-specifications-price-sale-date",
+     "https://www.smartprix.com/mobiles/samsung-galaxy-m47-5g-ppd18v3jftms"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 27799,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://www.smartprix.com/mobiles/samsung-galaxy-m47-5g-ppd18v3jftms",
+     "note": "Launched with Prime Day effective price Rs 22,999; Smartprix reported a big price rise soon after. One Amazon listing shows 8/256 at Rs 44,999 (likely seller markup). 6 OS upgrades. No current bank offer verified.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 25999,
+       "price": 27799,
+       "site": "Amazon.in",
+       "url": "https://www.smartprix.com/mobiles/samsung-galaxy-m47-5g-ppd18v3jftms",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 27799,
+         "url": "https://www.smartprix.com/mobiles/samsung-galaxy-m47-5g-ppd18v3jftms",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "redmi-note-17",
+   "name": "Redmi Note 17 5G",
+   "brand": "Redmi",
+   "grades": {
+    "camera": 5.5,
+    "display": 7.3,
+    "cpu": 2.1
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 4 Gen 4.",
+   "chipset": "Snapdragon 4 Gen 4",
+   "india_launch": "2026-08",
+   "screen_in": 6.9,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.digit.in/news/mobile-phones/redmi-note-17-5g-launched-in-india-with-8000-mah-battery-check-price-specs-discount-and-more.html",
+     "https://www.freepressjournal.in/tech/redmi-note-17-5g-with-8000mah-battery-launched-in-india-priced-starting-at-27999",
+     "https://gadgets.beebom.com/news/xiaomi-redmi-price-hike-india-note-17-pro-max-new-prices",
+     "https://www.91mobiles.com/hub/multiple-redmi-smartphones-receive-price-hike-rs-4000/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 27999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Nov 2026 Xiaomi price hike: base now Rs 30,999 (from 27,999) per Beebom/91mobiles. Launch prices conflict between sources (MRP 27,999 vs intro 24,999). No current store listing verified.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 27999,
+       "price": 27999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Amazon.in / mi.com",
+      "bank": "select banks",
+      "card": "credit card",
+      "amount": 3000,
+      "note": "Launch offer (Aug 2026); not confirmed as still live.",
+      "url": "https://www.digit.in/news/mobile-phones/redmi-note-17-5g-launched-in-india-with-8000-mah-battery-check-price-specs-discount-and-more.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "poco-x8",
+   "name": "POCO X8 5G",
+   "brand": "POCO",
+   "grades": {
+    "camera": 6,
+    "display": 7.8,
+    "cpu": 2.6
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 6s Gen 4. 1.5K 120Hz AMOLED, IP69K.",
+   "chipset": "Snapdragon 6s Gen 4",
+   "india_launch": "2026-09",
+   "screen_in": 6.83,
+   "battery_mah": 9000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/poco-x8-5g-launched-in-india-key-specs-price-sale-date",
+     "https://www.fonearena.com/blog/491534/poco-x8-price-india-specifications.html",
+     "https://www.cashify.in/news/poco-x8-flipkart-sale-deal-gaming-picks-price-drops-to-rs-26599"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 29999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Flipkart exclusive. A price tracker showed Rs 27,799-27,999 street price in mid-Nov. Not included in reported POCO price hikes (those hit X8 Pro / Pro Max / M8).",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 29999,
+       "price": 29999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 35999,
+       "price": 35999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "coupon",
+      "site": "Flipkart",
+      "amount": 2000,
+      "note": "base variant. Sale deal brought effective price to Rs 26,599; undated, may have ended.",
+      "url": "https://www.cashify.in/news/poco-x8-flipkart-sale-deal-gaming-picks-price-drops-to-rs-26599"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "poco-m8-power",
+   "name": "POCO M8 Power",
+   "brand": "POCO",
+   "grades": {
+    "camera": 5.3,
+    "display": 7.3,
+    "cpu": 2.1
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 4 Gen 4.",
+   "chipset": "Snapdragon 4 Gen 4",
+   "india_launch": "2026-08",
+   "screen_in": 6.9,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.91mobiles.com/hub/poco-m8-power-launched-india-price-specifications/",
+     "https://www.digit.in/news/mobile-phones/poco-m8-power-launched-in-with-8000mah-battery-amoled-display-and-snapdragon-4-gen-4india-check-price-and-specs.html"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 24999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "6.9in FHD+ 120Hz AMOLED, IP65, 4 OS updates. Current listing not verified.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 24999,
+       "price": 24999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "select banks",
+      "card": "credit card",
+      "amount": 3000,
+      "note": "Launch offer; Digit later reported Rs 20,999 offer price for base.",
+      "url": "https://www.91mobiles.com/hub/poco-m8-power-launched-india-price-specifications/"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "realme-16",
+   "name": "realme 16 5G",
+   "brand": "realme",
+   "grades": {
+    "camera": 5.8,
+    "display": 7,
+    "cpu": 2
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Dimensity 6400.",
+   "chipset": "Dimensity 6400",
+   "india_launch": "2026-04",
+   "screen_in": 6.57,
+   "battery_mah": 7000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.91mobiles.com/hub/realme-16-launched-india-price-specifications/",
+     "https://www.freepressjournal.in/tech/realme-16-5g-price-in-india-rs-31999-specifications-launch-offers",
+     "https://www.91mobiles.com/hub/realme-16-pro-realme-16-realme-c83-5g-prices-hiked-india/",
+     "https://www.91mobiles.com/hub/realme-16-16t-price-hiked-india/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 31999,
+     "ram_gb": 8,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Several hikes (May, July, later) — base reported at Rs 33,999 after May and Rs 36,999 in a later report; current price unclear. Poor value vs rivals at current price.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 128,
+       "launch_price": 31999,
+       "price": 31999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 33999,
+       "price": 33999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "realme-16t",
+   "name": "realme 16T 5G",
+   "brand": "realme",
+   "grades": {
+    "camera": 5,
+    "display": 5.5,
+    "cpu": 1.8
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; HD+ 144Hz LCD; cpu estimated from Dimensity 6300.",
+   "chipset": "Dimensity 6300",
+   "india_launch": "2026-05",
+   "screen_in": 6.8,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.fonearena.com/blog/483387/realme-16t-price-india-specifications.html",
+     "https://www.smartprix.com/mobiles/realme-16t-5g-8gb-ram-256gb-ppd1khp8xyqu",
+     "https://www.91mobiles.com/hub/realme-16-16t-price-hiked-india/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 29999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Cut to Rs 25,999 on 1 July, then hiked again (one report: base Rs 32,999). IP69K. HD+ LCD — weak display for the price.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 29999,
+       "price": 29999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": null,
+       "price": 34199,
+       "site": "Smartprix lowest",
+       "url": "https://www.smartprix.com/mobiles/realme-16t-5g-8gb-ram-256gb-ppd1khp8xyqu",
+       "listed": [
+        {
+         "site": "Smartprix lowest",
+         "price": 34199,
+         "url": "https://www.smartprix.com/mobiles/realme-16t-5g-8gb-ram-256gb-ppd1khp8xyqu",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "realme-p4s",
+   "name": "realme P4s 5G",
+   "brand": "realme",
+   "grades": {
+    "camera": 6,
+    "display": 7.8,
+    "cpu": 2.7
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Dimensity 7400 class (~3k GB6). 1.5K 144Hz AMOLED, 50MP OIS.",
+   "chipset": "Dimensity 7400 Ultra (per Beebom; 91mobiles says 7400 Ultimate)",
+   "india_launch": "2026-08",
+   "screen_in": 6.78,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/realme-p4s-5g-launched-in-india-key-specs-price-sale-date",
+     "https://www.91mobiles.com/hub/realme-p4s-launched-india-price-specifications/",
+     "https://www.gizbot.com/deal-of-the-day/flipkart-big-billion-days-2026-big-offers-announced-across-entire-realme-p4-series-128951.html"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 34999,
+     "ram_gb": 8,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Battery 8,000mAh per Beebom headline. Current price not verified.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 128,
+       "launch_price": 34999,
+       "price": 34999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 37999,
+       "price": 37999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "select banks",
+      "card": "credit/debit",
+      "amount": 3000,
+      "note": "Big Billion Days (Oct); base shown at Rs 31,999 before bank offer. 12-month no-cost EMI.",
+      "url": "https://www.gizbot.com/deal-of-the-day/flipkart-big-billion-days-2026-big-offers-announced-across-entire-realme-p4-series-128951.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "realme-narzo-100x",
+   "name": "realme Narzo 100x 5G",
+   "brand": "realme",
+   "grades": {
+    "camera": 4.8,
+    "display": 5.5,
+    "cpu": 1.8
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Dimensity 6300. 144Hz LCD.",
+   "chipset": "Dimensity 6300",
+   "india_launch": "2026-07",
+   "screen_in": 6.8,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/realme-narzo-100x-5g-launched-in-india-key-specifications-price-sale-date",
+     "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 20998,
+     "ram_gb": 4,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices",
+     "note": "Amazon exclusive. No NFC. IP rating conflicts (IP65 vs IP69). Listing dates unclear.",
+     "variants": [
+      {
+       "ram_gb": 4,
+       "storage_gb": 128,
+       "launch_price": 20999,
+       "price": 20998,
+       "site": "Amazon.in",
+       "url": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 20998,
+         "url": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices",
+         "in_stock": true
+        }
+       ]
+      },
+      {
+       "ram_gb": 6,
+       "storage_gb": 256,
+       "launch_price": 24999,
+       "price": 27999,
+       "site": "Amazon.in",
+       "url": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 27999,
+         "url": "https://www.91mobiles.com/realme-narzo-100x-5g-price-in-india?ty=prices",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "vivo-t5x",
+   "name": "vivo T5x 5G",
+   "brand": "vivo",
+   "grades": {
+    "camera": 5.2,
+    "display": 6,
+    "cpu": 2.7
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; 120Hz LCD; cpu estimated from Dimensity 7400 (~3k GB6).",
+   "chipset": "Dimensity 7400 Turbo",
+   "india_launch": "2026-03",
+   "screen_in": 6.76,
+   "battery_mah": 7200,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/vivo-t5x-5g-launched-in-india-key-specs-price-availability",
+     "https://www.91mobiles.com/hub/vivo-t5x-iqoo-z11x-india-price-increased-rs-4000/",
+     "https://gadgets.beebom.com/news/vivo-t5x-iqoo-z11x-prices-in-india-hiked"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 18999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Several hikes; from 1 Sep 2026 MOP Rs 27,999 / 30,999 / 34,999. IP68/IP69. Rebadged iQOO Z11x. Poor value at current price.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 18999,
+       "price": 18999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 22999,
+       "price": 22999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "iqoo-z11x",
+   "name": "iQOO Z11x",
+   "brand": "iQOO",
+   "grades": {
+    "camera": 5.2,
+    "display": 6,
+    "cpu": 2.7
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; 120Hz LCD; cpu estimated from Dimensity 7400.",
+   "chipset": "Dimensity 7400 Turbo",
+   "india_launch": "2026-03",
+   "screen_in": 6.76,
+   "battery_mah": 7200,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.91mobiles.com/hub/iqoo-z11x-launched-in-india-price-specifications-sale/",
+     "https://www.91mobiles.com/hub/vivo-t5x-iqoo-z11x-india-price-increased-rs-4000/",
+     "https://www.gizmochina.com/?p=752233"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 18999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "From 1 Sep 2026: Rs 27,999 / 30,999 / 34,999 (Gizmochina shows 8/256 at 33,999).",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 18999,
+       "price": 18999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 22999,
+       "price": 22999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Amazon.in / iQOO eStore",
+      "bank": "Axis, SBI",
+      "card": "credit card",
+      "amount": 2000,
+      "cap": 2000,
+      "note": "Launch offer (Mar 2026); not confirmed live.",
+      "url": "https://www.91mobiles.com/hub/iqoo-z11x-launched-in-india-price-specifications-sale/"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "iqoo-z11xa",
+   "name": "iQOO Z11xa",
+   "brand": "iQOO",
+   "grades": {
+    "camera": 5,
+    "display": 6,
+    "cpu": 2.7
+   },
+   "provisional": true,
+   "provisional_note": "Same hardware as Z11x minus ultrawide; no lab tests.",
+   "chipset": "Dimensity 7400 Turbo",
+   "india_launch": "2026-09",
+   "screen_in": 6.76,
+   "battery_mah": 7200,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/iqoo-z11xa-launched-in-india-key-specs-price-sale-date",
+     "https://www.91mobiles.com/iqoo-z11xa-5g-price-in-india",
+     "https://www.smartprix.com/mobiles/iqoo-z11xa-5g-ppd1ptbld75o"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 28599,
+     "ram_gb": 8,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://www.91mobiles.com/iqoo-z11xa-5g-price-in-india",
+     "note": "No NFC, UFS 2.2, LCD.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 128,
+       "launch_price": 28999,
+       "price": 28599,
+       "site": "Flipkart",
+       "url": "https://www.91mobiles.com/iqoo-z11xa-5g-price-in-india",
+       "listed": [
+        {
+         "site": "Flipkart",
+         "price": 28599,
+         "url": "https://www.91mobiles.com/iqoo-z11xa-5g-price-in-india",
+         "in_stock": true
+        },
+        {
+         "site": "Amazon.in",
+         "price": 28856,
+         "url": "https://www.smartprix.com/mobiles/iqoo-z11xa-5g-ppd1ptbld75o",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "coupon",
+      "site": "Amazon.in",
+      "amount": 1500,
+      "note": "Launch coupon; 6-month no-cost EMI.",
+      "url": "https://www.91mobiles.com/hub/iqoo-z11xa-sale-india-price-specs-offers/"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "oppo-reno-15",
+   "name": "OPPO Reno15",
+   "brand": "OPPO",
+   "grades": {
+    "camera": 7,
+    "display": 7.6,
+    "cpu": 3.8
+   },
+   "provisional": true,
+   "provisional_note": "No lab camera/display tests found; cpu from Snapdragon 7 Gen 4 reference (4.2k -> 3.8).",
+   "chipset": "Snapdragon 7 Gen 4",
+   "india_launch": "2026-01",
+   "screen_in": null,
+   "battery_mah": 6500,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.gsmarena.com/oppo_reno15_reno15_pro_reno15_pro_mini_india_price_sale_date-news-71080.php",
+     "https://gadgets.beebom.com/mobile/oppo-reno15",
+     "https://telecomtalk.info/?p=1003341"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 47999,
+     "ram_gb": 8,
+     "storage_gb": 256,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://gadgets.beebom.com/mobile/oppo-reno15",
+     "note": "Above Rs 45k now. Beebom launch story mentioned an 8/128 at Rs 39,999 that other sources do not list. No current offers verified.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 45999,
+       "price": 47999,
+       "site": "Beebom lowest",
+       "url": "https://gadgets.beebom.com/mobile/oppo-reno15",
+       "listed": [
+        {
+         "site": "Beebom lowest",
+         "price": 47999,
+         "url": "https://gadgets.beebom.com/mobile/oppo-reno15",
+         "in_stock": true
+        }
+       ]
+      },
+      {
+       "ram_gb": 12,
+       "storage_gb": 512,
+       "launch_price": 53999,
+       "price": 53999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "oppo-reno-15c",
+   "name": "OPPO Reno15c",
+   "brand": "OPPO",
+   "grades": {
+    "camera": 6,
+    "display": 7,
+    "cpu": 2.6
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 6 Gen 1.",
+   "chipset": "Snapdragon 6 Gen 1",
+   "india_launch": "2026-02",
+   "screen_in": 6.57,
+   "battery_mah": 7000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno-15c/",
+     "https://www.smartprix.com/mobiles/oppo-reno-15c-ppd1n1wusuoy"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 40999,
+     "ram_gb": 8,
+     "storage_gb": 256,
+     "status": "out_of_stock",
+     "checked": "2026-12-13",
+     "source": "https://www.smartprix.com/mobiles/oppo-reno-15c-ppd1n1wusuoy",
+     "note": "Smartprix lists it out of stock at higher prices; old chip for the money. 50MP ultrawide selfie, 80W.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 34999,
+       "price": 40999,
+       "site": "Smartprix lowest",
+       "url": "https://www.smartprix.com/mobiles/oppo-reno-15c-ppd1n1wusuoy",
+       "listed": [
+        {
+         "site": "Smartprix lowest",
+         "price": 40999,
+         "url": "https://www.smartprix.com/mobiles/oppo-reno-15c-ppd1n1wusuoy",
+         "in_stock": false
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "oppo-f33-pro",
+   "name": "OPPO F33 Pro",
+   "brand": "OPPO",
+   "grades": {
+    "camera": 5.5,
+    "display": 6.8,
+    "cpu": 1.9
+   },
+   "geekbench6_multi": 2042,
+   "provisional": true,
+   "provisional_note": "cpu from measured GB6 2,042 (91mobiles); camera/display estimated.",
+   "chipset": "Dimensity 6360 Max",
+   "india_launch": "2026-04",
+   "screen_in": null,
+   "battery_mah": 7000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.91mobiles.com/oppo-f33-pro-price-in-india?ty=benchmark-scores",
+     "https://www.91mobiles.com/hub/oppo-f33-pro-launched-in-india-price-specifications-availability/",
+     "https://www.mysmartprice.com/mobile/oppo-f33-pro-msp620804",
+     "https://www.smartprix.com/mobiles/oppo-f33-pro-5g-8gb-ram-256gb-ppd1n7iiqz6b"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 33999,
+     "ram_gb": 8,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://www.mysmartprice.com/mobile/oppo-f33-pro-msp620804",
+     "note": "Launch prices conflict: 91mobiles lists 31,999/34,999/37,999 (mixing F33 and F33 Pro?) while Smartprix says F33 Pro starts at 37,999. Weak performance for price; IP66/68/69, 80W.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 128,
+       "launch_price": null,
+       "price": 33999,
+       "site": "Amazon.in",
+       "url": "https://www.mysmartprice.com/mobile/oppo-f33-pro-msp620804",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 33999,
+         "url": "https://www.mysmartprice.com/mobile/oppo-f33-pro-msp620804",
+         "in_stock": true
+        }
+       ]
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 37999,
+       "price": 43999,
+       "site": "Smartprix lowest",
+       "url": "https://www.smartprix.com/mobiles/oppo-f33-pro-5g-8gb-ram-256gb-ppd1n7iiqz6b",
+       "listed": [
+        {
+         "site": "Smartprix lowest",
+         "price": 43999,
+         "url": "https://www.smartprix.com/mobiles/oppo-f33-pro-5g-8gb-ram-256gb-ppd1n7iiqz6b",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "oppo-k14-plus",
+   "name": "OPPO K14 Plus",
+   "brand": "OPPO",
+   "grades": {
+    "camera": 5.8,
+    "display": 7.3,
+    "cpu": 2.4
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Dimensity 7360. 144Hz AMOLED, 50MP OIS.",
+   "chipset": "Dimensity 7360 Max",
+   "india_launch": "2026-10",
+   "screen_in": null,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.digit.in/news/mobile-phones/oppo-k14-plus-launched-in-india-price-specs-and-sale-date.html",
+     "https://gadgets.beebom.com/news/oppo-k14-plus-5g-launched-in-india-key-specs-price-sale-date",
+     "https://www.smartprix.com/mobiles/oppo-k14-plus-5g-8gb-ram-256gb-ppd1dzjcaar2"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 29999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": null,
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 29999,
+       "price": 29999,
+       "site": null,
+       "url": null,
+       "listed": []
+      },
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 35999,
+       "price": 35999,
+       "site": "Smartprix lowest",
+       "url": "https://www.smartprix.com/mobiles/oppo-k14-plus-5g-8gb-ram-256gb-ppd1dzjcaar2",
+       "listed": [
+        {
+         "site": "Smartprix lowest",
+         "price": 35999,
+         "url": "https://www.smartprix.com/mobiles/oppo-k14-plus-5g-8gb-ram-256gb-ppd1dzjcaar2",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart / OPPO eStore",
+      "bank": "all leading banks",
+      "card": "credit/debit",
+      "amount": 4000,
+      "note": "Sale-day offer (8 Oct); effective 25,999/28,999/31,999. 6-month no-cost EMI. May have ended.",
+      "url": "https://www.gizbot.com/mobile/news/oppo-k14-plus-5g-now-available-for-purchase-india-flipkart-price-specifications-offers-129015.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "moto-g-max",
+   "name": "Moto G Max",
+   "brand": "Motorola",
+   "grades": {
+    "camera": 5.5,
+    "display": 6.5,
+    "cpu": 2.6
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests; cpu estimated from Snapdragon 6s Gen 4.",
+   "chipset": "Snapdragon 6s Gen 4",
+   "india_launch": "2026-08",
+   "screen_in": null,
+   "battery_mah": 7000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.91mobiles.com/hub/moto-g-max-launched-india-price-specifications-sale/",
+     "https://www.gizbot.com/mobile/news/moto-g-max-now-available-purchase-india-flipkart-price-specifications-offers-128017.html"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 27999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Flipkart exclusive. One source lists an 8/128 at Rs 29,999; most say single variant. 33W charging. Only 2026 Moto G above Rs 15k found (G37 Power starts Rs 15,999).",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 27999,
+       "price": 27999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "Axis, ICICI",
+      "card": "credit card",
+      "amount": 1000,
+      "cap": 1000,
+      "note": "Launch offer; effective Rs 26,999.",
+      "url": "https://www.gizbot.com/mobile/news/moto-g-max-now-available-purchase-india-flipkart-price-specifications-offers-128017.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "redmi-turbo-5",
+   "name": "Redmi Turbo 5",
+   "brand": "Redmi",
+   "grades": {
+    "camera": 6.3,
+    "display": 8.2,
+    "cpu": 6.6
+   },
+   "provisional": true,
+   "provisional_note": "No lab tests found; cpu estimated a bit above Dimensity 8450 reference. 1.5K OLED, 3,500 nits claimed.",
+   "chipset": "Dimensity 8500 Ultra",
+   "india_launch": "2026-06",
+   "screen_in": null,
+   "battery_mah": 7540,
+   "weight_g": null,
+   "evidence": {
+    "peak_nits": 3500,
+    "urls": [
+     "https://www.91mobiles.com/hub/redmi-turbo-5-price-hike-up-to-rs-6000-india/",
+     "https://www.smartprix.com/bytes/redmi-turbo-5-with-dimensity-8500-ultra-launched-in-india-starting-at-%E2%82%B937999/",
+     "https://www.mysmartprice.com/personal-tech/mobiles/mobiles-news/redmi-turbo-5-goes-on-sale-in-india-at-rs-35999-with-7540mah-battery-100w-hypercharge-and-3500-nit-amoled-display/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 37999,
+     "ram_gb": 8,
+     "storage_gb": 256,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Hiked 18 Aug 2026 to Rs 41,999 / 46,999. Near-twin of POCO X8 Pro (already in index, Rs 36,999-39,999), which is cheaper. 100W. Battery quoted 7,540 or 7,650mAh.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 37999,
+       "price": 37999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "infinix-gt-50-pro",
+   "name": "Infinix GT 50 Pro",
+   "brand": "Infinix",
+   "grades": {
+    "camera": 6.3,
+    "display": 8.2,
+    "cpu": 5.3
+   },
+   "geekbench6_multi": 5835,
+   "provisional": true,
+   "provisional_note": "CPU: GB6 multi 5,587 (MySmartPrice lab) to 6,083 (91mobiles), midpoint ~5,835 -> 5.3. Camera is 50MP main + 8MP ultrawide, no telephoto, so it sits below POCO X8 Pro Max (6.6). Display is a 1.5K 144Hz AMOLED with a claimed 4,500 nits peak; no lab brightness test found.",
+   "chipset": "MediaTek Dimensity 8400 Ultimate",
+   "india_launch": "2026-10",
+   "screen_in": 6.78,
+   "battery_mah": 6500,
+   "weight_g": null,
+   "evidence": {
+    "peak_nits": 4500,
+    "urls": [
+     "https://gadgets.beebom.com/news/infinix-gt-50-pro-launched-in-india-key-specs-price-sale-date",
+     "https://www.mysmartprice.com/performance-test/infinix-gt-50-pro-620620",
+     "https://www.91mobiles.com/reviews/infinix-gt-50-pro-review/",
+     "https://telecomtalk.info/infinix-gt-50-pro-launched-in-india/1013300/"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 69999,
+     "ram_gb": 12,
+     "storage_gb": 256,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Single variant on Flipkart and Infinix India. Live Flipkart price not checked (sites blocked fetches); Rs 69,999 is the launch price. 91mobiles review: good gaming phone 'held back by its price'. Weight not found.",
+     "variants": [
+      {
+       "ram_gb": 12,
+       "storage_gb": 256,
+       "launch_price": 69999,
+       "price": 69999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "SBI, ICICI, HDFC, Yes Bank, Axis",
+      "card": "credit card",
+      "amount": 5000,
+      "note": "12/256. Launch offer (sale from 30 Oct 2026); not confirmed still live.",
+      "url": "https://gadgets.beebom.com/news/infinix-gt-50-pro-launched-in-india-key-specs-price-sale-date"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "tecno-camon-50-ultra",
+   "name": "Tecno Camon 50 Ultra",
+   "brand": "Tecno",
+   "grades": {
+    "camera": 7.2,
+    "display": 8,
+    "cpu": 2.8
+   },
+   "geekbench6_multi": 3100,
+   "provisional": true,
+   "provisional_note": "CPU: Dimensity 7400 GB6 multi ~3,040-3,185 (chip-level results from other phones) -> 2.8. Camera: 50MP LYT-700C main with OIS + 50MP 3x telephoto + 8MP ultrawide; 91mobiles camera sub-score 8.6/10, GSMArena says the zoom falls short, PetaPixel says the AI processing is heavy; placed below Nothing (3a) Pro (7.4). Display: curved 1.5K 144Hz AMOLED, claimed 4,500 nits; no lab test found.",
+   "chipset": "MediaTek Dimensity 7400 Ultimate",
+   "india_launch": "2026-07",
+   "screen_in": 6.78,
+   "battery_mah": 6500,
+   "weight_g": null,
+   "evidence": {
+    "peak_nits": 4500,
+    "urls": [
+     "https://gadgets.beebom.com/news/tecno-camon-50-ultra-launched-in-india-key-specifications-price-sale-date",
+     "https://www.gsmarena.com/tecno_camon_50_ultra-review-2938.php",
+     "https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/",
+     "https://petapixel.com/2026/04/30/tecno-camon-50-ultra-review-decent-cameras-buried-by-ai/",
+     "https://gadgets.beebom.com/guides/mediatek-dimensity-7400-vs-dimensity-7300-benchmark-specs"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 39999,
+     "ram_gb": 8,
+     "storage_gb": 256,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Sold on Amazon.in from 21 Jul 2026. The Rs 3,000 launch coupon (effective Rs 36,999) applied only on 21-22 Jul, so it is omitted. Live Amazon price not checked.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 39999,
+       "price": 39999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "lava-agni-4",
+   "name": "Lava Agni 4",
+   "brand": "Lava",
+   "grades": {
+    "camera": 6,
+    "display": 7.5,
+    "cpu": 4
+   },
+   "geekbench6_multi": 4428,
+   "provisional": true,
+   "provisional_note": "CPU: GB6 multi 4,373 (MySmartPrice), 4,428 (Gizbot), 4,536 (Gadgetbridge) -> 4,428 -> 4.0. Camera: reviews (India TV, Smartprix) say the cameras hold it back. Display: 6.67in 120Hz AMOLED with 2,400 nits claimed peak; reviewers found it readable outdoors.",
+   "chipset": "MediaTek Dimensity 8350",
+   "india_launch": "2025-11",
+   "screen_in": 6.67,
+   "battery_mah": null,
+   "weight_g": 208,
+   "evidence": {
+    "peak_nits": 2400,
+    "urls": [
+     "https://www.digit.in/news/mobile-phones/lava-agni-4-with-mediateks-dimensity-8350-chip-launched-in-india-check-price-and-specs.html",
+     "https://www.gizbot.com/mobile/reviews/lava-agni-4-review-in-five-minutes-a-serious-contender-in-the-sub-25k-segment-120877.html",
+     "https://www.mysmartprice.com/performance-test/lava-agni-4-620118",
+     "https://gadgets.beebom.com/mobile/lava-agni-4",
+     "https://www.indiatvnews.com/technology/reviews/lava-agni-4-review-premium-design-strong-performance-but-battery-and-cameras-holds-it-back-2025-12-15-1021806"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 24997,
+     "ram_gb": 8,
+     "storage_gb": 256,
+     "status": "listed",
+     "checked": "2026-12-13",
+     "source": "https://gadgets.beebom.com/mobile/lava-agni-4",
+     "note": "Late-2025 launch, Amazon exclusive. The Amazon price comes from Beebom's tracker (last updated Jan 2026), so it may be stale. Other trackers show Rs 26,999-31,999. The day-one Rs 2,000 bank offer has ended. Battery size not confirmed in my sources. Lava Agni 5 is still only a rumour.",
+     "variants": [
+      {
+       "ram_gb": 8,
+       "storage_gb": 256,
+       "launch_price": 24999,
+       "price": 24997,
+       "site": "Amazon.in",
+       "url": "https://gadgets.beebom.com/mobile/lava-agni-4",
+       "listed": [
+        {
+         "site": "Amazon.in",
+         "price": 24997,
+         "url": "https://gadgets.beebom.com/mobile/lava-agni-4",
+         "in_stock": true
+        }
+       ]
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "infinix-hot-70-pro",
+   "name": "Infinix Hot 70 Pro 5G",
+   "brand": "Infinix",
+   "grades": {
+    "camera": 5.5,
+    "display": 6,
+    "cpu": 2.6
+   },
+   "geekbench6_multi": 2900,
+   "provisional": true,
+   "provisional_note": "CPU from chip-level GB6 multi ~2,900 (nanoreview/91mobiles) -> 2.6. Camera (50MP Sony main) and display (144Hz panel; sources disagree between IPS LCD and AMOLED) are estimates without reviews.",
+   "chipset": "MediaTek Dimensity 7100",
+   "india_launch": "2026-09",
+   "screen_in": 6.76,
+   "battery_mah": 6000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.fonearena.com/blog/491591/infinix-hot-70-pro-5g-price-india-specifications.html",
+     "https://gadgets.beebom.com/news/infinix-hot-70-pro-5g-launched-in-india-key-specifications-price-sale-date",
+     "https://www.91mobiles.com/processor/mediatek-dimensity-7100-pdp"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 24999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Launched 4 Sep 2026; sold on Flipkart and Infinix India. IP68 rating. Live price not checked.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 24999,
+       "price": 24999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "amount": 2000,
+      "note": "Launch bank discount (Sept 2026); bank names not given, may have ended.",
+      "url": "https://www.fonearena.com/blog/491591/infinix-hot-70-pro-5g-price-india-specifications.html"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "tecno-pova-8",
+   "name": "Tecno Pova 8",
+   "brand": "Tecno",
+   "grades": {
+    "camera": 5.5,
+    "display": 6,
+    "cpu": 2.6
+   },
+   "geekbench6_multi": 2900,
+   "provisional": true,
+   "provisional_note": "CPU from chip-level GB6 multi ~2,900 -> 2.6. Display is an FHD+ 144Hz IPS LCD. Camera is a 50MP LYT-600 main; no reviews found.",
+   "chipset": "MediaTek Dimensity 7100",
+   "india_launch": "2026-06",
+   "screen_in": 6.76,
+   "battery_mah": 8000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/tecno-pova-8-launched-in-india-key-specifications-price-sale-date",
+     "https://www.91mobiles.com/processor/mediatek-dimensity-7100-pdp"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 29999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Launched about 11 Jun 2026, sold on Flipkart. Has an 'Alive Matrix' LED display on the back. Poor value at this price on specs alone. Live price not checked.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 29999,
+       "price": 29999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "tecno-spark-50-5g",
+   "name": "Tecno Spark 50 5G",
+   "brand": "Tecno",
+   "grades": {
+    "camera": 4.8,
+    "display": 5.5,
+    "cpu": 1.8
+   },
+   "geekbench6_multi": 2000,
+   "provisional": true,
+   "provisional_note": "CPU from chip-level GB6 multi ~1,980-2,050 (Beebom, Comparigon) -> 1.8. Display 6.78in 120Hz, camera 50MP main; estimates without reviews.",
+   "chipset": "MediaTek Dimensity 6400",
+   "india_launch": "2026-03",
+   "screen_in": 6.78,
+   "battery_mah": 6500,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://www.fonearena.com/blog/478649/tecno-spark-50-5g-price-india-specifications.html",
+     "https://www.91mobiles.com/hub/tecno-spark-50-5g-launched-india-price-specifications-sale/",
+     "https://gadgets.beebom.com/guides/mediatek-dimensity-6400-benchmark-specs"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 16999,
+     "ram_gb": 4,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Launched 27 Mar 2026, sold on Flipkart. Smartprix reports the street price rose to about Rs 19,999. IP64, MIL-STD-810H. The Spark 50s 5G (same chip, from Rs 19,999) is reportedly offline-only and is not included.",
+     "variants": [
+      {
+       "ram_gb": 4,
+       "storage_gb": 128,
+       "launch_price": 16999,
+       "price": 16999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": []
+   },
+   "scenarios": []
+  },
+  {
+   "id": "hmd-vibe-2-pro",
+   "name": "HMD Vibe 2 Pro 5G",
+   "brand": "HMD",
+   "grades": {
+    "camera": 4.8,
+    "display": 5.3,
+    "cpu": 1.6
+   },
+   "provisional": true,
+   "provisional_note": "CPU estimated from the Dimensity 6300 chipset (no GB6 score fetched; roughly below the Dimensity 6400's ~2,000). Display is an FHD+ 120Hz IPS LCD; camera is a 64MP IMX682 + 2MP macro. No reviews found.",
+   "chipset": "MediaTek Dimensity 6300",
+   "india_launch": "2026-09",
+   "screen_in": 6.78,
+   "battery_mah": 6000,
+   "weight_g": null,
+   "evidence": {
+    "urls": [
+     "https://gadgets.beebom.com/news/hmd-vibe-2-pro-5g-launched-in-india-key-specs-price-availability"
+    ]
+   },
+   "prices": {
+    "IN": {
+     "price": 15999,
+     "ram_gb": 6,
+     "storage_gb": 128,
+     "status": "launch_price",
+     "checked": "2026-12-13",
+     "source": null,
+     "note": "Flipkart exclusive. HMD's other 2026 India phones (Vibe 2 5G, Rise) are below Rs 15,000.",
+     "variants": [
+      {
+       "ram_gb": 6,
+       "storage_gb": 128,
+       "launch_price": 15999,
+       "price": 15999,
+       "site": null,
+       "url": null,
+       "listed": []
+      }
+     ]
+    },
+    "US": null
+   },
+   "offers": {
+    "IN": [
+     {
+      "type": "bank",
+      "site": "Flipkart",
+      "bank": "Axis Bank, ICICI Bank",
+      "card": "card",
+      "percent": 10,
+      "note": "Launch offer (sale from 9 Oct 2026); not confirmed still live.",
+      "url": "https://gadgets.beebom.com/news/hmd-vibe-2-pro-5g-launched-in-india-key-specs-price-availability"
+     }
+    ]
+   },
+   "scenarios": []
+  },
+  {
+   "id": "sony-xperia-1-viii",
+   "name": "Sony Xperia 1 VIII",
+   "brand": "Sony",
+   "grades": {
+    "camera": 8.3,
+    "display": 8.3,
+    "cpu": 8.4
+   },
+   "geekbench6_multi": 9278,
+   "provisional": true,
+   "provisional_note": "CPU from GB6 multi 9,235-9,631 across labs (median ~9,278 -> 8.4). Camera from PhoneArena 136 (photo 142, video 130), placed below OnePlus 15 (8.4) because Notebookcheck rates the 5x telephoto as poor. Display is only 1080p but bright (Notebookcheck 2,195 nits APL18; GSMArena 1,510 nits manual), placed below Pixel 10 (8.5).",
+   "chipset": "Snapdragon 8 Elite Gen 5",
+   "screen_in": 6.5,
+   "battery_mah": 5000,
+   "weight_g": 200,
+   "evidence": {
+    "phonearena_camera": 136,
+    "peak_nits": 2195,
+    "urls": [
+     "https://www.notebookcheck.net/Why-this-lightweight-top-of-the-line-smartphone-is-better-than-its-specs-suggest-Sony-Xperia-1-VIII-Review.1340527.0.html",
+     "https://www.phonearena.com/phones/Sony-Xperia-1-VIII_id12975",
+     "https://www.gsmarena.com/sony_xperia_1_viii-review-2963.php",
+     "https://www.gamestar.de/artikel/sony-xperia-1-viii-review-testbericht,3456631.html",
+     "https://techcabal.com/2026/05/13/sony-xperia-1-viii-price-specs-features"
+    ]
+   },
+   "prices": {
+    "IN": null,
+    "US": null
+   },
+   "not_sold_note": {
+    "IN": "Not sold officially in India. Sony India offers no Xperia sales, warranty or service. Global price €1,499 (12 GB + 256 GB). The only India-priced listings found were a ₹3 lakh import of the older Xperia 1 VII and an Amazon.in listing whose specs don't match the real phone, so it may be a clone."
+   },
+   "offers": {},
    "scenarios": []
   }
  ]

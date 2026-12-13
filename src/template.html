@@ -230,6 +230,7 @@ footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
     <li><b>Variants:</b> by default each phone is scored at its cheapest variant. Choose "256 GB or more" (or 512 GB, 1 TB) to score the cheapest variant with at least that much storage. Phones without such a variant drop out. You can also pick a variant for one phone in the table.</li>
     <li><b>After bank-card offer:</b> the listed price minus the single best instant bank-card discount (or coupon) for that phone. Percent offers use their cap and minimum spend. You need the right card.</li>
     <li><b>Bank card + exchange bonus:</b> also subtracts the exchange or upgrade bonus. This is only the bonus on top of your old phone's trade-in value, not the trade-in value itself. Where a store says the two offers cannot be combined, the bigger one is used.</li>
+    <li><b>Launch price, not re-checked:</b> a few newer midrange phones only have their launch price because store pages blocked our checks. They are marked in the table.</li>
     <li><b>Student:</b> uses the student price where a brand has a student programme, if that is better than the other offers. Student offers are never combined with bank offers here.</li>
     <li><b>US:</b> launch MSRP for the base model, not street price. Many brands here are not sold in the US and are left out of the US view.</li>
     <li>India and US scores use different price scales. Compare phones within one region, not across regions.</li>
@@ -255,7 +256,7 @@ const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const PRESETS = { balanced:{camera:35,display:20,cpu:20,price:25}, camera:{camera:55,display:15,cpu:10,price:20}, gaming:{camera:15,display:25,cpu:40,price:20}, value:{camera:30,display:15,cpu:15,price:40} };
 const METRIC = { total:"Index score", camera:"Camera grade", cpu:"Performance grade", display:"Display grade" };
-const STATUS = { listed:"Listed", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch MSRP", tracker_price:"Tracker price", scenario:"Offer" };
+const STATUS = { listed:"Listed", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch MSRP", tracker_price:"Tracker price", launch_price:"Launch price, not re-checked", scenario:"Offer" };
 const state = { region:"IN", weights:{...DATA.meta.default_weights}, metric:"total", showAll:false, sort:{key:"total",dir:-1}, offerMode:"listed", student:false, storage:0, pick:{} };
 const byId = Object.fromEntries(DATA.phones.map(p => [p.id, p]));
 try { const s = JSON.parse(localStorage.getItem("phone-index") || "{}"); if (s.region && DATA.meta.regions[s.region]) state.region = s.region; if (s.weights) Object.assign(state.weights, s.weights); for (const k of ["offerMode","student","storage","pick"]) if (s[k] != null) state[k] = s[k]; } catch(e) {}
@@ -411,7 +412,7 @@ function scatter(host, pts, o){
 }
 
 const median = a => { const s = a.slice().sort((x,y) => x - y), i = Math.floor(s.length/2); return s.length % 2 ? s[i] : (s[i-1] + s[i]) / 2; };
-const priceTicks = () => state.region === "IN" ? ($("scatter").clientWidth < 560 ? [30000,50000,100000,200000] : [30000,40000,50000,70000,100000,150000,200000]) : [400,500,600,800,1000,1300];
+const priceTicks = () => state.region === "IN" ? ($("scatter").clientWidth < 560 ? [20000,50000,100000,200000] : [20000,30000,40000,50000,70000,100000,150000,200000]) : [400,500,600,800,1000,1300];
 
 function scatterMain(){
   const list = rows($("f-scn").checked), hi = $("f-brand").value, mtr = state.metric;
@@ -532,6 +533,8 @@ function offersList(){
       ${(p.scenarios || []).filter(x => x.region === "IN").map(x => `<p class="muted">${esc(x.label)}: ${fmt(x.price)}. ${esc(x.note || "")}</p>`).join("")}
       ${pr.note ? `<p class="muted">${esc(pr.note)}</p>` : ""}<p class="muted">Checked ${esc(pr.checked || DATA.meta.updated)}.</p></details>`;
   }).join("") || '<p class="muted">No phones match.</p>';
+  const absent = DATA.phones.filter(p => !p.prices.IN && p.not_sold_note && (!q || (p.name + " " + p.brand).toLowerCase().includes(q)));
+  if (absent.length) host.innerHTML += `<h3 style="font-size:14px;margin:16px 0 4px">Not sold in India</h3>` + absent.map(p => `<details class="ph"><summary><b>${esc(p.name)}</b><span class="muted">camera ${p.grades.camera.toFixed(1)} · display ${p.grades.display.toFixed(1)} · performance ${p.grades.cpu.toFixed(1)} · no Indian price, so not ranked</span>${p.provisional ? '<span class="badge">Estimate</span>' : ""}</summary><p class="muted">${esc(p.not_sold_note.IN)}</p>${p.provisional_note ? `<p class="muted">${esc(p.provisional_note)}</p>` : ""}</details>`).join("");
 }
 
 /* ---------- wiring ---------- */
