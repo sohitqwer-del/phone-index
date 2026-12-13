@@ -81,7 +81,7 @@ select{font:inherit;font-size:13px;color:var(--text);background:var(--surface);b
 .sw-line{width:18px;height:0;border-top:2px solid var(--s2)}
 .sw-zone{width:14px;height:10px;background:var(--zone);border:1px solid var(--line)}
 .bars{list-style:none;margin:0;padding:0}
-.bars li{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.bars li{display:grid;grid-template-columns:minmax(140px,330px) 1fr 44px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
 .bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bars .tr{height:12px;background:var(--grid);border-radius:4px;position:relative}
 .bars .fill{height:100%;background:var(--dot);border-radius:0 4px 4px 0}
@@ -106,8 +106,18 @@ table.data th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
 .method h3{font-size:14px;margin:14px 0 4px}
 .method ul{margin:4px 0 8px;padding-left:20px}
 .method li{margin:3px 0}
+.lbl{color:var(--text-2);font-weight:600}
+#o-q{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);min-width:180px}
+details.ph{border-top:1px solid var(--line);padding:8px 0}
+details.ph summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.ph summary b{min-width:180px}
+details.ph table{border-collapse:collapse;margin:8px 0;font-size:12.5px}
+details.ph td,details.ph th{padding:4px 10px 4px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+details.ph th{color:var(--text-2);font-weight:600}
+.save{color:var(--good,#1a7f37);font-weight:600}
+table.data select{font:inherit;font-size:12px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text)}
 footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
-@media (max-width:560px){.bars li{grid-template-columns:170px 1fr 36px;gap:6px}.bars .nm .muted{display:none}.sl{grid-template-columns:74px 1fr 36px}}
+@media (max-width:560px){.bars li{grid-template-columns:170px 1fr 36px;gap:6px}.bars .nm .muted,.bars .nm .badge{display:none}.sl{grid-template-columns:74px 1fr 36px}}
 </style>
 </head>
 <body>
@@ -140,6 +150,17 @@ footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
     <div class="sl"><label for="w-display">Display</label><input id="w-display" type="range" min="0" max="60" step="5"><output id="o-display"></output></div>
     <div class="sl"><label for="w-cpu">Performance</label><input id="w-cpu" type="range" min="0" max="60" step="5"><output id="o-cpu"></output></div>
     <div class="sl"><label for="w-price">Price</label><input id="w-price" type="range" min="0" max="60" step="5"><output id="o-price"></output></div>
+  </div>
+  <div class="row" id="price-row">
+    <span class="lbl">Price to score</span>
+    <div class="tabs" role="group" aria-label="Which price to score">
+      <button type="button" class="chip" data-offer="listed">Listed price</button>
+      <button type="button" class="chip" data-offer="bank">After bank-card offer</button>
+      <button type="button" class="chip" data-offer="bank_exchange">Bank card + exchange bonus</button>
+    </div>
+    <label><input type="checkbox" id="f-student"> I'm a student</label>
+    <label for="f-storage">Storage</label>
+    <select id="f-storage"><option value="0">Cheapest variant</option><option value="256">256 GB or more</option><option value="512">512 GB or more</option><option value="1024">1 TB</option></select>
   </div>
   <div class="row">
     <label><input type="checkbox" id="f-stock" checked> Hide out-of-stock</label>
@@ -186,6 +207,12 @@ footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
   <div class="tbl-wrap"><table class="data" id="tbl"></table></div>
 </section>
 
+<section aria-labelledby="o-h">
+  <div class="head"><div><h2 id="o-h">Variants, prices and offers</h2><div class="sub" id="o-sub">Every variant with its lowest listed price, and every card, exchange and student offer we found. Open a phone to see the details.</div></div>
+  <input type="search" id="o-q" placeholder="Search phones" aria-label="Search phones"></div>
+  <div id="offers"></div>
+</section>
+
 <section class="method" aria-labelledby="m-h">
   <h2 id="m-h">How the index works</h2>
   <h3>The formula</h3>
@@ -199,7 +226,11 @@ footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
   </ul>
   <h3>Prices</h3>
   <ul>
-    <li><b>India:</b> listed retail prices before student, bank-card or exchange offers. Most were checked on 4 December 2026.</li>
+    <li><b>India, listed price:</b> the lowest price we found for that variant across the brand store, Amazon, Flipkart, Croma, Reliance Digital and Vijay Sales, preferring in-stock listings. Checked on 11 December 2026.</li>
+    <li><b>Variants:</b> by default each phone is scored at its cheapest variant. Choose "256 GB or more" (or 512 GB, 1 TB) to score the cheapest variant with at least that much storage. Phones without such a variant drop out. You can also pick a variant for one phone in the table.</li>
+    <li><b>After bank-card offer:</b> the listed price minus the single best instant bank-card discount (or coupon) for that phone. Percent offers use their cap and minimum spend. You need the right card.</li>
+    <li><b>Bank card + exchange bonus:</b> also subtracts the exchange or upgrade bonus. This is only the bonus on top of your old phone's trade-in value, not the trade-in value itself. Where a store says the two offers cannot be combined, the bigger one is used.</li>
+    <li><b>Student:</b> uses the student price where a brand has a student programme, if that is better than the other offers. Student offers are never combined with bank offers here.</li>
     <li><b>US:</b> launch MSRP for the base model, not street price. Many brands here are not sold in the US and are left out of the US view.</li>
     <li>India and US scores use different price scales. Compare phones within one region, not across regions.</li>
   </ul>
@@ -225,9 +256,9 @@ const NS = "http://www.w3.org/2000/svg";
 const PRESETS = { balanced:{camera:35,display:20,cpu:20,price:25}, camera:{camera:55,display:15,cpu:10,price:20}, gaming:{camera:15,display:25,cpu:40,price:20}, value:{camera:30,display:15,cpu:15,price:40} };
 const METRIC = { total:"Index score", camera:"Camera grade", cpu:"Performance grade", display:"Display grade" };
 const STATUS = { listed:"Listed", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch MSRP", tracker_price:"Tracker price", scenario:"Offer" };
-const state = { region:"IN", weights:{...DATA.meta.default_weights}, metric:"total", showAll:false, sort:{key:"total",dir:-1} };
+const state = { region:"IN", weights:{...DATA.meta.default_weights}, metric:"total", showAll:false, sort:{key:"total",dir:-1}, offerMode:"listed", student:false, storage:0, pick:{} };
 const byId = Object.fromEntries(DATA.phones.map(p => [p.id, p]));
-try { const s = JSON.parse(localStorage.getItem("phone-index") || "{}"); if (s.region && DATA.meta.regions[s.region]) state.region = s.region; if (s.weights) Object.assign(state.weights, s.weights); } catch(e) {}
+try { const s = JSON.parse(localStorage.getItem("phone-index") || "{}"); if (s.region && DATA.meta.regions[s.region]) state.region = s.region; if (s.weights) Object.assign(state.weights, s.weights); for (const k of ["offerMode","student","storage","pick"]) if (s[k] != null) state[k] = s[k]; } catch(e) {}
 
 const brands = [...new Set(DATA.phones.map(p => p.brand))].sort();
 for (const b of brands) { const o = document.createElement("option"); o.value = o.textContent = b; $("f-brand").appendChild(o); }
@@ -235,10 +266,15 @@ for (const b of brands) { const o = document.createElement("option"); o.value = 
 const fmt = p => formatPrice(p, state.region, DATA);
 const fmtShort = p => state.region === "IN" ? (p >= 100000 ? "₹" + (p/100000).toFixed(p % 100000 ? 2 : 0).replace(/\.?0+$/,"") + "L" : "₹" + Math.round(p/1000) + "k") : "$" + Math.round(p).toLocaleString("en-US");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const offerName = o => o.type === "bank" ? `${o.bank || "Bank"} ${o.card || "card"}${o.site ? " (" + o.site + ")" : ""}` : o.type === "exchange" ? `Exchange bonus${o.site ? " (" + o.site + ")" : ""}` : o.type === "student" ? (o.site || "Student offer") : `Coupon${o.site ? " (" + o.site + ")" : ""}`;
 const metricVal = (r, m) => m === "total" ? r.total : r.grades[m];
 
 function rows(includeScenarios){
-  return rank(DATA, { region:state.region, weights:state.weights, includeOutOfStock:!$("f-stock").checked, includeScenarios });
+  return rank(DATA, { ...priceOpts(), includeOutOfStock:!$("f-stock").checked, includeScenarios });
+}
+function priceOpts(){
+  const IN = state.region === "IN";
+  return { region:state.region, weights:state.weights, storage: IN ? +state.storage : 0, pick: IN ? state.pick : {}, offerMode: IN ? state.offerMode : "listed", student: IN && state.student };
 }
 
 /* ---------- tooltip ---------- */
@@ -246,9 +282,11 @@ const tip = $("tip");
 function tipHTML(r){
   const ph = byId[r.id], ev = ph.evidence || {};
   const lines = [
-    ["Price", fmt(r.price) + (r.scenario ? " · " + esc(r.scenario) : "")],
+    ...(r.variantLabel ? [["Variant", esc(r.variantLabel)]] : []),
+    ...(r.saved ? [["Listed", fmt(r.listed)]].concat(r.applied.map(a => a.base && a.base !== r.listed ? [offerName(a.offer), fmt(a.base) + " − " + fmt(Math.round(a.value))] : [offerName(a.offer), "−" + fmt(Math.round(a.value))])) : []),
+    [r.saved ? "You pay" : "Price", fmt(r.price) + (r.scenario ? " · " + esc(r.scenario) : "") + (r.site && !r.saved ? " · " + esc(r.site) : "")],
     ["Camera", r.grades.camera.toFixed(1) + (ev.phonearena_camera ? " (lab " + ev.phonearena_camera + ")" : "")],
-    ["Display", r.grades.display.toFixed(1) + (ev.display_nits_20apl ? " (" + ev.display_nits_20apl.toLocaleString() + " nits)" : "")],
+    ["Display", r.grades.display.toFixed(1) + (ev.display_nits_20apl ? " (" + ev.display_nits_20apl.toLocaleString() + " nits)" : ev.peak_nits ? " (" + ev.peak_nits.toLocaleString() + " nits peak)" : "")],
     ["Performance", r.grades.cpu.toFixed(1) + (ph.geekbench6_multi ? " (GB6 " + ph.geekbench6_multi.toLocaleString() + ")" : "")],
     ["Price score", r.priceScore.toFixed(1)],
     ["Index", r.total.toFixed(1)]
@@ -284,7 +322,7 @@ function cards(){
     ["Best under " + fmtShort(budget), all.filter(r => r.price <= budget)[0], r => r.total.toFixed(1) + " / 100"],
     ["Best compact", all.filter(r => r.compact)[0], r => r.total.toFixed(1) + " / 100"]
   ];
-  $("cards").innerHTML = picks.filter(p => p[1]).map(([k, r, m]) => `<div class="card"><div class="k">${k}</div><div class="v">${esc(r.name)}${r.provisional ? '<span class="badge">Estimate</span>' : ""}</div><div class="m">${fmt(r.price)} · ${m(r)}</div></div>`).join("");
+  $("cards").innerHTML = picks.filter(p => p[1]).map(([k, r, m]) => `<div class="card"><div class="k">${k}</div><div class="v">${esc(r.name)}${r.provisional ? '<span class="badge">Estimate</span>' : ""}</div><div class="m">${fmt(r.price)}${r.variantLabel ? " · " + esc(r.variantLabel) : ""} · ${m(r)}</div></div>`).join("");
 }
 
 /* ---------- bars ---------- */
@@ -298,7 +336,7 @@ function bars(){
     li.tabIndex = 0;
     li.setAttribute("aria-label", `${i+1}. ${r.name}${r.scenario ? ", " + r.scenario : ""}, ${fmt(r.price)}, score ${r.total.toFixed(1)}`);
     const badges = (r.provisional ? '<span class="badge">Estimate</span>' : "") + (r.status === "out_of_stock" ? '<span class="badge">Out of stock</span>' : "") + (r.scenario ? `<span class="badge">${esc(r.scenario)}</span>` : "");
-    li.innerHTML = `<span class="nm">${i+1}. ${esc(r.name)} <span class="muted">${fmtShort(r.price)}</span>${badges}</span><span class="tr"><span class="fill" style="display:block;width:${Math.max(0, (r.total - 40) / 60 * 100)}%"></span></span><span class="v">${r.total.toFixed(1)}</span>`;
+    li.innerHTML = `<span class="nm">${i+1}. ${esc(r.name)} <span class="muted">${r.variantLabel && r.variantLabel.includes("+") ? esc(r.variantLabel.split("+ ")[1]) + " · " : ""}${fmtShort(r.price)}</span>${badges}</span><span class="tr"><span class="fill" style="display:block;width:${Math.max(0, (r.total - 40) / 60 * 100)}%"></span></span><span class="v">${r.total.toFixed(1)}</span>`;
     bindTip(li, r);
     $("bars").appendChild(li);
   });
@@ -373,7 +411,7 @@ function scatter(host, pts, o){
 }
 
 const median = a => { const s = a.slice().sort((x,y) => x - y), i = Math.floor(s.length/2); return s.length % 2 ? s[i] : (s[i-1] + s[i]) / 2; };
-const priceTicks = () => state.region === "IN" ? [30000,40000,50000,70000,100000,150000] : [400,500,600,800,1000,1300];
+const priceTicks = () => state.region === "IN" ? ($("scatter").clientWidth < 560 ? [30000,50000,100000,200000] : [30000,40000,50000,70000,100000,150000,200000]) : [400,500,600,800,1000,1300];
 
 function scatterMain(){
   const list = rows($("f-scn").checked), hi = $("f-brand").value, mtr = state.metric;
@@ -388,7 +426,7 @@ function scatterMain(){
   const base = pts.filter(p => !p.hollow);
   scatter($("scatter"), pts, { xLog:true, xTicks:priceTicks(), xFmt:fmtShort, xLabel:"Price (log scale)", yLabel:METRIC[mtr], frontier:true,
     zone:{ x:median(base.map(p => p.x)), y:median(base.map(p => p.y)), label:"Best-value zone" }, aria:`Scatter of ${METRIC[mtr]} against price` });
-  $("s-sub").textContent = `${METRIC[mtr]} against ${state.region === "IN" ? "India listed price" : "US launch MSRP"}. The orange line joins phones that beat everything cheaper.`;
+  $("s-sub").textContent = `${METRIC[mtr]} against ${state.region === "IN" ? ({listed:"India listed price", bank:"India price after the best bank-card offer", bank_exchange:"India price after bank-card offer and exchange bonus"})[state.offerMode] + (state.student ? " (student offers on)" : "") : "US launch MSRP"}. The orange line joins phones that beat everything cheaper.`;
 }
 
 function scatterCamCpu(){
@@ -404,7 +442,7 @@ function scatterCamCpu(){
 /* ---------- deals dot plot ---------- */
 function deals(){
   const host = $("deals"); host.innerHTML = "";
-  const list = rank(DATA, { region:state.region, weights:state.weights, includeScenarios:true, includeOutOfStock:false });
+  const list = rank(DATA, { ...priceOpts(), includeScenarios:true, includeOutOfStock:false });
   const withScn = [...new Set(list.filter(r => r.scenario).map(r => r.id))];
   if (!withScn.length) { host.innerHTML = '<p class="muted">No offer prices recorded for this region yet.</p>'; $("d-sub").textContent = ""; return; }
   const leader = list.find(r => !r.scenario);
@@ -435,33 +473,65 @@ function deals(){
 
 /* ---------- table ---------- */
 const COLS = [
-  ["rank","#"],["name","Phone"],["price","Price"],["storage_gb","Storage"],["camera","Camera"],["display","Display"],["cpu","Perf."],["priceScore","Price sc."],["total","Index"],
-  ["lab_cam","Lab camera"],["nits","Nits (20% APL)"],["gb6","Geekbench 6"],["status","Status"],["source","Source"]
+  ["rank","#"],["name","Phone"],["variant","Variant"],["listed","Listed"],["saved","Offers"],["price","You pay"],["camera","Camera"],["display","Display"],["cpu","Perf."],["priceScore","Price sc."],["total","Index"],
+  ["lab_cam","Lab camera"],["nits","Brightness (nits)"],["dxo","DXOMARK cam."],["gb6","Geekbench 6"],["status","Status"],["source","Where"]
 ];
 function table(){
   const list = rows(false).map((r, i) => {
     const ph = byId[r.id], ev = ph.evidence || {};
-    return { ...r, rank:i+1, camera:r.grades.camera, display:r.grades.display, cpu:r.grades.cpu, lab_cam:ev.phonearena_camera || null, nits:ev.display_nits_20apl || null, gb6:ph.geekbench6_multi || null };
+    return { ...r, rank:i+1, variant:r.variant ? r.variant.storage_gb : null, camera:r.grades.camera, display:r.grades.display, cpu:r.grades.cpu, lab_cam:ev.phonearena_camera || null, nits:ev.display_nits_20apl || ev.peak_nits || null, nitsPeak:!ev.display_nits_20apl && !!ev.peak_nits, dxo:ev.dxomark_camera || null, gb6:ph.geekbench6_multi || null };
   });
   const { key, dir } = state.sort;
   list.sort((a,b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
   const cell = (r, k) => {
     const v = r[k];
-    if (k === "price") return fmt(v);
-    if (k === "storage_gb") return v ? v + " GB" : "—";
+    if (k === "price") return `<b>${fmt(v)}</b>`;
+    if (k === "listed") return fmt(v);
+    if (k === "saved") return v ? `<span class="save">−${fmt(v)}</span>` : "—";
+    if (k === "variant") {
+      const vs = variantsOf(byId[r.id].prices[state.region]);
+      if (vs.length < 2) return esc(r.variantLabel || "—");
+      return `<select data-pick="${r.id}" aria-label="Variant for ${esc(r.name)}">${vs.map(x => `<option value="${x.storage_gb}"${r.variant && x.storage_gb === r.variant.storage_gb ? " selected" : ""}>${esc(variantLabel(x))}</option>`).join("")}</select>`;
+    }
     if (["camera","display","cpu","priceScore"].includes(k)) return v.toFixed(1);
     if (k === "total") return `<b>${v.toFixed(1)}</b>`;
     if (k === "name") return esc(v) + (r.provisional ? '<span class="badge">Estimate</span>' : "");
     if (k === "status") return STATUS[v] || v;
-    if (k === "source") return v ? `<a href="${esc(v)}" target="_blank" rel="noopener">Link</a>` : "—";
+    if (k === "source") return v ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(r.site || "Link")}</a>` : "—";
     if (v == null) return "—";
+    if (k === "nits") return v.toLocaleString() + (r.nitsPeak ? ' <span class="muted">peak</span>' : "");
     return typeof v === "number" ? v.toLocaleString() : esc(v);
   };
   $("tbl").innerHTML = `<thead><tr>${COLS.map(([k, l]) => `<th scope="col" data-k="${k}" tabindex="0" aria-sort="${key === k ? (dir < 0 ? "descending" : "ascending") : "none"}">${l}</th>`).join("")}</tr></thead><tbody>${list.map(r => `<tr>${COLS.map(([k]) => `<td>${cell(r, k)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("tbl").querySelectorAll("select[data-pick]").forEach(sel => sel.addEventListener("change", () => { state.pick[sel.dataset.pick] = +sel.value; render(); }));
   $("tbl").querySelectorAll("th").forEach(th => {
     const go = () => { const k = th.dataset.k; state.sort = { key:k, dir: state.sort.key === k ? -state.sort.dir : (["name","rank","price","status"].includes(k) ? 1 : -1) }; table(); };
     th.addEventListener("click", go); th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
+}
+
+/* ---------- variants and offers ---------- */
+function offersList(){
+  const host = $("offers"), q = $("o-q").value.trim().toLowerCase();
+  if (state.region !== "IN") { host.innerHTML = '<p class="muted">Variants and offers are tracked for India only.</p>'; return; }
+  const scored = Object.fromEntries(rank(DATA, { ...priceOpts(), includeOutOfStock:true }).map(r => [r.id, r]));
+  const phones = DATA.phones.filter(p => p.prices.IN && (!q || (p.name + " " + p.brand).toLowerCase().includes(q)))
+    .sort((a,b) => ((scored[b.id] || {}).total || 0) - ((scored[a.id] || {}).total || 0));
+  host.innerHTML = phones.map(p => {
+    const pr = p.prices.IN, vs = variantsOf(pr), offs = (p.offers && p.offers.IN) || [], r = scored[p.id];
+    const vRows = vs.map(v => {
+      const e = effectivePrice(v.price, offs, { offerMode:"bank", variant:v }), e2 = effectivePrice(v.price, offs, { offerMode:"bank_exchange", variant:v });
+      const others = (v.listed || []).filter(l => l.site !== v.site).map(l => `${esc(l.site)} ${fmt(l.price)}${l.in_stock === false ? " (out of stock)" : ""}`).join(" · ");
+      return `<tr><td>${esc(variantLabel(v) || "—")}</td><td>${v.launch_price ? fmt(v.launch_price) : "—"}</td><td><b>${fmt(v.price)}</b>${v.site ? " · " + (v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.site)}</a>` : esc(v.site)) : ""}${others ? `<div class="muted">${others}</div>` : ""}</td><td>${e.saved ? fmt(e.price) : "—"}</td><td>${e2.saved ? fmt(e2.price) : "—"}</td></tr>`;
+    }).join("");
+    const oRows = offs.map(o => `<tr><td>${o.type === "bank" ? "Bank card" : o.type[0].toUpperCase() + o.type.slice(1)}</td><td>${esc([o.bank, o.card].filter(Boolean).join(" ") || "—")}</td><td>${esc(o.site || "—")}</td><td class="save">${o.amount ? fmt(o.amount) : ""}${o.percent ? (o.amount ? " or " : "") + o.percent + "%" : ""}${o.cap ? " (max " + fmt(o.cap) + ")" : ""}</td><td>${o.min_spend ? "Min " + fmt(o.min_spend) : ""}${o.storage_gb ? " " + o.storage_gb.map(g => g >= 1024 ? g/1024 + " TB" : g + " GB").join("/") + " only" : ""}${o.stacks === false ? " · not with other offers" : ""}${o.note ? `<div class="muted">${esc(o.note)}</div>` : ""}</td><td>${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">Source</a>` : ""}</td></tr>`).join("");
+    const best = vs.length ? Math.min(...vs.map(v => effectivePrice(v.price, offs, { offerMode:"bank", variant:v }).price)) : null;
+    return `<details class="ph"><summary><b>${esc(p.name)}</b><span class="muted">${vs.length} variant${vs.length === 1 ? "" : "s"} · from ${fmt(vs[0].price)}${best && best < vs[0].price ? ` · <span class="save">${fmt(best)} with a bank card</span>` : ""} · ${offs.length} offer${offs.length === 1 ? "" : "s"}${r ? " · index " + r.total.toFixed(1) : ""}</span>${p.provisional ? '<span class="badge">Estimate</span>' : ""}${pr.status !== "listed" ? `<span class="badge">${STATUS[pr.status] || pr.status}</span>` : ""}</summary>
+      <table><thead><tr><th>Variant</th><th>Launch price</th><th>Lowest listed</th><th>After bank card</th><th>Bank + exchange</th></tr></thead><tbody>${vRows}</tbody></table>
+      ${offs.length ? `<table><thead><tr><th>Offer</th><th>Card</th><th>Where</th><th>Value</th><th>Conditions</th><th></th></tr></thead><tbody>${oRows}</tbody></table>` : '<p class="muted">No offers found when checked.</p>'}
+      ${(p.scenarios || []).filter(x => x.region === "IN").map(x => `<p class="muted">${esc(x.label)}: ${fmt(x.price)}. ${esc(x.note || "")}</p>`).join("")}
+      ${pr.note ? `<p class="muted">${esc(pr.note)}</p>` : ""}<p class="muted">Checked ${esc(pr.checked || DATA.meta.updated)}.</p></details>`;
+  }).join("") || '<p class="muted">No phones match.</p>';
 }
 
 /* ---------- wiring ---------- */
@@ -471,6 +541,9 @@ function syncControls(){
   document.querySelectorAll("[data-preset]").forEach(b => { const p = PRESETS[b.dataset.preset]; b.setAttribute("aria-pressed", CATEGORIES.every(k => +p[k] === +state.weights[k])); });
   document.querySelectorAll("[data-region]").forEach(b => b.setAttribute("aria-pressed", b.dataset.region === state.region));
   document.querySelectorAll("[data-metric]").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
+  document.querySelectorAll("[data-offer]").forEach(b => b.setAttribute("aria-pressed", b.dataset.offer === state.offerMode));
+  $("f-student").checked = state.student; $("f-storage").value = state.storage;
+  $("price-row").style.display = state.region === "IN" ? "" : "none";
   const R = DATA.meta.regions[state.region], n = DATA.phones.filter(p => p.prices[state.region]).length;
   $("title").textContent = "Phone Index · " + (state.region === "IN" ? "India" : "United States");
   $("subtitle").textContent = `${n} phones · updated ${DATA.meta.updated} · ${R.price_type.toLowerCase()}`;
@@ -479,14 +552,18 @@ function syncControls(){
 }
 function render(){
   syncControls(); hideTip();
-  cards(); bars(); scatterMain(); scatterCamCpu(); deals(); table();
-  try { localStorage.setItem("phone-index", JSON.stringify({ region:state.region, weights:state.weights })); } catch(e) {}
+  cards(); bars(); scatterMain(); scatterCamCpu(); deals(); table(); offersList();
+  try { localStorage.setItem("phone-index", JSON.stringify({ region:state.region, weights:state.weights, offerMode:state.offerMode, student:state.student, storage:state.storage, pick:state.pick })); } catch(e) {}
 }
 for (const k of CATEGORIES) $("w-" + k).addEventListener("input", e => { state.weights[k] = +e.target.value; render(); });
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => { state.weights = { ...PRESETS[b.dataset.preset] }; render(); }));
 document.querySelectorAll("[data-region]").forEach(b => b.addEventListener("click", () => { state.region = b.dataset.region; render(); }));
 document.querySelectorAll("[data-metric]").forEach(b => b.addEventListener("click", () => { state.metric = b.dataset.metric; render(); }));
 ["f-stock","f-scn","f-brand"].forEach(id => $(id).addEventListener("change", render));
+document.querySelectorAll("[data-offer]").forEach(b => b.addEventListener("click", () => { state.offerMode = b.dataset.offer; render(); }));
+$("f-student").addEventListener("change", e => { state.student = e.target.checked; render(); });
+$("f-storage").addEventListener("change", e => { state.storage = +e.target.value; state.pick = {}; render(); });
+$("o-q").addEventListener("input", offersList);
 $("b-all").addEventListener("click", () => { state.showAll = !state.showAll; bars(); });
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
 render();

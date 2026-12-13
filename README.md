@@ -8,11 +8,13 @@ and the lab figures behind every grade.
 
 ## What you get
 
-- **Ranking** of 42 phones, from ₹30,000 midrangers to ₹1.5 lakh flagships.
+- **Ranking** of 90 phones sold new in India in 2026, from ₹30,000 midrangers to ₹1.9 lakh flagships and foldables.
 - **Your own weights.** Move the sliders or pick a preset (Balanced, Camera first, Gaming, Value).
 - **Score vs price scatter** with an **efficient-frontier line** (no cheaper phone scores higher) and a **best-value zone**. Switch the vertical axis between Index, Camera, Performance and Display.
 - **Camera vs performance** scatter, with dot size showing price.
-- **Offer prices.** See how a bank offer, exchange deal or shop quote changes a phone's rank.
+- **Every variant.** Each phone lists its RAM and storage options with the lowest price found on Amazon, Flipkart, Croma, the brand store and others. Score the cheapest variant, set a minimum storage (256 GB, 512 GB, 1 TB), or pick a variant for one phone.
+- **Offers.** Score by listed price, after the best bank-card offer, or after bank card plus exchange bonus. Turn on student offers. Every card, exchange and student offer is listed with its conditions and source.
+- **Shop quotes and claims.** See how a shop quote or a claimed launch price would change a phone's rank.
 - **Evidence table** with lab camera scores, measured brightness, Geekbench 6 results, stock status and source links.
 - **India ₹ and US $ views.** Brands not sold in the US drop out of the US view.
 
@@ -48,7 +50,10 @@ expensive phones in the race when they are clearly better.
 
 ### Prices
 
-- **India:** listed retail prices before student, bank-card or exchange offers.
+- **India, listed:** the lowest price for the chosen variant across the brand store, Amazon, Flipkart, Croma, Reliance Digital and Vijay Sales, preferring in-stock listings. Last checked 11 December 2026.
+- **India, after bank card:** the listed price minus the best instant bank-card discount or coupon. Each offer only applies to the price at its own store.
+- **India, bank card + exchange bonus:** also subtracts the exchange or upgrade bonus. This is only the bonus on top of your old phone's trade-in value, not the trade-in value. Offers marked `"stacks": false` are never added together; the bigger one is used.
+- **India, student:** applies to the brand store's price (Samsung Student Advantage, OPPO via UNiDAYS). Apple Education in India does not cover iPhone.
 - **US:** launch MSRP for the base model, not street price.
 - Each region uses its own price scale. Compare phones within a region, not across regions.
 
@@ -59,6 +64,7 @@ expensive phones in the race when they are clearly better.
   marked `provisional` (for example, the Motorola Signature 27) have no lab tests yet.
 - Battery life, software support, size and weight are not in the score.
 - Prices change daily. Check the live listing before you buy.
+- Offers marked as from October or November reports may have ended. Some store pages blocked automated checks, so some prices come from price trackers and news reports. The `note` on each entry says so.
 
 ## Use it
 
@@ -75,7 +81,7 @@ No dependencies. Needs Node 18 or later.
 
 ## Contribute
 
-1. Edit `data/phones.json`. Add a phone, fix a price or add an offer under `scenarios`.
+1. Edit `data/phones.json`. Add a phone, fix a price, add a variant under `prices.IN.variants` or an offer under `offers.IN`.
 2. Put a source URL in `source` for every price and offer.
 3. Run `npm run build`. The build fails if a grade is outside 0–10, an ID is
    duplicated or a price is missing.
@@ -92,22 +98,40 @@ No dependencies. Needs Node 18 or later.
   "grades": { "camera": 9.5, "display": 9.2, "cpu": 9.2 },
   "evidence": { "phonearena_camera": 158, "display_nits_20apl": 2373 },
   "prices": {
-    "IN": { "price": 88180, "storage_gb": 256, "status": "listed", "checked": "2026-12-04", "source": "https://…" },
+    "IN": {
+      "price": 88328, "ram_gb": 12, "storage_gb": 256, "status": "listed", "checked": "2026-12-11", "source": "https://…",
+      "variants": [
+        { "ram_gb": 12, "storage_gb": 256, "launch_price": 129999, "price": 88328, "site": "Flipkart", "url": "https://…",
+          "listed": [ { "site": "Amazon.in", "price": 104999, "url": "https://…", "in_stock": true } ] }
+      ]
+    },
     "US": { "price": 1299.99, "status": "launch_msrp" }
   },
-  "scenarios": [ { "region": "IN", "label": "Bank offer", "price": 82000, "source": "https://…" } ]
+  "offers": {
+    "IN": [
+      { "type": "bank", "site": "Flipkart", "bank": "SBI", "card": "credit card", "amount": 4000, "url": "https://…" },
+      { "type": "exchange", "site": "Samsung.com", "amount": 8000, "stacks": false, "url": "https://…" },
+      { "type": "student", "site": "Samsung Student Advantage", "store_site": "Samsung.com", "percent": 7, "url": "https://…" }
+    ]
+  },
+  "scenarios": [ { "region": "IN", "label": "Shop quote", "price": 82000, "storage_gb": 256, "source": "https://…" } ]
 }
 ```
 
 Set a region to `null` when the phone isn't sold there. `status` is one of
 `listed`, `out_of_stock`, `unverified`, `preorder`, `launch_msrp` or `tracker_price`.
 
+Offer fields: `type` is `bank`, `exchange`, `student` or `coupon`. Give `amount` or
+`percent` (with an optional `cap`), and optionally `min_spend`, `storage_gb` (list of
+sizes it applies to) and `stacks: false` when it can't be combined with other offers.
+
 ## Sources
 
 - Camera lab scores: [PhoneArena camera benchmarks](https://www.phonearena.com/phones/benchmarks/camera)
 - Display brightness: [PhoneArena display benchmarks](https://www.phonearena.com/phones/benchmarks/display)
 - CPU: [91mobiles processor rankings](https://www.91mobiles.com/hub/mobile-processors-ranking-list/) (Geekbench 6)
-- Prices: Flipkart, Reliance Digital, Croma, brand stores and launch coverage, linked per phone in the data.
+- Camera: [DXOMARK](https://www.dxomark.com/smartphones/) where PhoneArena has no score.
+- Prices and offers: Amazon.in, Flipkart, Croma, Reliance Digital, Vijay Sales, brand stores, Smartprix, 91mobiles and launch coverage (Gadgets360, Beebom, Gizbot, Digit), linked per phone in the data.
 
 ## License
 
