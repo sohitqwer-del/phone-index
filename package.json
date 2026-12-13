@@ -1,0 +1,14 @@
+{
+  "name": "phone-index",
+  "version": "2026.12.11",
+  "description": "Open phone index for India and the US: camera, display, performance and price scores with the evidence behind them.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "score": "node scripts/score.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

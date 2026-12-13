@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Index</title>
+<meta name="description" content="Open phone index for India and the US: camera, display, performance and price scores, with value frontiers and the evidence behind every grade.">
+<style>
+:root{
+  color-scheme:light;
+  --surface:var(--background,#ffffff);
+  --card:var(--card,#f7f7f8);
+  --text:var(--foreground,#191919);
+  --text-2:var(--muted-foreground,#666666);
+  --line:var(--border,#e2e2e4);
+  --grid:#ececee;
+  --dot:#a3a3a8;
+  --s1:#257de0;
+  --s2:#f47230;
+  --zone:rgba(37,125,224,.07);
+  --warn-bg:#fff4dc;--warn-fg:#7a4b00;
+  --radius-c:var(--radius,10px);
+  --font:var(--font-sans,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --surface:var(--background,#141415);--card:var(--card,#1d1d1f);--text:var(--foreground,#efefef);
+    --text-2:var(--muted-foreground,#9c9c9c);--line:var(--border,#2f2f33);--grid:#29292c;--dot:#6f6f75;
+    --s1:#338ced;--s2:#e76624;--zone:rgba(51,140,237,.10);--warn-bg:#3a2c0c;--warn-fg:#f5c66b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --surface:var(--background,#141415);--card:var(--card,#1d1d1f);--text:var(--foreground,#efefef);
+  --text-2:var(--muted-foreground,#9c9c9c);--line:var(--border,#2f2f33);--grid:#29292c;--dot:#6f6f75;
+  --s1:#338ced;--s2:#e76624;--zone:rgba(51,140,237,.10);--warn-bg:#3a2c0c;--warn-fg:#f5c66b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);/*bg*/color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:0;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 2px}
+p{margin:0 0 8px}
+a{color:var(--s1)}
+.sub{color:var(--text-2);font-size:13px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--text);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--s1);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-c);padding:12px 14px}
+.card .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2)}
+.card .v{font-weight:650;font-size:15px;margin-top:3px}
+.card .m{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-c);padding:16px;margin-bottom:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:10px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 20px}
+.sl{display:grid;grid-template-columns:86px 1fr 40px;align-items:center;gap:8px;font-size:13px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--s1)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:13px}
+.chip{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--s1);color:var(--s1);font-weight:600}
+select{font:inherit;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--font);fill:var(--text-2);font-size:11px}
+.chart .lab{fill:var(--text);font-size:11px}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .ax{stroke:var(--line)}
+.pt{cursor:pointer}
+.pt:focus{outline:none}
+.pt:focus-visible circle,.pt:hover circle{stroke:var(--text);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-2);margin-top:8px}
+.legend i{display:inline-block;vertical-align:-1px;margin-right:5px}
+.sw-dot{width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.sw-hi{width:10px;height:10px;border-radius:50%;background:var(--s1)}
+.sw-hollow{width:10px;height:10px;border-radius:50%;border:2px solid var(--text-2)}
+.sw-line{width:18px;height:0;border-top:2px solid var(--s2)}
+.sw-zone{width:14px;height:10px;background:var(--zone);border:1px solid var(--line)}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:10px;align-items:center;padding:3px 0;font-size:13px}
+.bars .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .tr{height:12px;background:var(--grid);border-radius:4px;position:relative}
+.bars .fill{height:100%;background:var(--dot);border-radius:0 4px 4px 0}
+.bars li.hi .fill{background:var(--s1)}
+.bars li.scn .fill{background:repeating-linear-gradient(45deg,var(--dot) 0 4px,transparent 4px 7px);outline:1px solid var(--dot)}
+.bars li.hi.scn .fill{background:repeating-linear-gradient(45deg,var(--s1) 0 4px,transparent 4px 7px);outline-color:var(--s1)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.badge{font-size:10.5px;padding:0 5px;border-radius:4px;background:var(--warn-bg);color:var(--warn-fg);margin-left:5px;font-weight:500}
+.tip{position:absolute;pointer-events:none;z-index:5;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);min-width:190px;display:none}
+.tip b{font-size:13px}
+.tip table{border-collapse:collapse;margin-top:4px;width:100%}
+.tip td{padding:1px 0;font-variant-numeric:tabular-nums}
+.tip td+td{text-align:right;padding-left:12px}
+.tbl-wrap{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;font-size:12.5px;min-width:860px}
+table.data th,table.data td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.data th:nth-child(2),table.data td:nth-child(2){text-align:left}
+table.data th{cursor:pointer;color:var(--text-2);font-weight:600;user-select:none}
+table.data th[aria-sort="descending"]::after{content:" ▼";font-size:9px}
+table.data th[aria-sort="ascending"]::after{content:" ▲";font-size:9px}
+.muted{color:var(--text-2)}
+.method h3{font-size:14px;margin:14px 0 4px}
+.method ul{margin:4px 0 8px;padding-left:20px}
+.method li{margin:3px 0}
+footer{color:var(--text-2);font-size:12px;text-align:center;margin-top:20px}
+@media (max-width:560px){.bars li{grid-template-columns:170px 1fr 36px;gap:6px}.bars .nm .muted{display:none}.sl{grid-template-columns:74px 1fr 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 id="title">Phone Index</h1>
+    <div class="sub" id="subtitle"></div>
+  </div>
+  <div class="seg" role="group" aria-label="Pricing region">
+    <button type="button" data-region="IN" aria-pressed="true">India ₹</button>
+    <button type="button" data-region="US" aria-pressed="false">US $</button>
+  </div>
+</header>
+
+<div class="cards" id="cards" aria-live="polite"></div>
+
+<section aria-labelledby="w-h">
+  <div class="head">
+    <div><h2 id="w-h">Weights</h2><div class="sub">Change what matters to you. Every chart and ranking updates.</div></div>
+    <div class="tabs" role="group" aria-label="Weight presets">
+      <button type="button" class="chip" data-preset="balanced">Balanced</button>
+      <button type="button" class="chip" data-preset="camera">Camera first</button>
+      <button type="button" class="chip" data-preset="gaming">Gaming</button>
+      <button type="button" class="chip" data-preset="value">Value</button>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="sl"><label for="w-camera">Camera</label><input id="w-camera" type="range" min="0" max="60" step="5"><output id="o-camera"></output></div>
+    <div class="sl"><label for="w-display">Display</label><input id="w-display" type="range" min="0" max="60" step="5"><output id="o-display"></output></div>
+    <div class="sl"><label for="w-cpu">Performance</label><input id="w-cpu" type="range" min="0" max="60" step="5"><output id="o-cpu"></output></div>
+    <div class="sl"><label for="w-price">Price</label><input id="w-price" type="range" min="0" max="60" step="5"><output id="o-price"></output></div>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="f-stock" checked> Hide out-of-stock</label>
+    <label><input type="checkbox" id="f-scn"> Show deal and launch-offer prices</label>
+    <label for="f-brand">Highlight brand</label>
+    <select id="f-brand"><option value="">None</option></select>
+  </div>
+</section>
+
+<section aria-labelledby="b-h">
+  <div class="head"><div><h2 id="b-h">Phone Index score</h2><div class="sub">Out of 100. Weighted mix of camera, display, performance and price.</div></div>
+  <button type="button" class="chip" id="b-all" aria-pressed="false">Show all</button></div>
+  <ol class="bars" id="bars"></ol>
+  <div class="legend"><span><i class="sw-dot"></i>Listed price</span><span><i class="sw-hi"></i>Highlighted brand</span><span><i class="sw-hollow" style="border-style:dashed"></i>Hatched bar = deal or offer price</span><span><span class="badge" style="margin:0">Estimate</span> grades not yet lab-tested</span></div>
+</section>
+
+<section aria-labelledby="s-h">
+  <div class="head">
+    <div><h2 id="s-h">Score vs price</h2><div class="sub" id="s-sub"></div></div>
+    <div class="tabs" role="group" aria-label="Metric on the vertical axis">
+      <button type="button" class="chip" data-metric="total" aria-pressed="true">Index</button>
+      <button type="button" class="chip" data-metric="camera" aria-pressed="false">Camera</button>
+      <button type="button" class="chip" data-metric="cpu" aria-pressed="false">Performance</button>
+      <button type="button" class="chip" data-metric="display" aria-pressed="false">Display</button>
+    </div>
+  </div>
+  <div class="chart" id="scatter"></div>
+  <div class="legend"><span><i class="sw-dot"></i>Phone</span><span><i class="sw-hi"></i>Highlighted brand</span><span><i class="sw-line"></i>Value frontier: nothing cheaper scores higher</span><span><i class="sw-zone"></i>Best-value zone: below median price, above median score</span><span><i class="sw-hollow"></i>Deal or offer price (dashed link to listed price)</span></div>
+</section>
+
+<section aria-labelledby="c-h">
+  <div class="head"><div><h2 id="c-h">Camera vs performance</h2><div class="sub">Price left out. Top right is the best all-rounder. Dot size grows with price.</div></div></div>
+  <div class="chart" id="scatter2"></div>
+</section>
+
+<section aria-labelledby="d-h">
+  <div class="head"><div><h2 id="d-h">What offers do to the score</h2><div class="sub" id="d-sub"></div></div></div>
+  <div class="chart" id="deals"></div>
+  <div class="legend"><span><i class="sw-hi"></i>Listed price</span><span><i class="sw-hollow" style="border-color:var(--s1)"></i>Offer or shop price</span><span><i class="sw-line" style="border-top-style:dashed"></i>Today's leader</span></div>
+</section>
+
+<section aria-labelledby="t-h">
+  <div class="head"><div><h2 id="t-h">All phones and the evidence</h2><div class="sub">Click a column to sort. Lab figures are the evidence behind the camera, display and performance grades.</div></div></div>
+  <div class="tbl-wrap"><table class="data" id="tbl"></table></div>
+</section>
+
+<section class="method" aria-labelledby="m-h">
+  <h2 id="m-h">How the index works</h2>
+  <h3>The formula</h3>
+  <p>Total = 10 × (camera weight × camera grade + display weight × display grade + performance weight × CPU grade + price weight × price score). Weights are scaled to add up to 100%. Default: camera 35%, display 20%, performance 20%, price 25%.</p>
+  <h3>Grades (0–10)</h3>
+  <ul>
+    <li><b>Camera:</b> a judgment based on lab camera tests (PhoneArena camera score where it exists), DXOMARK and published reviews. Zoom hardware and consistency count.</li>
+    <li><b>Display:</b> a judgment based on measured brightness (nits at 20% APL), panel type, refresh rate and reviews.</li>
+    <li><b>Performance:</b> Geekbench 6 multicore ÷ 1,100, capped at 10. A score of 11,000 or more earns full marks.</li>
+    <li><b>Price score:</b> 10 at or below <span id="m-base"></span>, then falls with the square root of the price. Doubling the price costs about 29% of the price score.</li>
+  </ul>
+  <h3>Prices</h3>
+  <ul>
+    <li><b>India:</b> listed retail prices before student, bank-card or exchange offers. Most were checked on 4 December 2026.</li>
+    <li><b>US:</b> launch MSRP for the base model, not street price. Many brands here are not sold in the US and are left out of the US view.</li>
+    <li>India and US scores use different price scales. Compare phones within one region, not across regions.</li>
+  </ul>
+  <h3>Limits</h3>
+  <ul>
+    <li>Gaps under 1 point are too small to decide on.</li>
+    <li>Camera and display grades are informed judgments, not lab numbers. Phones marked <span class="badge">Estimate</span> have no lab tests yet.</li>
+    <li>Battery life, software support, size and weight are not in the score. Check them separately.</li>
+    <li>Prices change daily. Check the live listing before you buy.</li>
+  </ul>
+  <p class="muted">Data, scoring code and this page are open source. Corrections with a source link are welcome.</p>
+</section>
+<footer id="foot"></footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// Phone Index scoring. Shared by the CLI (scripts/score.mjs) and the web page.
+// build.mjs inlines this file into index.html with the `export` keywords removed.
+
+const CATEGORIES = ["camera", "display", "cpu", "price"];
+
+// Price score: 10 at or below the region's full-credit price, then falls with
+// the square root of the price. Doubling the price costs about 29% of the score.
+function priceScore(price, fullCreditAt) {
+  if (!(price > 0)) return null;
+  return Math.min(10, 10 * Math.sqrt(fullCreditAt / price));
+}
+
+// Weights can be any non-negative numbers; they are scaled to add up to 100%.
+function normaliseWeights(weights) {
+  const sum = CATEGORIES.reduce((s, k) => s + Math.max(0, Number(weights[k]) || 0), 0);
+  const out = {};
+  for (const k of CATEGORIES) out[k] = sum ? Math.max(0, Number(weights[k]) || 0) / sum : 0.25;
+  return out;
+}
+
+// Total out of 100.
+function totalScore(grades, price, fullCreditAt, weights) {
+  const w = normaliseWeights(weights);
+  const p = priceScore(price, fullCreditAt);
+  if (p === null) return null;
+  return 10 * (w.camera * grades.camera + w.display * grades.display + w.cpu * grades.cpu + w.price * p);
+}
+
+// Rank every phone that has a price in `region`. Optionally add deal scenarios
+// as extra rows (flagged with `scenario`).
+function rank(data, { region = "IN", weights, maxPrice = Infinity, includeOutOfStock = true, includeScenarios = false, excludeBrands = [] } = {}) {
+  const r = data.meta.regions[region];
+  if (!r) throw new Error(`Unknown region: ${region}`);
+  const w = weights || data.meta.default_weights;
+  const rows = [];
+  for (const ph of data.phones) {
+    if (excludeBrands.includes(ph.brand)) continue;
+    const pr = ph.prices && ph.prices[region];
+    if (pr && pr.price <= maxPrice && (includeOutOfStock || pr.status !== "out_of_stock")) {
+      rows.push(makeRow(ph, pr.price, pr, null, r, w));
+    }
+    if (includeScenarios && ph.scenarios) {
+      for (const s of ph.scenarios) {
+        if (s.region === region && s.price <= maxPrice) rows.push(makeRow(ph, s.price, pr, s, r, w));
+      }
+    }
+  }
+  return rows.sort((a, b) => b.total - a.total);
+}
+
+function makeRow(ph, price, listing, scenario, r, w) {
+  return {
+    id: ph.id,
+    name: ph.name,
+    brand: ph.brand,
+    price,
+    grades: ph.grades,
+    priceScore: priceScore(price, r.price_full_credit_at),
+    total: totalScore(ph.grades, price, r.price_full_credit_at, w),
+    status: scenario ? "scenario" : (listing && listing.status) || "listed",
+    storage_gb: listing && listing.storage_gb,
+    provisional: !!ph.provisional,
+    compact: !!ph.compact,
+    scenario: scenario ? scenario.label : null,
+    note: (scenario && scenario.note) || (listing && listing.note) || ph.provisional_note || null,
+    source: (scenario && scenario.source) || (listing && listing.source) || null,
+  };
+}
+
+function formatPrice(price, region, data) {
+  const r = data.meta.regions[region];
+  const digits = region === "US" && price % 1 ? 2 : 0;
+  return r.symbol + price.toLocaleString(r.locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+// Basic checks so a bad pull request fails the build instead of the page.
+function validate(data) {
+  const errors = [];
+  const ids = new Set();
+  for (const ph of data.phones) {
+    const where = ph.id || ph.name || "(unnamed)";
+    if (!ph.id || !ph.name || !ph.brand) errors.push(`${where}: id, name and brand are required`);
+    if (ids.has(ph.id)) errors.push(`${where}: duplicate id`);
+    ids.add(ph.id);
+    for (const k of ["camera", "display", "cpu"]) {
+      const g = ph.grades && ph.grades[k];
+      if (typeof g !== "number" || g < 0 || g > 10) errors.push(`${where}: grades.${k} must be a number from 0 to 10`);
+    }
+    for (const region of Object.keys(ph.prices || {})) {
+      if (!data.meta.regions[region]) errors.push(`${where}: unknown region ${region}`);
+      const p = ph.prices[region];
+      if (p !== null && !(p.price > 0)) errors.push(`${where}: prices.${region}.price must be positive or the region set to null`);
+    }
+    for (const s of ph.scenarios || []) {
+      if (!data.meta.regions[s.region] || !(s.price > 0) || !s.label) errors.push(`${where}: each scenario needs region, label and a positive price`);
+    }
+  }
+  return errors;
+}
+
+const DATA = {"meta":{"version":"2026.12.11","updated":"2026-12-11","grade_scale":"0-10, higher is better","regions":{"IN":{"currency":"INR","symbol":"₹","locale":"en-IN","price_full_credit_at":30000,"price_type":"Listed retail price before student, bank-card or exchange offers"},"US":{"currency":"USD","symbol":"$","locale":"en-US","price_full_credit_at":400,"price_type":"Launch MSRP for the base model (not street price)"}},"default_weights":{"camera":35,"display":20,"cpu":20,"price":25},"evidence_sources":{"phonearena_camera":"https://www.phonearena.com/phones/benchmarks/camera","display_nits_20apl":"https://www.phonearena.com/phones/benchmarks/display","geekbench6_multi":"https://www.91mobiles.com/hub/mobile-processors-ranking-list/","battery_browsing_hours":"https://www.phonearena.com/reviews/oneplus-15-vs-samsung-galaxy-s25-ultra_id7707"}},"phones":[{"id":"realme-gt-8-pro","name":"realme GT 8 Pro","brand":"realme","grades":{"camera":8.8,"display":9,"cpu":10},"prices":{"IN":{"price":72999,"storage_gb":256,"status":"out_of_stock","checked":"2026-12-04","source":"https://www.flipkart.com/realme-gt-8-pro-diary-white-256-gb/p/itm78c31e0a1941f"},"US":null}},{"id":"galaxy-s25-ultra","name":"Galaxy S25 Ultra","brand":"Samsung","geekbench6_multi":10105,"grades":{"camera":9.5,"display":9.2,"cpu":9.2},"prices":{"IN":{"price":88180,"storage_gb":256,"status":"listed","checked":"2026-12-04","source":"https://www.flipkart.com/samsung-galaxy-s25-ultra-5g-titanium-black-256-gb/p/itm09d676ceb930d"},"US":{"price":1299.99,"storage_gb":256,"status":"launch_msrp"}},"evidence":{"phonearena_camera":158,"display_nits_20apl":2373,"battery_browsing_hours":21}},{"id":"galaxy-s26-ultra","name":"Galaxy S26 Ultra","brand":"Samsung","geekbench6_multi":11407,"grades":{"camera":9.5,"display":9.2,"cpu":10},"prices":{"IN":{"price":139999,"status":"listed","checked":"2026-12-04"},"US":{"price":1299.99,"storage_gb":256,"status":"launch_msrp","note":"Samsung raised the US price to $1,399.99 in October 2026.","source":"https://www.techrepublic.com/article/news-samsung-galaxy-s26-price-hike-us/"}},"evidence":{"phonearena_camera":157,"display_nits_20apl":2420}},{"id":"xiaomi-17-ultra","name":"Xiaomi 17 Ultra","brand":"Xiaomi","geekbench6_multi":10766,"grades":{"camera":9.4,"display":9.1,"cpu":9.8},"prices":{"IN":{"price":139999,"status":"listed","checked":"2026-12-04"},"US":null},"evidence":{"phonearena_camera":155,"display_nits_20apl":3515}},{"id":"vivo-x300-pro","name":"vivo X300 Pro","brand":"vivo","geekbench6_multi":10279,"grades":{"camera":9.5,"display":8.8,"cpu":9.3},"prices":{"IN":{"price":119999,"storage_gb":512,"status":"listed","checked":"2026-12-04","source":"https://www.flipkart.com/vivo-x300-pro-elite-black-512-gb/p/itmb73a83ccc00e3"},"US":null},"scenarios":[{"region":"IN","label":"Offline shop quote","price":90000,"note":"Quote from a local shop. A report put offline prices at ₹91,000–92,000.","source":"https://www.gizbot.com/mobile/news/vivo-v70-series-x300-series-oppo-find-x9-series-offline-price-cuts-india-report-125201.html"}],"evidence":{"phonearena_camera":150,"display_nits_20apl":2469}},{"id":"xiaomi-17","name":"Xiaomi 17","brand":"Xiaomi","geekbench6_multi":10459,"compact":true,"grades":{"camera":8.7,"display":8.9,"cpu":9.5},"prices":{"IN":{"price":89999,"storage_gb":256,"status":"listed","checked":"2026-12-04","source":"https://www.mi.com/in/product/xiaomi-17/buy/"},"US":null},"evidence":{"display_nits_20apl":3412}},{"id":"oneplus-15","name":"OnePlus 15","brand":"OnePlus","geekbench6_multi":10575,"grades":{"camera":8.4,"display":9,"cpu":9.6},"prices":{"IN":{"price":85999,"storage_gb":256,"status":"listed","checked":"2026-12-04","source":"https://www.reliancedigital.in/product/oneplus-15-5g-256-gb-12-gb-ram-infinite-black-mobile-phone-mhufke-9576536"},"US":{"price":899.99,"storage_gb":256,"status":"launch_msrp"}},"evidence":{"phonearena_camera":151,"display_nits_20apl":3472,"battery_browsing_hours":30}},{"id":"iqoo-15","name":"iQOO 15","brand":"iQOO","geekbench6_multi":10579,"grades":{"camera":8.2,"display":9.1,"cpu":9.6},"prices":{"IN":{"price":85999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"galaxy-s26","name":"Galaxy S26","brand":"Samsung","geekbench6_multi":11249,"compact":true,"grades":{"camera":8.5,"display":8.8,"cpu":10},"prices":{"IN":{"price":102999,"status":"listed","checked":"2026-12-04"},"US":{"price":899.99,"status":"launch_msrp","note":"Samsung raised the US price to $999.99 in October 2026.","source":"https://www.techrepublic.com/article/news-samsung-galaxy-s26-price-hike-us/"}},"evidence":{"phonearena_camera":149,"display_nits_20apl":2425}},{"id":"iphone-17-pro","name":"iPhone 17 Pro","brand":"Apple","geekbench6_multi":9988,"compact":true,"grades":{"camera":9.3,"display":9,"cpu":9.1},"prices":{"IN":{"price":128900,"status":"listed","checked":"2026-12-04"},"US":{"price":1099,"storage_gb":256,"status":"launch_msrp"}},"evidence":{"phonearena_camera":156,"display_nits_20apl":2780}},{"id":"iphone-17-pro-max","name":"iPhone 17 Pro Max","brand":"Apple","geekbench6_multi":9968,"grades":{"camera":9.3,"display":9.1,"cpu":9.1},"prices":{"IN":{"price":143900,"status":"listed","checked":"2026-12-04"},"US":{"price":1199,"storage_gb":256,"status":"launch_msrp"}},"evidence":{"phonearena_camera":156,"display_nits_20apl":2689}},{"id":"vivo-x500","name":"vivo X500","brand":"vivo","geekbench6_multi":9519,"grades":{"camera":8.9,"display":9,"cpu":8.7},"prices":{"IN":{"price":119999,"status":"listed","checked":"2026-12-04"},"US":null},"evidence":{"display_nits_20apl":3892}},{"id":"galaxy-s26-plus","name":"Galaxy S26+","brand":"Samsung","geekbench6_multi":10491,"grades":{"camera":8.5,"display":9,"cpu":9.5},"prices":{"IN":{"price":134999,"status":"listed","checked":"2026-12-04"},"US":{"price":1099.99,"status":"launch_msrp","note":"Samsung raised US S26 prices by $100–200 in October 2026."}},"evidence":{"phonearena_camera":149,"display_nits_20apl":2377}},{"id":"iphone-17","name":"iPhone 17","brand":"Apple","geekbench6_multi":9460,"compact":true,"grades":{"camera":8.5,"display":8.6,"cpu":8.6},"prices":{"IN":{"price":92100,"status":"listed","checked":"2026-12-04"},"US":{"price":799,"storage_gb":256,"status":"launch_msrp"}},"evidence":{"phonearena_camera":150,"display_nits_20apl":2672}},{"id":"oppo-find-x9-pro","name":"OPPO Find X9 Pro","brand":"OPPO","grades":{"camera":9.4,"display":9,"cpu":7.1},"prices":{"IN":{"price":109999,"status":"unverified","checked":"2026-12-04"},"US":null}},{"id":"vivo-x500-pro","name":"vivo X500 Pro","brand":"vivo","geekbench6_multi":9032,"grades":{"camera":9.1,"display":9.3,"cpu":8.2},"prices":{"IN":{"price":149999,"status":"listed","checked":"2026-12-04"},"US":null},"evidence":{"display_nits_20apl":4596}},{"id":"vivo-x300-fe","name":"vivo X300 FE","brand":"vivo","compact":true,"grades":{"camera":8.6,"display":8.3,"cpu":8.2},"prices":{"IN":{"price":89999,"storage_gb":512,"status":"listed","checked":"2026-12-04","source":"https://www.reliancedigital.in/product/vivo-x300-fe-5g-512-gb-12-gb-ram-noir-black-mobile-phone-mowuvm-10060595"},"US":null}},{"id":"motorola-signature","name":"Motorola Signature","brand":"Motorola","geekbench6_multi":9583,"grades":{"camera":7.9,"display":8.3,"cpu":8.7},"prices":{"IN":{"price":69449,"storage_gb":256,"status":"listed","checked":"2026-12-10","note":"Launched at ₹59,999 in January 2026; retailer prices are now higher.","source":"https://www.91mobiles.com/motorola-signature-price-in-india"},"US":null},"evidence":{"phonearena_camera":143,"display_nits_20apl":1572}},{"id":"motorola-signature-27","name":"Motorola Signature 27","brand":"Motorola","provisional":true,"provisional_note":"Launched 9 December 2026. No lab tests yet: camera and display grades are estimates from the spec sheet. CPU assumes the Snapdragon 8 Elite Extreme Gen 6 passes 11,000 in Geekbench 6.","grades":{"camera":8.8,"display":9.3,"cpu":10},"prices":{"IN":{"price":134999,"storage_gb":256,"status":"preorder","checked":"2026-12-11","note":"Sale starts 16 December 2026. ₹1,49,999 for 16 GB + 512 GB.","source":"https://www.91mobiles.com/hub/motorola-signature-27-launched-india-price-specifications-availability/"},"US":null},"scenarios":[{"region":"IN","label":"Bank or exchange offer","price":124999,"note":"Effective price most outlets report.","source":"https://www.gizmochina.com/2026/12/09/motorola-signature-27-launches-india/"},{"region":"IN","label":"Claimed best case","price":99999,"note":"Reported by one outlet. Needs offers and a high exchange value stacked together.","source":"https://gadgets.beebom.com/news/motorola-signature-27-launched-india-price-sale-date-specs"}]},{"id":"oppo-find-x10","name":"OPPO Find X10","brand":"OPPO","geekbench6_multi":9049,"grades":{"camera":9,"display":8.8,"cpu":8.2},"prices":{"IN":{"price":139999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"pixel-11","name":"Pixel 11","brand":"Google","grades":{"camera":9,"display":8.8,"cpu":6.7},"prices":{"IN":{"price":89999,"status":"listed","checked":"2026-12-04"},"US":{"price":899,"storage_gb":256,"status":"launch_msrp","source":"https://www.androidheadlines.com/google-pixel-11-pro-xl-price"}}},{"id":"pixel-11-pro","name":"Pixel 11 Pro","brand":"Google","geekbench6_multi":7164,"grades":{"camera":9.2,"display":9.4,"cpu":6.5},"prices":{"IN":{"price":119999,"status":"listed","checked":"2026-12-04"},"US":{"price":1099,"storage_gb":256,"status":"launch_msrp","source":"https://9to5google.com/2026/08/12/pixel-11-pro-launches-for-1099/"}},"evidence":{"phonearena_camera":156,"display_nits_20apl":3092}},{"id":"pixel-11-pro-xl","name":"Pixel 11 Pro XL","brand":"Google","geekbench6_multi":7453,"grades":{"camera":9.2,"display":9.4,"cpu":6.8},"prices":{"IN":{"price":134999,"status":"listed","checked":"2026-12-04"},"US":{"price":1299,"storage_gb":256,"status":"launch_msrp","source":"https://www.androidheadlines.com/google-pixel-11-pro-xl-price"}},"evidence":{"phonearena_camera":156,"display_nits_20apl":3040}},{"id":"iqoo-15r","name":"iQOO 15R","brand":"iQOO","geekbench6_multi":9090,"grades":{"camera":6.9,"display":8.5,"cpu":8.3},"prices":{"IN":{"price":53999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"oneplus-13s","name":"OnePlus 13s","brand":"OnePlus","compact":true,"grades":{"camera":7.6,"display":8.3,"cpu":8.4},"prices":{"IN":{"price":69999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"motorola-edge-70-pro-plus","name":"Motorola Edge 70 Pro+","brand":"Motorola","grades":{"camera":7.8,"display":8.3,"cpu":6.4},"prices":{"IN":{"price":49999,"status":"listed","checked":"2026-12-04","source":"https://www.motorola.in/smartphones-motorola-edge-70-pro-plus/p?skuId=677"},"US":null}},{"id":"pixel-10","name":"Pixel 10","brand":"Google","geekbench6_multi":6581,"compact":true,"grades":{"camera":8.7,"display":8.5,"cpu":6},"prices":{"IN":{"price":69999,"status":"listed","checked":"2026-12-04"},"US":{"price":799,"storage_gb":128,"status":"launch_msrp"}},"evidence":{"phonearena_camera":147,"display_nits_20apl":2822}},{"id":"poco-x8-pro-max","name":"POCO X8 Pro Max","brand":"POCO","geekbench6_multi":8483,"grades":{"camera":6.6,"display":8.5,"cpu":7.7},"prices":{"IN":{"price":49999,"status":"listed","checked":"2026-12-04"},"US":null},"evidence":{"display_nits_20apl":3362}},{"id":"galaxy-s25-fe","name":"Galaxy S25 FE","brand":"Samsung","geekbench6_multi":6687,"grades":{"camera":7.8,"display":7.8,"cpu":6.1},"prices":{"IN":{"price":47999,"status":"listed","checked":"2026-12-04"},"US":{"price":649.99,"storage_gb":128,"status":"launch_msrp"}},"evidence":{"phonearena_camera":143,"display_nits_20apl":1761}},{"id":"galaxy-s26-fe","name":"Galaxy S26 FE","brand":"Samsung","grades":{"camera":8,"display":8.2,"cpu":7.2},"prices":{"IN":{"price":72999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"oppo-find-x9s","name":"OPPO Find X9s","brand":"OPPO","geekbench6_multi":7337,"compact":true,"grades":{"camera":8.5,"display":8.4,"cpu":6.7},"prices":{"IN":{"price":84999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"pixel-10-pro","name":"Pixel 10 Pro","brand":"Google","geekbench6_multi":6375,"compact":true,"grades":{"camera":8.9,"display":9.1,"cpu":5.8},"prices":{"IN":{"price":109999,"status":"listed","checked":"2026-12-04"},"US":{"price":999,"storage_gb":128,"status":"launch_msrp"}},"evidence":{"phonearena_camera":151,"display_nits_20apl":2921}},{"id":"xiaomi-17t","name":"Xiaomi 17T","brand":"Xiaomi","grades":{"camera":8.1,"display":8.3,"cpu":6.2},"prices":{"IN":{"price":74999,"status":"listed","checked":"2026-12-04","note":"Some reports list ₹59,999 for 12 GB + 256 GB. Check the live price."},"US":null}},{"id":"pixel-10-pro-xl","name":"Pixel 10 Pro XL","brand":"Google","grades":{"camera":8.9,"display":9.1,"cpu":5.7},"prices":{"IN":{"price":124999,"status":"listed","checked":"2026-12-04"},"US":{"price":1199,"storage_gb":256,"status":"launch_msrp"}}},{"id":"nothing-phone-3a-pro","name":"Nothing Phone (3a) Pro","brand":"Nothing","grades":{"camera":7.4,"display":7.4,"cpu":3},"prices":{"IN":{"price":29999,"storage_gb":256,"status":"listed","checked":"2026-12-04","source":"https://www.flipkart.com/nothing-phone-3a-pro-grey-256-gb/p/itm04daaef6652d4"},"US":{"price":459,"storage_gb":128,"status":"tracker_price","note":"Limited US availability. Price from a tracker, not an official MSRP.","source":"https://us.smartprix.com/mobiles/nothing-phone-3a-pro-ppd1qsciyuh5"}}},{"id":"oneplus-nord-6","name":"OnePlus Nord 6","brand":"OnePlus","grades":{"camera":6.8,"display":8,"cpu":5.9},"prices":{"IN":{"price":46998,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"iphone-17e","name":"iPhone 17e","brand":"Apple","compact":true,"grades":{"camera":7.1,"display":6.9,"cpu":8.4},"prices":{"IN":{"price":79900,"status":"listed","checked":"2026-12-04"},"US":{"price":599,"storage_gb":256,"status":"launch_msrp"}}},{"id":"nothing-phone-3","name":"Nothing Phone (3)","brand":"Nothing","grades":{"camera":7.4,"display":8.1,"cpu":6.5},"prices":{"IN":{"price":79999,"status":"listed","checked":"2026-12-04"},"US":{"price":799,"storage_gb":256,"status":"launch_msrp"}}},{"id":"nothing-phone-4a-pro","name":"Nothing Phone (4a) Pro","brand":"Nothing","grades":{"camera":7.5,"display":8.1,"cpu":3.9},"prices":{"IN":{"price":49999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"nothing-phone-4a","name":"Nothing Phone (4a)","brand":"Nothing","grades":{"camera":7.4,"display":7.8,"cpu":3.1},"prices":{"IN":{"price":39999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"motorola-edge-70-fusion","name":"Moto Edge 70 Fusion","brand":"Motorola","grades":{"camera":7,"display":8,"cpu":3.2},"prices":{"IN":{"price":41999,"status":"listed","checked":"2026-12-04"},"US":null}},{"id":"nothing-phone-4b","name":"Nothing Phone (4b)","brand":"Nothing","grades":{"camera":6.3,"display":7,"cpu":2.9},"prices":{"IN":{"price":32999,"status":"listed","checked":"2026-12-04"},"US":null}}]};
+(function(){
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const PRESETS = { balanced:{camera:35,display:20,cpu:20,price:25}, camera:{camera:55,display:15,cpu:10,price:20}, gaming:{camera:15,display:25,cpu:40,price:20}, value:{camera:30,display:15,cpu:15,price:40} };
+const METRIC = { total:"Index score", camera:"Camera grade", cpu:"Performance grade", display:"Display grade" };
+const STATUS = { listed:"Listed", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch MSRP", tracker_price:"Tracker price", scenario:"Offer" };
+const state = { region:"IN", weights:{...DATA.meta.default_weights}, metric:"total", showAll:false, sort:{key:"total",dir:-1} };
+const byId = Object.fromEntries(DATA.phones.map(p => [p.id, p]));
+try { const s = JSON.parse(localStorage.getItem("phone-index") || "{}"); if (s.region && DATA.meta.regions[s.region]) state.region = s.region; if (s.weights) Object.assign(state.weights, s.weights); } catch(e) {}
+
+const brands = [...new Set(DATA.phones.map(p => p.brand))].sort();
+for (const b of brands) { const o = document.createElement("option"); o.value = o.textContent = b; $("f-brand").appendChild(o); }
+
+const fmt = p => formatPrice(p, state.region, DATA);
+const fmtShort = p => state.region === "IN" ? (p >= 100000 ? "₹" + (p/100000).toFixed(p % 100000 ? 2 : 0).replace(/\.?0+$/,"") + "L" : "₹" + Math.round(p/1000) + "k") : "$" + Math.round(p).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const metricVal = (r, m) => m === "total" ? r.total : r.grades[m];
+
+function rows(includeScenarios){
+  return rank(DATA, { region:state.region, weights:state.weights, includeOutOfStock:!$("f-stock").checked, includeScenarios });
+}
+
+/* ---------- tooltip ---------- */
+const tip = $("tip");
+function tipHTML(r){
+  const ph = byId[r.id], ev = ph.evidence || {};
+  const lines = [
+    ["Price", fmt(r.price) + (r.scenario ? " · " + esc(r.scenario) : "")],
+    ["Camera", r.grades.camera.toFixed(1) + (ev.phonearena_camera ? " (lab " + ev.phonearena_camera + ")" : "")],
+    ["Display", r.grades.display.toFixed(1) + (ev.display_nits_20apl ? " (" + ev.display_nits_20apl.toLocaleString() + " nits)" : "")],
+    ["Performance", r.grades.cpu.toFixed(1) + (ph.geekbench6_multi ? " (GB6 " + ph.geekbench6_multi.toLocaleString() + ")" : "")],
+    ["Price score", r.priceScore.toFixed(1)],
+    ["Index", r.total.toFixed(1)]
+  ];
+  return `<b>${esc(r.name)}</b>${r.provisional ? '<span class="badge">Estimate</span>' : ""}${r.status === "out_of_stock" ? '<span class="badge">Out of stock</span>' : ""}<table>${lines.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("")}</table>${r.note ? `<div class="muted" style="margin-top:4px;max-width:240px;white-space:normal">${esc(r.note)}</div>` : ""}`;
+}
+function showTip(r, evt, anchor){
+  tip.innerHTML = tipHTML(r); tip.style.display = "block";
+  const box = anchor.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = (evt && evt.pageX != null && evt.type.startsWith("mouse") ? evt.pageX : box.left + window.scrollX + box.width/2) + 14;
+  let y = (evt && evt.pageY != null && evt.type.startsWith("mouse") ? evt.pageY : box.top + window.scrollY) - th/2;
+  if (x + tw > window.scrollX + document.documentElement.clientWidth - 8) x -= tw + 28;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+const hideTip = () => tip.style.display = "none";
+function bindTip(el, r){
+  el.addEventListener("mousemove", e => showTip(r, e, el));
+  el.addEventListener("mouseleave", hideTip);
+  el.addEventListener("focus", e => showTip(r, e, el));
+  el.addEventListener("blur", hideTip);
+}
+
+/* ---------- cards ---------- */
+function cards(){
+  const all = rows(false).filter(r => r.status !== "out_of_stock");
+  const R = DATA.meta.regions[state.region];
+  const budget = state.region === "IN" ? 50000 : 600;
+  const best = (list, f) => list.slice().sort((a,b) => f(b) - f(a) || a.price - b.price)[0];
+  const picks = [
+    ["Best overall", all[0], r => r.total.toFixed(1) + " / 100"],
+    ["Best camera", best(all, r => r.grades.camera), r => "Camera " + r.grades.camera.toFixed(1)],
+    ["Fastest", best(all, r => r.grades.cpu), r => "Performance " + r.grades.cpu.toFixed(1)],
+    ["Best under " + fmtShort(budget), all.filter(r => r.price <= budget)[0], r => r.total.toFixed(1) + " / 100"],
+    ["Best compact", all.filter(r => r.compact)[0], r => r.total.toFixed(1) + " / 100"]
+  ];
+  $("cards").innerHTML = picks.filter(p => p[1]).map(([k, r, m]) => `<div class="card"><div class="k">${k}</div><div class="v">${esc(r.name)}${r.provisional ? '<span class="badge">Estimate</span>' : ""}</div><div class="m">${fmt(r.price)} · ${m(r)}</div></div>`).join("");
+}
+
+/* ---------- bars ---------- */
+function bars(){
+  const list = rows($("f-scn").checked), hi = $("f-brand").value;
+  const shown = state.showAll ? list : list.slice(0, 15);
+  $("bars").innerHTML = "";
+  shown.forEach((r, i) => {
+    const li = document.createElement("li");
+    li.className = (hi && r.brand === hi ? "hi " : "") + (r.scenario ? "scn" : "");
+    li.tabIndex = 0;
+    li.setAttribute("aria-label", `${i+1}. ${r.name}${r.scenario ? ", " + r.scenario : ""}, ${fmt(r.price)}, score ${r.total.toFixed(1)}`);
+    const badges = (r.provisional ? '<span class="badge">Estimate</span>' : "") + (r.status === "out_of_stock" ? '<span class="badge">Out of stock</span>' : "") + (r.scenario ? `<span class="badge">${esc(r.scenario)}</span>` : "");
+    li.innerHTML = `<span class="nm">${i+1}. ${esc(r.name)} <span class="muted">${fmtShort(r.price)}</span>${badges}</span><span class="tr"><span class="fill" style="display:block;width:${Math.max(0, (r.total - 40) / 60 * 100)}%"></span></span><span class="v">${r.total.toFixed(1)}</span>`;
+    bindTip(li, r);
+    $("bars").appendChild(li);
+  });
+  $("b-all").textContent = state.showAll ? "Show top 15" : `Show all ${list.length}`;
+  $("b-all").setAttribute("aria-pressed", state.showAll);
+}
+
+/* ---------- generic scatter ---------- */
+function el(tag, attrs, parent){ const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function niceTicks(min, max, n){ const span = max - min, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), step = [1,2,2.5,5,10].map(m => m*mag).find(s => span / s <= n) || mag*10; const out = []; for (let v = Math.ceil(min/step)*step; v <= max + 1e-9; v += step) out.push(+v.toFixed(6)); return out; }
+
+function scatter(host, pts, o){
+  host.innerHTML = "";
+  const W = host.clientWidth || 700, narrow = W < 560;
+  const H = o.height || (narrow ? 340 : 430);
+  const m = { l: 44, r: narrow ? 12 : 24, t: 14, b: 40 };
+  const svg = el("svg", { viewBox:`0 0 ${W} ${H}`, height:H, role:"img", "aria-label":o.aria }, host);
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (o.xLog) { x0 /= 1.12; x1 *= 1.12; } else { const px = (x1 - x0) * .08 || 1; x0 -= px; x1 += px; }
+  const py = (y1 - y0) * .1 || 1; y0 -= py; y1 += py;
+  const X = o.xLog ? v => m.l + (Math.log(v) - Math.log(x0)) / (Math.log(x1) - Math.log(x0)) * (W - m.l - m.r) : v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  // zone
+  if (o.zone) {
+    const zx = X(o.zone.x), zy = Y(o.zone.y);
+    el("rect", { x:m.l, y:m.t, width:Math.max(0, zx - m.l), height:Math.max(0, zy - m.t), fill:"var(--zone)" }, svg);
+    const t = el("text", { x:m.l + 6, y:m.t + 14, "font-size":11 }, svg); t.textContent = o.zone.label;
+  }
+  // grid + axes
+  const yt = niceTicks(y0, y1, narrow ? 5 : 7);
+  for (const v of yt) { el("line", { class:"gl", x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v) }, svg); const t = el("text", { x:m.l - 6, y:Y(v) + 4, "text-anchor":"end" }, svg); t.textContent = v; }
+  const xt = o.xTicks ? o.xTicks.filter(v => v >= x0 && v <= x1) : niceTicks(x0, x1, narrow ? 5 : 8);
+  for (const v of xt) { el("line", { class:"gl", y1:m.t, y2:H - m.b, x1:X(v), x2:X(v) }, svg); const t = el("text", { x:X(v), y:H - m.b + 15, "text-anchor":"middle" }, svg); t.textContent = o.xFmt ? o.xFmt(v) : v; }
+  el("line", { class:"ax", x1:m.l, x2:W - m.r, y1:H - m.b, y2:H - m.b }, svg);
+  const xl = el("text", { x:(m.l + W - m.r)/2, y:H - 6, "text-anchor":"middle" }, svg); xl.textContent = o.xLabel;
+  const yl = el("text", { x:12, y:(m.t + H - m.b)/2, transform:`rotate(-90 12 ${(m.t + H - m.b)/2})`, "text-anchor":"middle" }, svg); yl.textContent = o.yLabel;
+  // scenario links
+  for (const p of pts) if (p.linkTo) el("line", { x1:X(p.x), y1:Y(p.y), x2:X(p.linkTo.x), y2:Y(p.linkTo.y), stroke:"var(--text-2)", "stroke-width":1.2, "stroke-dasharray":"3 3" }, svg);
+  // frontier
+  let front = [];
+  if (o.frontier) {
+    let best = -Infinity;
+    for (const p of pts.filter(p => !p.hollow).sort((a,b) => a.x - b.x || b.y - a.y)) if (p.y > best) { front.push(p); best = p.y; }
+    if (front.length > 1) el("polyline", { points:front.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill:"none", stroke:"var(--s2)", "stroke-width":2, "stroke-linejoin":"round" }, svg);
+  }
+  const frontSet = new Set(front);
+  // points: grey first, highlighted last
+  const order = pts.slice().sort((a,b) => (a.hi - b.hi) || (b.r||5) - (a.r||5));
+  for (const p of order) {
+    const g = el("g", { class:"pt", tabindex:0, role:"img", "aria-label":p.aria }, svg);
+    el("circle", { cx:X(p.x), cy:Y(p.y), r:12, fill:"transparent" }, g);
+    const r = p.r || 5.5;
+    el("circle", p.hollow ? { cx:X(p.x), cy:Y(p.y), r, fill:"var(--card)", stroke:p.hi ? "var(--s1)" : "var(--text-2)", "stroke-width":2 }
+      : { cx:X(p.x), cy:Y(p.y), r, fill:p.hi ? "var(--s1)" : "var(--dot)", stroke:"var(--card)", "stroke-width":1.5, "stroke-dasharray":p.provisional ? "2 2" : null }, g);
+    bindTip(g, p.row);
+  }
+  // labels: frontier, highlighted, hollow, then top by y; skip collisions
+  const placed = [];
+  const want = pts.filter(p => frontSet.has(p) || p.hi || p.hollow || p.label).concat(pts.slice().sort((a,b) => b.y - a.y).slice(0, 4));
+  const seen = new Set();
+  for (const p of want) {
+    if (seen.has(p)) continue; seen.add(p);
+    const txt = p.short || p.row.name, w = txt.length * 5.9 + 4, h = 12;
+    let x = X(p.x) + 8, y = Y(p.y) + 4;
+    if (x + w > W - m.r) x = X(p.x) - 8 - w;
+    const box = { x, y: y - 10, w, h };
+    if (placed.some(b => !(box.x + box.w < b.x || b.x + b.w < box.x || box.y + box.h < b.y || b.y + b.h < box.y))) continue;
+    placed.push(box);
+    const t = el("text", { x, y, class:"lab" }, svg); t.textContent = txt;
+  }
+}
+
+const median = a => { const s = a.slice().sort((x,y) => x - y), i = Math.floor(s.length/2); return s.length % 2 ? s[i] : (s[i-1] + s[i]) / 2; };
+const priceTicks = () => state.region === "IN" ? [30000,40000,50000,70000,100000,150000] : [400,500,600,800,1000,1300];
+
+function scatterMain(){
+  const list = rows($("f-scn").checked), hi = $("f-brand").value, mtr = state.metric;
+  const listed = Object.fromEntries(list.filter(r => !r.scenario).map(r => [r.id, r]));
+  const pts = list.map(r => {
+    const p = { row:r, x:r.price, y:metricVal(r, mtr), hi:!!hi && r.brand === hi, hollow:!!r.scenario, provisional:r.provisional,
+      short: r.scenario ? r.name + " @ " + fmtShort(r.price) : r.name,
+      aria:`${r.name}${r.scenario ? ", " + r.scenario : ""}: ${fmt(r.price)}, ${METRIC[mtr]} ${metricVal(r, mtr).toFixed(1)}` };
+    return p;
+  });
+  for (const p of pts) if (p.hollow && listed[p.row.id]) p.linkTo = { x:listed[p.row.id].price, y:metricVal(listed[p.row.id], mtr) };
+  const base = pts.filter(p => !p.hollow);
+  scatter($("scatter"), pts, { xLog:true, xTicks:priceTicks(), xFmt:fmtShort, xLabel:"Price (log scale)", yLabel:METRIC[mtr], frontier:true,
+    zone:{ x:median(base.map(p => p.x)), y:median(base.map(p => p.y)), label:"Best-value zone" }, aria:`Scatter of ${METRIC[mtr]} against price` });
+  $("s-sub").textContent = `${METRIC[mtr]} against ${state.region === "IN" ? "India listed price" : "US launch MSRP"}. The orange line joins phones that beat everything cheaper.`;
+}
+
+function scatterCamCpu(){
+  const list = rows(false), hi = $("f-brand").value;
+  const pmin = Math.min(...list.map(r => r.price)), pmax = Math.max(...list.map(r => r.price));
+  const pts = list.map(r => ({ row:r, x:r.grades.cpu, y:r.grades.camera, hi:!!hi && r.brand === hi, provisional:r.provisional,
+    r: 4 + 6 * Math.sqrt((r.price - pmin) / ((pmax - pmin) || 1)),
+    aria:`${r.name}: performance ${r.grades.cpu.toFixed(1)}, camera ${r.grades.camera.toFixed(1)}, ${fmt(r.price)}` }));
+  scatter($("scatter2"), pts, { xLabel:"Performance grade", yLabel:"Camera grade", aria:"Scatter of camera grade against performance grade",
+    zone:null, height: ($("scatter2").clientWidth < 560 ? 320 : 380) });
+}
+
+/* ---------- deals dot plot ---------- */
+function deals(){
+  const host = $("deals"); host.innerHTML = "";
+  const list = rank(DATA, { region:state.region, weights:state.weights, includeScenarios:true, includeOutOfStock:false });
+  const withScn = [...new Set(list.filter(r => r.scenario).map(r => r.id))];
+  if (!withScn.length) { host.innerHTML = '<p class="muted">No offer prices recorded for this region yet.</p>'; $("d-sub").textContent = ""; return; }
+  const leader = list.find(r => !r.scenario);
+  $("d-sub").textContent = `Each dot is the same phone at a different price. The dashed line is today's leader at its listed price: ${leader.name}, ${leader.total.toFixed(1)}.`;
+  const W = host.clientWidth || 700, rowH = 64, m = { l: 12, r: 16, t: 8, b: 30 }, H = m.t + m.b + rowH * withScn.length;
+  const svg = el("svg", { viewBox:`0 0 ${W} ${H}`, height:H, role:"img", "aria-label":"Index score at listed and offer prices" }, host);
+  const vals = list.filter(r => withScn.includes(r.id)).map(r => r.total).concat(leader.total);
+  const v0 = Math.floor(Math.min(...vals) - 1), v1 = Math.ceil(Math.max(...vals) + 1);
+  const X = v => m.l + (v - v0) / (v1 - v0) * (W - m.l - m.r);
+  for (const v of niceTicks(v0, v1, 6)) { el("line", { class:"gl", x1:X(v), x2:X(v), y1:m.t, y2:H - m.b }, svg); const t = el("text", { x:X(v), y:H - m.b + 15, "text-anchor":"middle" }, svg); t.textContent = v; }
+  el("line", { x1:X(leader.total), x2:X(leader.total), y1:m.t, y2:H - m.b, stroke:"var(--s2)", "stroke-width":2, "stroke-dasharray":"5 4" }, svg);
+  const ll = el("text", { x:X(leader.total) - 4, y:m.t + 10, "text-anchor":"end", class:"lab" }, svg); ll.textContent = `${leader.name} ${leader.total.toFixed(1)}`;
+  const xl = el("text", { x:(W)/2, y:H - 4, "text-anchor":"middle" }, svg); xl.textContent = "Index score";
+  withScn.forEach((id, i) => {
+    const yRow = m.t + i * rowH, cy = yRow + 40;
+    const t = el("text", { x:m.l, y:yRow + 16, class:"lab", "font-weight":600 }, svg); t.textContent = byId[id].name;
+    const rs = list.filter(r => r.id === id).sort((a,b) => a.total - b.total);
+    el("line", { x1:X(rs[0].total), x2:X(rs[rs.length-1].total), y1:cy, y2:cy, stroke:"var(--line)", "stroke-width":3 }, svg);
+    rs.forEach((r, k) => {
+      const g = el("g", { class:"pt", tabindex:0, role:"img", "aria-label":`${r.name} at ${fmt(r.price)}${r.scenario ? " (" + r.scenario + ")" : " (listed)"}: ${r.total.toFixed(1)}` }, svg);
+      el("circle", { cx:X(r.total), cy, r:12, fill:"transparent" }, g);
+      el("circle", r.scenario ? { cx:X(r.total), cy, r:6, fill:"var(--card)", stroke:"var(--s1)", "stroke-width":2 } : { cx:X(r.total), cy, r:6, fill:"var(--s1)", stroke:"var(--card)", "stroke-width":1.5 }, g);
+      const lt = el("text", { x:X(r.total), y: k % 2 ? cy + 20 : cy - 11, "text-anchor":"middle" }, svg); lt.textContent = `${fmtShort(r.price)} · ${r.total.toFixed(1)}`;
+      bindTip(g, r);
+    });
+  });
+}
+
+/* ---------- table ---------- */
+const COLS = [
+  ["rank","#"],["name","Phone"],["price","Price"],["storage_gb","Storage"],["camera","Camera"],["display","Display"],["cpu","Perf."],["priceScore","Price sc."],["total","Index"],
+  ["lab_cam","Lab camera"],["nits","Nits (20% APL)"],["gb6","Geekbench 6"],["status","Status"],["source","Source"]
+];
+function table(){
+  const list = rows(false).map((r, i) => {
+    const ph = byId[r.id], ev = ph.evidence || {};
+    return { ...r, rank:i+1, camera:r.grades.camera, display:r.grades.display, cpu:r.grades.cpu, lab_cam:ev.phonearena_camera || null, nits:ev.display_nits_20apl || null, gb6:ph.geekbench6_multi || null };
+  });
+  const { key, dir } = state.sort;
+  list.sort((a,b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+  const cell = (r, k) => {
+    const v = r[k];
+    if (k === "price") return fmt(v);
+    if (k === "storage_gb") return v ? v + " GB" : "—";
+    if (["camera","display","cpu","priceScore"].includes(k)) return v.toFixed(1);
+    if (k === "total") return `<b>${v.toFixed(1)}</b>`;
+    if (k === "name") return esc(v) + (r.provisional ? '<span class="badge">Estimate</span>' : "");
+    if (k === "status") return STATUS[v] || v;
+    if (k === "source") return v ? `<a href="${esc(v)}" target="_blank" rel="noopener">Link</a>` : "—";
+    if (v == null) return "—";
+    return typeof v === "number" ? v.toLocaleString() : esc(v);
+  };
+  $("tbl").innerHTML = `<thead><tr>${COLS.map(([k, l]) => `<th scope="col" data-k="${k}" tabindex="0" aria-sort="${key === k ? (dir < 0 ? "descending" : "ascending") : "none"}">${l}</th>`).join("")}</tr></thead><tbody>${list.map(r => `<tr>${COLS.map(([k]) => `<td>${cell(r, k)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("tbl").querySelectorAll("th").forEach(th => {
+    const go = () => { const k = th.dataset.k; state.sort = { key:k, dir: state.sort.key === k ? -state.sort.dir : (["name","rank","price","status"].includes(k) ? 1 : -1) }; table(); };
+    th.addEventListener("click", go); th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}
+
+/* ---------- wiring ---------- */
+function syncControls(){
+  const w = normaliseWeights(state.weights);
+  for (const k of CATEGORIES) { $("w-" + k).value = state.weights[k]; $("o-" + k).textContent = Math.round(w[k] * 100) + "%"; }
+  document.querySelectorAll("[data-preset]").forEach(b => { const p = PRESETS[b.dataset.preset]; b.setAttribute("aria-pressed", CATEGORIES.every(k => +p[k] === +state.weights[k])); });
+  document.querySelectorAll("[data-region]").forEach(b => b.setAttribute("aria-pressed", b.dataset.region === state.region));
+  document.querySelectorAll("[data-metric]").forEach(b => b.setAttribute("aria-pressed", b.dataset.metric === state.metric));
+  const R = DATA.meta.regions[state.region], n = DATA.phones.filter(p => p.prices[state.region]).length;
+  $("title").textContent = "Phone Index · " + (state.region === "IN" ? "India" : "United States");
+  $("subtitle").textContent = `${n} phones · updated ${DATA.meta.updated} · ${R.price_type.toLowerCase()}`;
+  $("m-base").textContent = formatPrice(R.price_full_credit_at, state.region, DATA) + " in this region";
+  $("foot").textContent = `Phone Index ${DATA.meta.version} · scores are opinions backed by the evidence shown, not lab certifications.`;
+}
+function render(){
+  syncControls(); hideTip();
+  cards(); bars(); scatterMain(); scatterCamCpu(); deals(); table();
+  try { localStorage.setItem("phone-index", JSON.stringify({ region:state.region, weights:state.weights })); } catch(e) {}
+}
+for (const k of CATEGORIES) $("w-" + k).addEventListener("input", e => { state.weights[k] = +e.target.value; render(); });
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => { state.weights = { ...PRESETS[b.dataset.preset] }; render(); }));
+document.querySelectorAll("[data-region]").forEach(b => b.addEventListener("click", () => { state.region = b.dataset.region; render(); }));
+document.querySelectorAll("[data-metric]").forEach(b => b.addEventListener("click", () => { state.metric = b.dataset.metric; render(); }));
+["f-stock","f-scn","f-brand"].forEach(id => $(id).addEventListener("change", render));
+$("b-all").addEventListener("click", () => { state.showAll = !state.showAll; bars(); });
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+render();
+})();
+</script>
+</body>
+</html>
