@@ -9,7 +9,10 @@ and the lab figures behind every grade.
 ## What you get
 
 - **Ranking** of 115 phones sold new in India in 2026, from ₹16,000 budget phones to ₹1.9 lakh flagships and foldables. Phones not sold in India (such as the Sony Xperia 1 VIII) are listed with grades but not ranked.
-- **Your own weights.** Move the sliders or pick a preset (Balanced, Camera first, Gaming, Value).
+- **Your preferences.** Weight camera, display, performance, price and **screen size fit** (pick your preferred size, e.g. 6.3″). Presets: Balanced, Camera first, Gaming, Value, Compact.
+- **Compare** up to 4 phones side by side: verdict, radar chart, winner in every row, prices, offers, lab evidence and hardware. The link is shareable (`#compare=galaxy-s25-ultra,oneplus-15`).
+- **Phone panel.** Click any phone for its score breakdown, variants, store prices, offers and sources.
+- **Filters.** Search, budget, brands, storage, price mode, student offers and stock.
 - **Score vs price scatter** with an **efficient-frontier line** (no cheaper phone scores higher) and a **best-value zone**. Switch the vertical axis between Index, Camera, Performance and Display.
 - **Camera vs performance** scatter, with dot size showing price.
 - **Every variant.** Each phone lists its RAM and storage options with the lowest price found on Amazon, Flipkart, Croma, the brand store and others. Score the cheapest variant, set a minimum storage (256 GB, 512 GB, 1 TB), or pick a variant for one phone.
@@ -32,11 +35,13 @@ data/phones.json ──► src/score.js ──► scripts/build.mjs ──► in
 Index = 10 × ( w_camera  × camera grade
              + w_display × display grade
              + w_cpu     × performance grade
-             + w_price   × price score )
+             + w_price   × price score
+             + w_size    × size fit )
 ```
 
 Weights are scaled to add up to 100%. The default is camera 35%, display 20%,
-performance 20% and price 25%.
+performance 20%, price 25% and size 0%. Size fit is 10 when the screen matches
+your preferred size and loses 2 points per 0.1 inch away.
 
 | Input | How it's set |
 |---|---|

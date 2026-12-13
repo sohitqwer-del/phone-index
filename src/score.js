@@ -1,7 +1,15 @@
 // Phone Index scoring. Shared by the CLI (scripts/score.mjs) and the web page.
 // build.mjs inlines this file into index.html with the `export` keywords removed.
 
-export const CATEGORIES = ["camera", "display", "cpu", "price"];
+export const CATEGORIES = ["camera", "display", "cpu", "price", "size"];
+
+// Screen-size fit: 10 when the screen matches your preferred size, losing 2
+// points per 0.1 inch away (0.5 inch off = 0). Unknown size counts as 5.
+export function sizeScore(screen, pref) {
+  if (!pref) return null;
+  if (!(screen > 0)) return 5;
+  return Math.max(0, 10 - 20 * Math.abs(screen - pref));
+}
 
 // Price score: 10 at or below the region's full-credit price, then falls with
 // the square root of the price. Doubling the price costs about 29% of the score.
@@ -14,16 +22,19 @@ export function priceScore(price, fullCreditAt) {
 export function normaliseWeights(weights) {
   const sum = CATEGORIES.reduce((s, k) => s + Math.max(0, Number(weights[k]) || 0), 0);
   const out = {};
-  for (const k of CATEGORIES) out[k] = sum ? Math.max(0, Number(weights[k]) || 0) / sum : 0.25;
+  for (const k of CATEGORIES) out[k] = sum ? Math.max(0, Number(weights[k]) || 0) / sum : (k === "size" ? 0 : 0.25);
   return out;
 }
 
 // Total out of 100.
-export function totalScore(grades, price, fullCreditAt, weights) {
+export function totalScore(grades, price, fullCreditAt, weights, fit = null) {
   const w = normaliseWeights(weights);
   const p = priceScore(price, fullCreditAt);
   if (p === null) return null;
-  return 10 * (w.camera * grades.camera + w.display * grades.display + w.cpu * grades.cpu + w.price * p);
+  const f = fit == null ? 0 : fit;
+  const ws = fit == null ? 0 : w.size;
+  const scale = fit == null && w.size < 1 ? 1 / (1 - w.size) : 1; // no size preference: ignore the size weight
+  return 10 * scale * (w.camera * grades.camera + w.display * grades.display + w.cpu * grades.cpu + w.price * p + ws * f);
 }
 
 // ---------- variants and offers ----------
@@ -112,10 +123,10 @@ export function effectivePrice(price, offers, { offerMode = "listed", student = 
 
 // Rank every phone that has a price in `region`. Optionally add deal scenarios
 // as extra rows (flagged with `scenario`).
-export function rank(data, { region = "IN", weights, maxPrice = Infinity, includeOutOfStock = true, includeScenarios = false, excludeBrands = [], storage = 0, pick = {}, offerMode = "listed", student = false } = {}) {
+export function rank(data, { region = "IN", weights, maxPrice = Infinity, includeOutOfStock = true, includeScenarios = false, excludeBrands = [], storage = 0, pick = {}, offerMode = "listed", student = false, sizePref = null } = {}) {
   const r = data.meta.regions[region];
   if (!r) throw new Error(`Unknown region: ${region}`);
-  const w = weights || data.meta.default_weights;
+  const w = { size: 0, ...(weights || data.meta.default_weights) };
   const rows = [];
   for (const ph of data.phones) {
     if (excludeBrands.includes(ph.brand)) continue;
@@ -125,11 +136,11 @@ export function rank(data, { region = "IN", weights, maxPrice = Infinity, includ
     if (variant && (includeOutOfStock || pr.status !== "out_of_stock")) {
       const offers = (ph.offers && ph.offers[region]) || [];
       const eff = effectivePrice(variant.price, offers, { offerMode, student, variant });
-      if (eff.price <= maxPrice) rows.push(makeRow(ph, eff.price, pr, null, r, w, { variant, listed: variant.price, saved: eff.saved, applied: eff.applied }));
+      if (eff.price <= maxPrice) rows.push(makeRow(ph, eff.price, pr, null, r, w, { variant, listed: variant.price, saved: eff.saved, applied: eff.applied, sizePref }));
     }
     if (includeScenarios && ph.scenarios) {
       for (const s of ph.scenarios) {
-        if (s.region === region && s.price <= maxPrice) rows.push(makeRow(ph, s.price, pr, s, r, w, { variant: s.storage_gb ? { storage_gb: s.storage_gb, ram_gb: s.ram_gb || null } : null, listed: s.price, saved: 0, applied: [] }));
+        if (s.region === region && s.price <= maxPrice) rows.push(makeRow(ph, s.price, pr, s, r, w, { variant: s.storage_gb ? { storage_gb: s.storage_gb, ram_gb: s.ram_gb || null } : null, listed: s.price, saved: 0, applied: [], sizePref }));
       }
     }
   }
@@ -154,8 +165,10 @@ export function makeRow(ph, price, listing, scenario, r, w, x = {}) {
     variant: x.variant || null,
     variantLabel: variantLabel(x.variant),
     grades: ph.grades,
+    screen_in: ph.screen_in || null,
+    sizeFit: sizeScore(ph.screen_in, x.sizePref),
     priceScore: priceScore(price, r.price_full_credit_at),
-    total: totalScore(ph.grades, price, r.price_full_credit_at, w),
+    total: totalScore(ph.grades, price, r.price_full_credit_at, w, sizeScore(ph.screen_in, x.sizePref)),
     status: scenario ? "scenario" : (listing && listing.status) || "listed",
     storage_gb: (x.variant && x.variant.storage_gb) || (listing && listing.storage_gb),
     provisional: !!ph.provisional,
