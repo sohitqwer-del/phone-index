@@ -4,489 +4,606 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phone Index · India</title>
-<meta name="description" content="Every 2026 phone sold in India, scored on camera, display, performance and price, with every variant and bank, exchange and student offer. Compare phones side by side and find the right one for your budget.">
+<meta name="description" content="Every 2026 phone sold in India, scored on camera, display, performance and price, with every variant and bank, exchange and student offer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --surface:var(--background,#f5f6f8);
-  --pc:var(--card,#ffffff);
-  --raised:#ffffff;
-  --text:var(--foreground,#14161a);
-  --text-2:var(--muted-foreground,#5b636e);
-  --line:var(--border,#e2e5e9);
-  --grid:#eceff2;
-  --dot:#a3a9b1;
-  --s1:#257de0; --s2:#f47230; --s3:#1f9e6e; --s4:#8b5cf6;
-  --zone:rgba(37,125,224,.07);
-  --good:#1a7f37; --good-bg:#e8f5ec;
-  --warn-bg:#fff4dc;--warn-fg:#7a4b00;
-  --radius-c:var(--radius,12px);
-  --font:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
-  --top-h:56px;
+  --bg:#f7f7f5;
+  --surface:#ffffff;
+  --sunken:#efeeeb;
+  --ink:#0c0c0d;
+  --ink-2:#55555b;
+  --ink-3:#8b8b92;
+  --line:#e6e5e1;
+  --line-2:#d6d5d0;
+  --accent:#3a5bf0;
+  --accent-ink:#ffffff;
+  --accent-soft:#eef1fe;
+  --good:#11804a;
+  --good-soft:#e7f4ec;
+  --warn:#9a5b00;
+  --warn-soft:#fbf1df;
+  --zone:rgba(58,91,240,.06);
+  --frontier:#e8590c;
+  --dot:#b4b4ba;
+  --shadow-sm:0 1px 2px rgba(12,12,13,.06);
+  --shadow-lg:0 24px 60px -12px rgba(12,12,13,.25),0 0 0 1px rgba(12,12,13,.06);
+  --r:12px;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --top-h:60px;
+  --b-apple:#6e6e73;--b-nothing:#1c1c1e;--b-sony:#4a4a4f;
 }
 @media (prefers-color-scheme:dark){
   :root{
     color-scheme:dark;
-    --surface:var(--background,#0e0f11);--pc:var(--card,#16171a);--raised:#1d1f23;--text:var(--foreground,#eceef1);
-    --text-2:var(--muted-foreground,#a0a7b0);--line:var(--border,#2a2d32);--grid:#24272b;--dot:#6c727a;
-    --s1:#338ced;--s2:#e76624;--s3:#2bb07f;--s4:#9d74f7;--zone:rgba(51,140,237,.10);--good:#3fb950;--good-bg:#12301c;--warn-bg:#3a2c0c;--warn-fg:#f5c66b;
-    --shadow:0 1px 2px rgba(0,0,0,.4);
+    --bg:#0a0a0b;--surface:#131315;--sunken:#1b1b1e;--ink:#f2f2f3;--ink-2:#a6a6ad;--ink-3:#73737a;
+    --line:#242428;--line-2:#323237;--accent:#6b86ff;--accent-ink:#0a0a0b;--accent-soft:#181d33;
+    --good:#4ccb83;--good-soft:#11291c;--warn:#f0b454;--warn-soft:#2e2310;--zone:rgba(107,134,255,.08);--frontier:#ff7a35;--dot:#55555c;
+    --shadow-sm:none;--shadow-lg:0 24px 60px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);
+    --b-apple:#a1a1a6;--b-nothing:#d4d4d8;--b-sony:#8e8e93;
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 body.lock{overflow:hidden}
-a{color:var(--s1)}
+a{color:inherit}
 button{font:inherit;color:inherit}
-h1,h2,h3{margin:0;letter-spacing:-.01em}
-h1{font-size:24px}
-h2{font-size:17px}
-h3{font-size:14px}
-p{margin:0 0 8px}
-.muted{color:var(--text-2)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+p{margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;height:var(--top-h)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:750;font-size:16px;white-space:nowrap;text-decoration:none;color:var(--text)}
-.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--s1),var(--s4));display:inline-block}
-.logo small{font-weight:500;color:var(--text-2);font-size:12px}
-nav.tabs{display:flex;gap:2px}
-nav.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--text-2);font-weight:560;white-space:nowrap}
-nav.tabs a:hover{color:var(--text);background:var(--grid)}
-nav.tabs a[aria-current="page"]{color:var(--text);background:var(--pc);box-shadow:var(--shadow);border:1px solid var(--line)}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:var(--top-h)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo svg{width:22px;height:22px}
+nav.tabs{display:flex;gap:22px;height:100%}
+nav.tabs a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;font-family:var(--mono)}
 .count[hidden]{display:none!important}
-.count{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--s1);color:#fff;font-size:11px;text-align:center;line-height:18px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--pc);flex:none}
-.seg button{font-size:13px;border:0;background:transparent;padding:0 12px;min-height:36px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--s1);color:#fff}
-
-/* bottom nav (mobile) */
-.bnav{display:none}
-@media (max-width:760px){
-  nav.tabs{display:none}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--pc);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;text-decoration:none;color:var(--text-2);font-size:11px;font-weight:600;position:relative}
-  .bnav a span.ic{font-size:18px;line-height:1}
-  .bnav a[aria-current="page"]{color:var(--s1)}
-  .bnav .count{position:absolute;top:5px;left:calc(50% + 6px);margin:0}
-  main{padding-bottom:140px!important}
-  footer{padding-bottom:80px!important}
-}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 
 /* ---------- controls ---------- */
-select,input[type=search],input[type=text],.btn{font:inherit;font-size:14px;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:0 11px;min-height:40px}
-select{padding-right:6px}
-.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-decoration:none}
-.btn:hover{border-color:var(--text-2)}
-.btn.primary{background:var(--s1);border-color:var(--s1);color:#fff}
-.btn.ghost{background:transparent}
-.btn.small{min-height:34px;font-size:13px;padding:0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.chips.scroll::-webkit-scrollbar{display:none}
-.chip{font-size:13px;border:1px solid var(--line);background:var(--raised);border-radius:999px;padding:0 13px;min-height:38px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-.chip[aria-pressed="true"]{border-color:var(--s1);color:var(--s1);font-weight:650;background:color-mix(in srgb,var(--s1) 9%,var(--raised))}
-.chip.active{background:color-mix(in srgb,var(--s1) 12%,var(--raised));border-color:transparent;color:var(--text);min-height:32px;font-size:12.5px}
-.chip.active b{font-weight:700;color:var(--s1)}
-.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:40px;cursor:pointer;white-space:nowrap}
-.toggle input{accent-color:var(--s1);width:18px;height:18px;margin:0}
-input[type=range]{width:100%;accent-color:var(--s1);height:28px}
-.lbl{font-size:12px;color:var(--text-2);font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13.5px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--ink-3)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.dark:hover{opacity:.88}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--sunken);color:var(--ink)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px;border-radius:8px}
+.btn.icon{width:36px;padding:0}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border-radius:10px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;height:30px;padding:0 13px;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm),0 0 0 1px var(--line)}
+.seg.sm button{height:26px;padding:0 10px;font-size:12.5px}
+select,input[type=search],input[type=text]{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:9px;height:36px;padding:0 12px}
+select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238b8b92' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer}
+input::placeholder{color:var(--ink-3)}
+.check{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:13.5px}
+.check input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:1.5px solid var(--line-2);border-radius:5px;margin:0;display:grid;place-content:center;flex:none;background:var(--surface);cursor:pointer}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.check small{display:block;color:var(--ink-3);font-size:12px;line-height:1.3}
+input[type=range]{width:100%;accent-color:var(--ink);height:24px}
+.lbl{font-size:12px;font-weight:500;color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;font-size:11px;font-weight:500;background:var(--sunken);color:var(--ink-2);white-space:nowrap;vertical-align:1px;margin-left:6px}
+.tag.est{background:var(--warn-soft);color:var(--warn)}
+.tag.good{background:var(--good-soft);color:var(--good)}
+.save{color:var(--good)}
+.bdot{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
 
 /* ---------- layout ---------- */
-main{padding:18px 0 90px}
+main{padding:52px 0 100px}
 .view{display:none}
 .view.on{display:block}
-.panel{background:var(--pc);border:1px solid var(--line);border-radius:var(--radius-c);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
-.sub{color:var(--text-2);font-size:13px;margin-top:2px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-bottom:14px}
-.grid2 .panel{margin-bottom:0}
-.badge{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--warn-bg);color:var(--warn-fg);margin-left:6px;font-weight:600;vertical-align:1px;white-space:nowrap}
-.badge.grey{background:var(--grid);color:var(--text-2)}
-.badge.good{background:var(--good-bg);color:var(--good)}
-.save{color:var(--good);font-weight:650}
-.empty{text-align:center;padding:28px 10px;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 0}
+.card-head h2{font-size:15px}
+.card-body{padding:18px 20px 20px}
+.sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.stack-y>*+*{margin-top:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.empty{text-align:center;padding:40px 16px;color:var(--ink-2)}
+.empty .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.page-head{margin-bottom:28px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.eyebrow .live{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.page-head h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;letter-spacing:-.035em;font-weight:650;max-width:780px}
+.page-head p.lede{font-size:16px;color:var(--ink-2);max-width:620px;margin-top:12px;line-height:1.55}
 
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:end;margin-bottom:14px}
-.hero p{margin:4px 0 0;color:var(--text-2);font-size:14px;max-width:720px}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
-.wbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--grid);margin-top:10px;max-width:520px}
-.wbar span{display:block;height:100%}
-.wlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--text-2);margin-top:6px}
-.wlegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.hero-actions .btn{flex:1;min-height:46px}h1{font-size:21px}}
-
-/* ---------- toolbar + filters ---------- */
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.toolbar .search{flex:1 1 260px;position:relative}
-.toolbar .search input{width:100%;padding-left:34px}
-.toolbar .search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--text-2);font-size:17px}
-.filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end}
-.filters .field{display:flex;flex-direction:column;gap:3px}
-.filters .group{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center}
-.sheet-head,.sheet-foot{display:none}
-.pop{position:relative}
-.pop-panel{position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:var(--raised);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 34px rgba(0,0,0,.2);padding:12px;min-width:260px;display:none}
-.pop-panel.open{display:block}
-.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;max-height:300px;overflow:auto}
-.brand-grid label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:38px;cursor:pointer}
-.brand-grid input{width:17px;height:17px;accent-color:var(--s1)}
-.activebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
-.activebar:empty{display:none}
-.hint{font-size:12.5px;color:var(--text-2);margin:4px 0 0}
-#b-filters{display:none}
-@media (max-width:760px){
-  #b-filters{display:inline-flex}
-  .filters{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--pc);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:14px;max-height:85vh;overflow:auto;transform:translateY(105%);transition:transform .2s ease;visibility:hidden}
-  .filters.open{transform:none;visibility:visible}
-  .filters .field select,.filters .field>.btn{width:100%}
-  .pop-panel{position:static;box-shadow:none;margin-top:6px}
-  .sheet-head{display:flex;justify-content:space-between;align-items:center}
-  .sheet-foot{display:flex;gap:8px}
-  .sheet-foot .btn{flex:1;min-height:46px}
-  select,input[type=search],input[type=text]{font-size:16px;min-height:44px}
-}
-
-/* ---------- preferences ---------- */
-.prefs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.prefs-row .chips{flex:1 1 300px}
-.tune{display:none;margin:0 0 12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* ---------- index chart (hero) ---------- */
+.prio{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.prio .wdesc{font-size:12.5px;color:var(--ink-3)}
+.prio .wdesc b{color:var(--ink-2);font-weight:500}
+.tune{display:none;padding:16px 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--sunken) 45%,var(--surface))}
 .tune.open{display:block}
-.prefs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 28px}
-.sl{display:grid;grid-template-columns:100px 1fr 46px;align-items:center;gap:10px;font-size:14px;min-height:44px}
-.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+.tune-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 32px}
+.sl{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:12px;min-height:40px;font-size:13.5px}
+.sl output{text-align:right;font-family:var(--mono);font-size:13px}
+.sl input:disabled{opacity:.35}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.45}
+.idx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 4px}
+.ibars{padding:6px 20px 8px}
+.ibar{display:grid;grid-template-columns:22px minmax(150px,220px) 1fr 86px;align-items:center;gap:14px;height:34px;padding:0 8px;margin:0 -8px;border-radius:8px;cursor:pointer;text-align:left;border:0;background:none;width:calc(100% + 16px)}
+.ibar:hover,.ibar:focus-visible{background:var(--sunken)}
+.ibar .rk{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.ibar .nm{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibar .nm span{overflow:hidden;text-overflow:ellipsis}
+.ibar .track{position:relative;height:18px}
+.ibar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;min-width:2px}
+.ibar .val{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;padding-left:8px;white-space:nowrap}
+.ibar .pr{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.ibar.sel .nm{color:var(--accent)}
+.idx-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px 20px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.blegend{display:flex;flex-wrap:wrap;gap:4px 14px}
+.blegend span{display:inline-flex;align-items:center;gap:6px}
 
-/* ---------- best-for tabs + table ---------- */
-.bestfor{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:-6px -16px 0;padding:0 16px}
+/* ---------- table card ---------- */
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1 1 240px;min-width:200px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.search input{width:100%;padding-left:34px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pop{position:relative}
+.pop>.btn[aria-expanded="true"]{border-color:var(--ink)}
+.pop-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:40;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-lg);padding:8px 14px 12px;min-width:280px;display:none}
+.pop-panel.open{display:block}
+.pop-panel h4{margin:8px 0 2px;font-size:12px;font-weight:500;color:var(--ink-3)}
+.brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-height:260px;overflow:auto}
+.dotflag{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:2px}
+.sheet-head,.sheet-foot,#b-filters{display:none}
+.activebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--sunken) 40%,var(--surface))}
+.activebar:empty{display:none}
+.achip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 6px 0 10px;border-radius:7px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;cursor:pointer}
+.achip:hover{border-color:var(--ink-3)}
+.achip svg{width:12px;height:12px;color:var(--ink-3)}
+.bestfor{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .bestfor::-webkit-scrollbar{display:none}
-.bestfor button{border:0;background:none;padding:10px 12px;min-height:46px;cursor:pointer;color:var(--text-2);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
-.bestfor button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--s1)}
-.bf-note{font-size:13px;color:var(--text-2);margin:10px 0 2px}
-.tbl-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
-table.lb{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
-table.lb th{text-align:right;font-size:12px;color:var(--text-2);font-weight:650;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;user-select:none}
-table.lb th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 0}
+.bestfor button{border:0;background:none;padding:12px 0 11px;cursor:pointer;color:var(--ink-3);font-weight:500;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.bestfor button:hover{color:var(--ink)}
+.bestfor button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lb-note{padding:10px 20px 0;font-size:12.5px;color:var(--ink-3)}
+.tbl-wrap{overflow-x:auto}
+table.lb{border-collapse:collapse;width:100%;font-size:13.5px}
+table.lb th{position:sticky;top:0;text-align:right;font-size:12px;color:var(--ink-3);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface)}
+table.lb th button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:2px 0}
+table.lb th button:hover{color:var(--ink)}
 table.lb th.l,table.lb td.l{text-align:left}
-table.lb th[aria-sort="descending"] button::after{content:" ▼";font-size:8px}
-table.lb th[aria-sort="ascending"] button::after{content:" ▲";font-size:8px}
-table.lb td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
-table.lb tbody tr{cursor:pointer}
-table.lb tbody tr:hover td,table.lb tbody tr.hl td{background:color-mix(in srgb,var(--s1) 6%,transparent)}
-.rk{color:var(--text-2);width:30px;font-weight:600}
-.ph-name{font-weight:650;white-space:normal}
-.ph-sub{font-size:12.5px;color:var(--text-2);white-space:normal}
-.ph-grades{display:none;font-size:12.5px;color:var(--text-2);margin-top:2px;white-space:normal}
-.idx{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:140px}
-.idx .tr{flex:1;height:8px;background:var(--grid);border-radius:4px;max-width:100px;overflow:hidden}
-.idx .fill{display:block;height:100%;background:var(--s1);border-radius:4px}
-.idx b{min-width:36px;font-size:15px}
-.gbar{display:inline-flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:50px}
-.gbar i{display:block;height:4px;border-radius:2px;background:var(--s1);opacity:.75}
-.pay b{display:block;font-size:14.5px}
-.pay .brk{font-size:12px;color:var(--text-2);display:block}
-.cmp-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--raised);cursor:pointer;font-size:18px;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center}
-.cmp-btn[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
-.more{display:flex;justify-content:center;margin-top:12px}
-@media (max-width:760px){
-  .hide-m{display:none}
-  .ph-grades{display:block}
-  .idx{min-width:0}.idx .tr{display:none}
-  table.lb td,table.lb th{padding:9px 3px}
-  .tbl-wrap{margin:0 -10px;padding:0 6px}
-  .idx b{min-width:0;font-size:14.5px}
-  .pay b{font-size:13.5px}
-  .rk{width:20px}
-  .cmp-btn{width:38px;height:44px}
-}
+table.lb th[aria-sort="descending"] button::after{content:" ↓"}
+table.lb th[aria-sort="ascending"] button::after{content:" ↑"}
+table.lb td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+table.lb tbody tr{cursor:pointer;transition:background .1s}
+table.lb tbody tr:hover td{background:color-mix(in srgb,var(--sunken) 60%,transparent)}
+table.lb tbody tr:last-child td{border-bottom:0}
+td.rk{color:var(--ink-3);font-family:var(--mono);font-size:12px;width:36px;text-align:left!important;padding-right:0!important}
+.pn{display:flex;align-items:flex-start;gap:10px}
+.pn .bdot{margin-top:6px}
+.pn b{font-weight:550;white-space:normal}
+.pn small{display:block;font-size:12px;color:var(--ink-3);white-space:normal;margin-top:1px}
+.pn .mg{display:none;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-top:3px}
+.score{display:inline-flex;align-items:center;gap:10px}
+.score .tr{width:64px;height:4px;border-radius:3px;background:var(--sunken);overflow:hidden}
+.score .tr i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.score b{font-family:var(--mono);font-weight:600;font-size:14px;min-width:34px}
+td.g{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+td.g.hi{color:var(--ink);font-weight:600}
+.pay b{display:block;font-family:var(--mono);font-weight:500;font-size:13.5px}
+.pay small{display:block;font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+.pay small.save{color:var(--good)}
+.cmp-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);padding:0}
+.cmp-btn:hover{border-color:var(--ink);color:var(--ink)}
+.cmp-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.more{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
 
 /* ---------- charts ---------- */
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;overflow:visible}
-.chart text{font-family:var(--font);fill:var(--text-2);font-size:11px}
-.chart .lab{fill:var(--text);font-size:11px}
-.chart .gl{stroke:var(--grid);stroke-width:1}
-.chart .ax{stroke:var(--line)}
+.chart text{font-family:var(--mono);fill:var(--ink-3);font-size:10.5px}
+.chart .lab{font-family:var(--sans);fill:var(--ink);font-size:11.5px;font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.chart .axl{font-family:var(--sans);fill:var(--ink-3);font-size:11.5px}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ax{stroke:var(--line-2)}
 .pt{cursor:pointer}
 .pt:focus{outline:none}
-.pt:focus-visible circle:last-child,.pt:hover circle:last-child,.pt.hl circle:last-child{stroke:var(--text);stroke-width:2.5}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--text-2);margin-top:8px}
-.legend i{display:inline-block;vertical-align:-1px;margin-right:5px}
-.sw-dot{width:10px;height:10px;border-radius:50%;background:var(--dot)}
-.sw-est{width:10px;height:10px;border-radius:50%;border:2px dashed var(--dot)}
-.sw-hi{width:10px;height:10px;border-radius:50%;background:var(--s1)}
-.sw-hollow{width:10px;height:10px;border-radius:50%;border:2px solid var(--s1)}
-.sw-line{width:18px;height:0;border-top:2px solid var(--s2)}
+.pt:focus-visible circle:last-child,.pt:hover circle:last-child,.pt.hl circle:last-child{stroke:var(--ink);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink-3);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw-dot{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.sw-est{width:9px;height:9px;border-radius:50%;border:1.5px dashed var(--dot)}
+.sw-hi{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.sw-hollow{width:9px;height:9px;border-radius:50%;border:2px solid var(--accent)}
+.sw-line{width:16px;height:0;border-top:2px solid var(--frontier)}
 .sw-zone{width:14px;height:10px;background:var(--zone);border:1px solid var(--line)}
-.tip{position:absolute;pointer-events:none;z-index:90;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.22);min-width:210px;display:none}
-.tip b{font-size:13.5px}
-.tip table{border-collapse:collapse;margin-top:4px;width:100%}
-.tip td{padding:1px 0;font-variant-numeric:tabular-nums}
-.tip td+td{text-align:right;padding-left:12px}
+.tip{position:absolute;pointer-events:none;z-index:90;background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:12.5px;box-shadow:var(--shadow-lg);min-width:220px;display:none}
+.tip b{font-weight:600;font-size:13px}
+.tip table{border-collapse:collapse;margin-top:6px;width:100%}
+.tip td{padding:1.5px 0;color:var(--ink-2)}
+.tip td+td{text-align:right;padding-left:14px;font-family:var(--mono);color:var(--ink)}
 
 /* ---------- compare ---------- */
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.slot{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--raised);position:relative;min-height:112px;display:flex;flex-direction:column;gap:3px}
-.slot .bar{height:4px;border-radius:2px;margin-bottom:6px;margin-right:34px}
-.slot .nm{font-weight:700;font-size:15px;line-height:1.25;padding-right:26px}
-.slot .x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--text-2);cursor:pointer;font-size:16px;border-radius:8px}
-.slot .x:hover{background:var(--grid)}
-.slot.add{border-style:dashed;justify-content:center;background:transparent}
-.slot .crown{color:#b68a00;font-size:12px;font-weight:700}
-@media (max-width:760px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.slot{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;background:var(--surface);min-height:120px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm)}
+.slot .bar{height:3px;border-radius:2px;width:28px;margin-bottom:10px}
+.slot .nm{font-weight:600;font-size:15px;line-height:1.25;padding-right:28px;letter-spacing:-.01em;text-decoration:none}
+.slot .nm:hover{text-decoration:underline}
+.slot .meta{font-size:12px;color:var(--ink-3)}
+.slot .fig{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:13px;display:flex;gap:12px}
+.slot .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;background:none;color:var(--ink-3);cursor:pointer;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.slot .x:hover{background:var(--sunken);color:var(--ink)}
+.slot .top-tag{position:absolute;top:13px;left:50px;font-size:11px;font-weight:500;color:var(--good)}
+.slot.add{border-style:dashed;background:transparent;box-shadow:none;justify-content:center}
+@media (max-width:820px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .picker{position:relative}
 .picker input{width:100%}
-.pk-list{position:absolute;left:0;top:calc(100% + 4px);z-index:45;background:var(--raised);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.22);max-height:320px;overflow:auto;display:none;width:max(100%,300px);max-width:calc(100vw - 40px)}
+.pk-list{position:absolute;left:0;top:calc(100% + 6px);z-index:45;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-lg);max-height:340px;overflow:auto;display:none;width:max(100%,320px);max-width:calc(100vw - 48px);padding:6px}
 .pk-list.open{display:block}
-.pk-list button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 12px;min-height:46px;cursor:pointer;font-size:14px}
-.pk-list button[aria-selected="true"],.pk-list button:hover{background:color-mix(in srgb,var(--s1) 10%,transparent)}
-.pk-list .muted{font-size:12.5px}
-.cmp-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
-.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.reason{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--raised)}
-.reason h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.reason h3 i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.reason ul{margin:0;padding-left:18px;font-size:13.5px}
-.reason li{margin:3px 0}
-.catwin{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.stickybar{position:sticky;top:var(--top-h);z-index:20;background:var(--pc);border-bottom:2px solid var(--line);display:grid;margin:0 -16px;padding:8px 16px}
-.stickybar div{font-size:13px;padding:0 6px;overflow:hidden}
-.stickybar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;table-layout:fixed}
-table.cmp th,table.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
-table.cmp th[scope=row]{text-align:left;color:var(--text-2);font-weight:600;font-size:13px;overflow-wrap:normal;hyphens:auto}
-table.cmp td{font-variant-numeric:tabular-nums}
-table.cmp tr.grp th{background:var(--grid);color:var(--text);font-size:12px;text-transform:uppercase;letter-spacing:.05em;text-align:left}
-.win{font-weight:700;color:var(--good)}
-.tie{color:var(--text-2)}
-.minibar{height:6px;background:var(--grid);border-radius:3px;margin-top:5px;overflow:hidden}
-.minibar span{display:block;height:100%;border-radius:3px}
-.verdict{font-size:15px;line-height:1.55;margin:0}
-@media (max-width:760px){table.cmp{font-size:12.5px}table.cmp th,table.cmp td{padding:8px 4px}}
+.pk-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:0 10px;height:40px;border-radius:7px;cursor:pointer;font-size:13.5px}
+.pk-list button[aria-selected="true"],.pk-list button:hover{background:var(--sunken)}
+.pk-list .num{font-size:12px;color:var(--ink-3)}
+.cmp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 400px}
+.sugg .btn small{color:var(--ink-3);font-weight:400}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.reason{border:1px solid var(--line);border-radius:10px;padding:14px}
+.reason h3{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:8px}
+.reason ul{margin:0;padding:0;list-style:none;font-size:13px;color:var(--ink-2)}
+.reason li{padding:3px 0 3px 16px;position:relative}
+.reason li::before{content:"";position:absolute;left:2px;top:11px;width:6px;height:1.5px;background:var(--ink-3)}
+.reason li b{color:var(--ink);font-weight:550}
+.catwin{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.catwin .tag{margin:0}
+.stickybar{position:sticky;top:var(--top-h);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:grid;padding:10px 20px;border-radius:var(--r) var(--r) 0 0}
+.stickybar div{font-size:13px;padding:0 8px;overflow:hidden}
+.stickybar b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.stickybar .num{font-size:12px;color:var(--ink-3)}
+table.cmp{border-collapse:collapse;width:100%;font-size:13.5px;table-layout:fixed}
+table.cmp th,table.cmp td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:left}
+table.cmp th[scope=row]{color:var(--ink-2);font-weight:500;font-size:13px;overflow-wrap:normal;padding-left:20px}
+table.cmp td:last-child{padding-right:20px}
+table.cmp tr.grp th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding-top:22px;padding-left:20px;border-bottom-color:var(--line-2)}
+table.cmp td .n{font-family:var(--mono)}
+.win{color:var(--good)}
+.win .n{font-weight:600}
+.mk{font-size:12px;margin-left:4px}
+.tie{color:var(--ink-3)}
+.minibar{height:4px;background:var(--sunken);border-radius:2px;margin-top:7px;overflow:hidden;max-width:180px}
+.minibar span{display:block;height:100%;border-radius:2px}
+.verdict{font-size:16px;line-height:1.6;letter-spacing:-.01em}
+@media (max-width:760px){table.cmp{font-size:12.5px}table.cmp th,table.cmp td{padding:9px 4px}table.cmp th[scope=row],table.cmp tr.grp th{padding-left:14px}table.cmp td:last-child{padding-right:12px}.stickybar{padding:8px 12px}}
 
 /* ---------- tray ---------- */
-.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:var(--raised);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:8px;display:none;align-items:center;gap:8px;max-width:calc(100% - 20px)}
+.tray{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px 6px 6px 14px;display:none;align-items:center;gap:10px;max-width:calc(100% - 24px)}
 .tray.on{display:flex}
-.tray .tchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:56vw}
-.tray .tchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:0 2px 0 10px;font-size:12.5px;white-space:nowrap;background:var(--pc)}
-.tray .tchip button{border:0;background:none;width:32px;height:32px;cursor:pointer;color:var(--text-2)}
-@media (max-width:760px){.tray{bottom:calc(64px + env(safe-area-inset-bottom))}.tray .tchips{max-width:48vw}}
+.tray .tl{font-size:13px;font-weight:500;white-space:nowrap}
+.tray .tchips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:520px}
+.tray .tchip{display:inline-flex;align-items:center;gap:2px;height:28px;border-radius:7px;padding:0 2px 0 9px;font-size:12.5px;white-space:nowrap;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tray .tchip button{border:0;background:none;width:24px;height:24px;cursor:pointer;color:inherit;opacity:.6;display:flex;align-items:center;justify-content:center}
+.tray .tchip button:hover{opacity:1}
+.tray .go{height:32px;padding:0 12px;border-radius:9px;background:var(--bg);color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 
 /* ---------- drawer + modal ---------- */
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:60;display:none}
+.backdrop{position:fixed;inset:0;background:rgba(10,10,11,.4);backdrop-filter:blur(2px);z-index:60;display:none}
 .backdrop.on{display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--pc);z-index:61;border-left:1px solid var(--line);box-shadow:-10px 0 40px rgba(0,0,0,.25);transform:translateX(102%);transition:transform .2s ease;overflow-y:auto;display:flex;flex-direction:column;visibility:hidden}
+.drawer{position:fixed;top:8px;right:8px;bottom:8px;width:min(560px,calc(100% - 16px));background:var(--surface);z-index:61;border-radius:16px;box-shadow:var(--shadow-lg);transform:translateX(110%);transition:transform .22s cubic-bezier(.2,.8,.2,1);overflow-y:auto;display:flex;flex-direction:column;visibility:hidden}
 .drawer.on{transform:none;visibility:visible}
-.dr-head{position:sticky;top:0;z-index:2;background:var(--pc);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:flex-start}
-.dr-head h2{font-size:20px}
-.dr-body{padding:4px 16px 20px;flex:1}
-.dr-foot{position:sticky;bottom:0;background:var(--pc);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
-.dr-foot .btn{flex:1;min-height:46px}
-.close{width:44px;height:44px;font-size:22px;border:1px solid var(--line);background:var(--raised);border-radius:10px;cursor:pointer;flex:none}
-.drawer h3,.modal h3{margin:18px 0 8px}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.kv div{background:var(--raised);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
-.kv span{display:block;font-size:11px;color:var(--text-2);text-transform:uppercase;letter-spacing:.04em}
-.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.drawer:focus,.modal:focus{outline:none}
+.dr-head{position:sticky;top:0;z-index:2;background:var(--surface);padding:18px 20px 14px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.dr-head h2{font-size:22px;letter-spacing:-.03em}
+.dr-head .meta{font-size:12.5px;color:var(--ink-3);margin-bottom:2px;display:flex;align-items:center;gap:7px}
+.dr-body{padding:4px 20px 24px;flex:1}
+.dr-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.dr-foot .btn{flex:1;height:42px}
+.close{width:34px;height:34px;border:0;background:var(--sunken);border-radius:9px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+.close:hover{color:var(--ink)}
+.drawer h3,.modal h3{font-size:13px;font-weight:600;margin:24px 0 10px;letter-spacing:-.01em}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:18px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv div{background:var(--surface);padding:10px 12px}
+.kv span{display:block;font-size:11.5px;color:var(--ink-3)}
+.kv b{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.03em}
+.kv b.t{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0}
 @media (max-width:480px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stack{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--grid)}
-.stack span{display:block;height:100%}
-table.mini{border-collapse:collapse;width:100%;font-size:13.5px}
-table.mini th,table.mini td{padding:7px 8px 7px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-table.mini th{color:var(--text-2);font-weight:600;font-size:12.5px}
-table.mini tr.best td{background:var(--good-bg)}
+.sbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--sunken);gap:2px}
+.sbar span{display:block;height:100%}
+.slegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2);margin-top:8px}
+.slegend span{display:inline-flex;align-items:center;gap:6px}
+.slegend i{width:8px;height:8px;border-radius:2px}
+table.mini{border-collapse:collapse;width:100%;font-size:13px}
+table.mini th,table.mini td{padding:9px 10px 9px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.mini th{color:var(--ink-3);font-weight:500;font-size:12px}
+table.mini td.n{font-family:var(--mono)}
+table.mini tr.best td:first-child{box-shadow:inset 2px 0 0 var(--good);padding-left:10px}
+table.mini a{text-decoration:none;font-weight:500}
+table.mini a:hover{text-decoration:underline}
 .vchips{display:flex;flex-wrap:wrap;gap:6px}
-.vchips .chip{flex-direction:column;align-items:flex-start;gap:0;min-height:48px;border-radius:10px;padding:5px 12px;line-height:1.25}
-.vchips .chip small{font-size:12px;color:var(--text-2);font-weight:500}
-.fine{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.fine span{font-size:11.5px;background:var(--grid);color:var(--text-2);border-radius:4px;padding:1px 6px}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:62;width:min(660px,calc(100% - 20px));max-height:calc(100% - 30px);overflow:auto;background:var(--pc);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column}
+.vchip{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line-2);border-radius:10px;padding:7px 12px;background:var(--surface);cursor:pointer;text-align:left;line-height:1.3}
+.vchip small{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.vchip[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fine{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fine span{font-size:11px;background:var(--sunken);color:var(--ink-2);border-radius:4px;padding:1px 6px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:62;width:min(620px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-lg);display:none;flex-direction:column}
 .modal.on{display:flex}
-.modal .q{margin:14px 0}
-.modal .q .lbl{display:block;margin-bottom:6px}
-.pick3{display:grid;gap:8px;margin-top:6px}
-.pick3 button{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--raised);border-radius:11px;padding:10px 12px;cursor:pointer;min-height:60px}
-.pick3 .n{font-weight:800;color:var(--s1);font-size:18px}
-.finder-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--s1) 14%,var(--pc)),color-mix(in srgb,var(--s4) 12%,var(--pc)));border:1px solid var(--line);border-radius:var(--radius-c);padding:14px 16px;margin-bottom:14px}
+.q{margin:18px 0 0}
+.q .lbl{display:block;margin-bottom:8px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.q .lbl b{font-family:var(--mono);color:var(--ink-3);font-weight:500;margin-right:6px}
+.q .seg{flex-wrap:wrap}
+.opts3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;text-align:left;background:var(--surface);cursor:pointer;line-height:1.3}
+.opt b{display:block;font-weight:550;font-size:13.5px}
+.opt small{color:var(--ink-3);font-size:12px}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+@media (max-width:520px){.opts3{grid-template-columns:1fr}}
+.pick3{display:grid;gap:8px}
+.pick3 button{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer}
+.pick3 button:hover{border-color:var(--ink-3)}
+.pick3 .n{font-family:var(--mono);font-weight:600;color:var(--ink-3)}
+.pick3 b{font-weight:600}
+.pick3 small{display:block;font-size:12.5px;color:var(--ink-2)}
+.pick3 .r{text-align:right;font-family:var(--mono)}
+.pick3 .r small{font-size:11.5px;color:var(--ink-3)}
 
 /* ---------- offers + method ---------- */
-details.ph{border-top:1px solid var(--line);padding:10px 0}
-details.ph summary{cursor:pointer;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;min-height:36px}
-details.ph summary b{min-width:190px}
-details.ph table{border-collapse:collapse;margin:8px 0;font-size:13px;width:100%}
-details.ph td,details.ph th{padding:5px 10px 5px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-details.ph th{color:var(--text-2);font-weight:600}
-.method h3{font-size:15px;margin:18px 0 6px}
-.method ul{margin:4px 0 8px;padding-left:20px}
-.method li{margin:5px 0}
-footer{color:var(--text-2);font-size:12.5px;text-align:center;padding:10px 16px 30px}
+details.ph{border-bottom:1px solid var(--line)}
+details.ph:last-of-type{border-bottom:0}
+details.ph summary{cursor:pointer;display:grid;grid-template-columns:minmax(180px,260px) 1fr auto;gap:4px 16px;align-items:center;padding:12px 20px;list-style:none}
+details.ph summary::-webkit-details-marker{display:none}
+details.ph summary:hover{background:color-mix(in srgb,var(--sunken) 50%,transparent)}
+details.ph summary b{font-weight:550;display:flex;align-items:center;gap:8px}
+details.ph summary .num{font-size:12.5px;color:var(--ink-2)}
+details.ph .inner{padding:0 20px 16px}
+details.ph table{border-collapse:collapse;font-size:13px;width:100%}
+details.ph td,details.ph th{padding:7px 12px 7px 0;text-align:left;border-bottom:1px solid var(--line)}
+details.ph td.n{font-family:var(--mono)}
+details.ph th{color:var(--ink-3);font-weight:500;font-size:12px}
+@media (max-width:640px){details.ph summary{grid-template-columns:1fr;padding:12px 16px}details.ph .inner{padding:0 16px 14px}}
+.prose{max-width:720px}
+.prose h2{font-size:18px;margin:32px 0 10px}
+.prose h2:first-of-type{margin-top:8px}
+.prose p,.prose li{color:var(--ink-2);font-size:14.5px;line-height:1.65}
+.prose ul{padding-left:18px;margin:8px 0}
+.prose li{margin:6px 0}
+.prose b{color:var(--ink);font-weight:550}
+.formula{font-family:var(--mono);font-size:13px;background:var(--sunken);border-radius:10px;padding:14px 16px;color:var(--ink);line-height:1.7;margin:10px 0}
+footer{border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;padding:22px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{color:var(--ink-2)}
+
+/* ---------- mobile ---------- */
+.bnav{display:none}
+@media (max-width:820px){
+  .wrap{padding:0 16px}
+  nav.tabs{display:none}
+  .top .wrap{gap:12px}
+  #b-finder-top span{display:none}
+  main{padding:24px 0 150px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;text-decoration:none;color:var(--ink-3);font-size:10.5px;font-weight:500;position:relative}
+  .bnav a svg{width:20px;height:20px}
+  .bnav a[aria-current="page"]{color:var(--ink)}
+  .bnav .count{position:absolute;top:6px;left:calc(50% + 5px);height:16px;min-width:16px;font-size:10px}
+  .card-head,.card-body,.prio,.tune,.idx-head,.ibars,.idx-foot,.tbar,.activebar,.lb-note{padding-left:16px;padding-right:16px}
+  .bestfor{padding:0 16px;gap:18px}
+  .ibar{grid-template-columns:18px 1fr 64px;grid-template-rows:auto auto;height:auto;padding:7px 8px;row-gap:5px}
+  .ibar .nm{grid-column:2;grid-row:1}
+  .ibar .pr{grid-column:3;grid-row:1}
+  .ibar .rk{grid-row:1/3}
+  .ibar .track{grid-column:2/4;grid-row:2;height:14px}
+  .ibar .val{font-size:11.5px}
+  #b-filters{display:inline-flex}
+  .filters{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:16px;max-height:86%;overflow:auto;transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+  .filters.open{transform:none;visibility:visible}
+  .filters .fsel{display:flex;flex-direction:column;gap:6px}
+  .filters select{width:100%;height:44px;font-size:16px}
+  .filters .pop>.btn{display:none}
+  .brand-grid{max-height:none}
+  .filters .pop-panel{display:block;position:static;box-shadow:none;padding:0;min-width:0}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center}
+  .sheet-head h2{font-size:17px}
+  .sheet-foot{display:flex;gap:8px;position:sticky;bottom:0;background:var(--surface);padding-top:8px}
+  .sheet-foot .btn{flex:1;height:46px}
+  input[type=search],input[type=text]{font-size:16px;height:42px}
+  .check{min-height:44px}
+  .hide-m{display:none}
+  table.lb th,table.lb td{padding:12px 4px}
+  table.lb th:first-child,table.lb td:first-child{padding-left:14px}
+  table.lb th:last-child,table.lb td:last-child{padding-right:12px}
+  td.rk{width:24px}
+  .pay b{font-size:13px}
+  .score b{min-width:0}
+  #presets{display:flex;width:100%}
+  #presets button{flex:1;padding:0 6px;font-size:13px}
+  .pn .mg{display:block}
+  .pn .bdot{display:none}
+  .score .tr{display:none}
+  .cmp-btn{width:34px;height:34px}
+  .tray{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .tray .tchips{max-width:46vw}
+  .tray .tl{display:none}
+  footer{padding-bottom:90px}
+}
+@media (min-width:821px){.filters .fsel .lbl{display:none}}
 </style>
 </head>
 <body>
-<noscript><p style="padding:20px">Phone Index needs JavaScript to rank and compare phones. The raw data is in <a href="data/phones.json">data/phones.json</a>.</p></noscript>
+<noscript><p style="padding:24px">Phone Index needs JavaScript to rank and compare phones. The raw data is in <a href="data/phones.json">data/phones.json</a>.</p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.4"/><circle cx="13" cy="10" r="1.4"/><circle cx="18" cy="7" r="1.4"/><circle cx="16" cy="14" r="1.4"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="2"/><rect x="13.5" y="4" width="7" height="16" rx="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.2 6.2a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#leaderboard"><i aria-hidden="true"></i>Phone Index <small id="tagline">India</small></a>
+    <a class="logo" href="#leaderboard" aria-label="Phone Index home">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="currentColor"/><rect x="5" y="12" width="3" height="5" rx="1" fill="var(--bg)"/><rect x="9.5" y="8" width="3" height="9" rx="1" fill="var(--bg)"/><rect x="14" y="5" width="3" height="12" rx="1" fill="var(--accent)"/></svg>
+      Phone Index
+    </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#leaderboard" data-view="leaderboard">Ranking</a>
       <a href="#charts" data-view="charts">Charts</a>
-      <a href="#compare" data-view="compare">Compare<span class="count" data-count hidden></span></a>
+      <a href="#compare" data-view="compare">Compare <span class="count" data-count hidden></span></a>
       <a href="#offers" data-view="offers">Prices &amp; offers</a>
-      <a href="#method" data-view="method">How it works</a>
+      <a href="#method" data-view="method">Method</a>
     </nav>
-    <span style="flex:1"></span>
-    <div class="seg" role="group" aria-label="Pricing region">
-      <button type="button" data-region="IN" aria-pressed="true">₹ India</button>
-      <button type="button" data-region="US" aria-pressed="false">$ US</button>
+    <div class="top-right">
+      <div class="seg sm" role="group" aria-label="Pricing region">
+        <button type="button" data-region="IN" aria-pressed="true">India ₹</button>
+        <button type="button" data-region="US" aria-pressed="false">US $</button>
+      </div>
+      <button type="button" class="btn dark sm" data-finder id="b-finder-top"><svg class="i"><use href="#i-spark"/></svg><span>Find my phone</span></button>
     </div>
   </div>
 </header>
 <nav class="bnav" aria-label="Sections">
-  <a href="#leaderboard" data-view="leaderboard"><span class="ic" aria-hidden="true">🏆</span>Ranking</a>
-  <a href="#charts" data-view="charts"><span class="ic" aria-hidden="true">📈</span>Charts</a>
-  <a href="#compare" data-view="compare"><span class="ic" aria-hidden="true">⚖️</span>Compare<span class="count" data-count hidden></span></a>
-  <a href="#offers" data-view="offers"><span class="ic" aria-hidden="true">🏷️</span>Deals</a>
-  <a href="#method" data-view="method"><span class="ic" aria-hidden="true">ℹ️</span>About</a>
+  <a href="#leaderboard" data-view="leaderboard"><svg class="i"><use href="#i-rank"/></svg>Ranking</a>
+  <a href="#charts" data-view="charts"><svg class="i"><use href="#i-chart"/></svg>Charts</a>
+  <a href="#compare" data-view="compare"><svg class="i"><use href="#i-cmp"/></svg>Compare<span class="count" data-count hidden></span></a>
+  <a href="#offers" data-view="offers"><svg class="i"><use href="#i-tag"/></svg>Deals</a>
+  <a href="#method" data-view="method"><svg class="i"><use href="#i-info"/></svg>Method</a>
 </nav>
 
 <main class="wrap">
   <!-- ================= RANKING ================= -->
   <section class="view" id="v-leaderboard" aria-labelledby="h-lb">
-    <div class="hero">
-      <div>
-        <h1 id="h-lb">Best phones in India, ranked for you</h1>
-        <p><b>Score</b> (0–100) mixes camera, display, performance and price, weighted the way you choose below. Tap any phone for prices at every store, offers and the test results behind its grades.</p>
-        <div class="wbar" id="wbar" role="img"></div>
-        <div class="wlegend" id="wlegend"></div>
-      </div>
-      <div class="hero-actions">
-        <button type="button" class="btn primary" data-finder>🔎 Find my phone</button>
-      </div>
+    <div class="page-head">
+      <div class="eyebrow"><span class="live" aria-hidden="true"></span><span id="eyebrow"></span></div>
+      <h1 id="h-lb">Which phone is worth your money?</h1>
+      <p class="lede" id="lede">Every phone sold in India this year, scored out of 100 on camera, display, performance and price. Tell it what matters to you and the ranking changes.</p>
     </div>
 
-    <div class="panel">
-      <div class="prefs-row">
-        <span class="lbl">Rank for</span>
-        <div class="chips scroll" role="group" aria-label="Ranking presets" id="presets"></div>
-        <span id="custom-badge"></span>
-        <button type="button" class="btn small" id="b-tune" aria-expanded="false" aria-controls="tune">Fine-tune ▾</button>
-      </div>
-      <div class="tune" id="tune">
-        <div class="prefs-grid">
-          <div class="sl"><label for="w-camera">Camera</label><input id="w-camera" type="range" min="0" max="60" step="5"><output id="o-camera"></output></div>
-          <div class="sl"><label for="w-display">Display</label><input id="w-display" type="range" min="0" max="60" step="5"><output id="o-display"></output></div>
-          <div class="sl"><label for="w-cpu">Performance</label><input id="w-cpu" type="range" min="0" max="60" step="5"><output id="o-cpu"></output></div>
-          <div class="sl"><label for="w-price">Price</label><input id="w-price" type="range" min="0" max="60" step="5"><output id="o-price"></output></div>
-          <div class="sl"><label for="w-size">Screen size</label><input id="w-size" type="range" min="0" max="60" step="5"><output id="o-size"></output></div>
-          <div class="sl"><label for="f-size">My size</label><input id="f-size" type="range" min="6.0" max="7.0" step="0.1"><output id="o-sz"></output></div>
+    <div class="stack-y">
+      <div class="card" id="idx-card">
+        <div class="prio">
+          <div class="seg" role="group" aria-label="What matters most" id="presets"></div>
+          <button type="button" class="btn ghost sm" id="b-tune" aria-expanded="false" aria-controls="tune"><svg class="i"><use href="#i-sliders"/></svg>Customize</button>
+          <span class="wdesc" id="wdesc"></span>
         </div>
-        <p class="hint">Sliders are relative: the percentages always add up to 100%. Screen size gives full marks at your size and none at 0.5″ or more away; leave it at 0% to ignore size.</p>
-      </div>
-
-      <div class="toolbar">
-        <div class="search"><input type="search" id="q" placeholder="Search phones (typos are fine: galxy s25, onepls 15)" aria-label="Search phones" autocomplete="off"></div>
-        <button type="button" class="btn" id="b-filters" aria-expanded="false" aria-controls="filters">⚙ Filters <span class="count" id="f-count" hidden></span></button>
-      </div>
-      <div class="chips scroll" role="group" aria-label="Budget, after offers" id="brackets" style="margin-bottom:12px"></div>
-      <div class="filters" id="filters" role="group" aria-label="Filters">
-        <div class="sheet-head"><h2>Filters</h2><button type="button" class="close" data-close-filters aria-label="Close filters">×</button></div>
-        <div class="field in-only"><span class="lbl">Offers I can use</span>
-          <div class="group">
-            <label class="toggle"><input type="checkbox" id="o-bank"> 💳 Bank card</label>
-            <label class="toggle"><input type="checkbox" id="o-exch"> 🔁 Old phone to exchange</label>
-            <label class="toggle"><input type="checkbox" id="f-student"> 🎓 Student ID</label>
+        <div class="tune" id="tune">
+          <div class="tune-grid">
+            <div class="sl"><label for="w-camera">Camera</label><input id="w-camera" type="range" min="0" max="60" step="5"><output id="o-camera"></output></div>
+            <div class="sl"><label for="w-display">Display</label><input id="w-display" type="range" min="0" max="60" step="5"><output id="o-display"></output></div>
+            <div class="sl"><label for="w-cpu">Performance</label><input id="w-cpu" type="range" min="0" max="60" step="5"><output id="o-cpu"></output></div>
+            <div class="sl"><label for="w-price">Price</label><input id="w-price" type="range" min="0" max="60" step="5"><output id="o-price"></output></div>
+            <div class="sl"><label for="w-size">Screen size</label><input id="w-size" type="range" min="0" max="60" step="5"><output id="o-size"></output></div>
+            <div class="sl"><label for="f-size">My size</label><input id="f-size" type="range" min="6.0" max="7.0" step="0.1"><output id="o-sz"></output></div>
+          </div>
+          <p class="hint">The weights are shares of 100%. Screen size gives full marks at your size and none at 0.5″ or more away; set it to 0% to ignore size.</p>
+        </div>
+        <div class="idx-head">
+          <div><h2 id="idx-title">Phone Index</h2><div class="sub" id="idx-sub"></div></div>
+          <div class="seg sm" role="group" aria-label="Chart type" id="idx-tabs">
+            <button type="button" data-itab="bars" aria-pressed="true">Ranking</button>
+            <button type="button" data-itab="scatter" aria-pressed="false">Score vs price</button>
           </div>
         </div>
-        <label class="field in-only"><span class="lbl">Storage</span>
-          <select id="f-storage"><option value="0">Any (cheapest variant)</option><option value="256">256 GB or more</option><option value="512">512 GB or more</option><option value="1024">1 TB</option></select></label>
-        <div class="field pop"><span class="lbl">Brands</span>
-          <button type="button" class="btn" id="b-brands" aria-expanded="false" aria-controls="brands-panel">All brands ▾</button>
-          <div class="pop-panel" id="brands-panel">
-            <div style="display:flex;gap:6px;margin-bottom:8px"><button type="button" class="chip" id="br-all">Select all</button><button type="button" class="chip" id="br-none">Clear</button></div>
-            <div class="brand-grid" id="brand-grid"></div>
-          </div>
+        <div id="idx-bars" class="ibars"></div>
+        <div id="idx-scatter" class="card-body" hidden><div class="chart" id="hero-chart"></div>
+          <div class="legend"><span><i class="sw-dot"></i>Phone</span><span><i class="sw-est"></i>Estimated grades</span><span><i class="sw-hi"></i>In compare</span><span><i class="sw-line"></i>Best value line: no cheaper phone scores higher</span><span><i class="sw-zone"></i>Cheaper and better than the middle phone</span></div>
         </div>
-        <div class="field"><span class="lbl">Show</span>
-          <div class="group">
-            <label class="toggle"><input type="checkbox" id="f-stock"> In stock only</label>
-            <label class="toggle"><input type="checkbox" id="f-est"> Hide estimated grades</label>
-          </div>
-        </div>
-        <div class="sheet-foot"><button type="button" class="btn" data-reset>Reset</button><button type="button" class="btn primary" data-close-filters id="sheet-go">Show phones</button></div>
+        <div class="idx-foot"><div class="blegend" id="blegend"></div><a href="#lb-card" class="btn ghost sm" id="idx-all">All phones <svg class="i"><use href="#i-down"/></svg></a></div>
       </div>
-      <p class="hint in-only" id="offer-hint"></p>
-      <div class="activebar" id="activebar"></div>
-    </div>
 
-    <div class="finder-cta" id="finder-cta">
-      <div><b>Not sure where to start?</b> <span class="muted">Answer 4 quick questions and get your top 3.</span></div>
-      <button type="button" class="btn primary small" data-finder>Find my phone</button>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head"><div><h2>Score vs price</h2><div class="sub">Each dot is a phone. The orange line joins phones that no cheaper phone beats. Tap a dot to open it.</div></div><a href="#charts" class="btn small ghost">More charts →</a></div>
-      <div class="chart" id="hero-chart"></div>
-      <div class="legend"><span><i class="sw-dot"></i>Phone</span><span><i class="sw-est"></i>Estimated grades</span><span><i class="sw-hi"></i>In your compare list</span><span><i class="sw-line"></i>Value frontier</span><span><i class="sw-zone"></i>Cheaper and better than the median</span></div>
-    </div>
-
-    <div class="panel">
-      <div class="bestfor" role="group" aria-label="Best for" id="bestfor"></div>
-      <div class="bf-note" id="lb-sub" aria-live="polite"></div>
-      <div class="tbl-wrap"><table class="lb" id="lb"></table></div>
-      <div class="more"><button type="button" class="btn" id="b-more"></button></div>
+      <div class="card" id="lb-card">
+        <div class="tbar">
+          <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Search 115 phones (typos are fine)" aria-label="Search phones" autocomplete="off"></label>
+          <button type="button" class="btn" id="b-filters" aria-expanded="false" aria-controls="filters"><svg class="i"><use href="#i-sliders"/></svg>Filters <span class="count" id="f-count" hidden></span></button>
+          <div class="filters" id="filters" role="group" aria-label="Filters">
+            <div class="sheet-head"><h2>Filters</h2><button type="button" class="close" data-close-filters aria-label="Close filters"><svg class="i"><use href="#i-x"/></svg></button></div>
+            <label class="fsel"><span class="lbl">Budget, after offers</span><select id="f-budget" aria-label="Budget"></select></label>
+            <label class="fsel in-only"><span class="lbl">Storage</span><select id="f-storage" aria-label="Storage"><option value="0">Any storage</option><option value="256">256 GB or more</option><option value="512">512 GB or more</option><option value="1024">1 TB</option></select></label>
+            <div class="pop in-only"><button type="button" class="btn" id="b-offers" aria-expanded="false" aria-controls="offers-pop">Offers <span id="offers-n"></span><svg class="i"><use href="#i-down"/></svg></button>
+              <div class="pop-panel" id="offers-pop">
+                <h4>Offers I can use</h4>
+                <label class="check"><input type="checkbox" id="o-bank"><span>Bank card<small>Instant discount with a credit card</small></span></label>
+                <label class="check"><input type="checkbox" id="o-exch"><span>Old phone to exchange<small>Extra bonus on top of the trade-in value</small></span></label>
+                <label class="check"><input type="checkbox" id="f-student"><span>Student ID<small>Used only when it beats the other offers</small></span></label>
+              </div>
+            </div>
+            <div class="pop"><button type="button" class="btn" id="b-more-f" aria-expanded="false" aria-controls="more-pop">More <span id="more-n"></span><svg class="i"><use href="#i-down"/></svg></button>
+              <div class="pop-panel" id="more-pop">
+                <h4>Show</h4>
+                <label class="check"><input type="checkbox" id="f-stock"><span>In stock only</span></label>
+                <label class="check"><input type="checkbox" id="f-est"><span>Lab-tested phones only<small>Hides phones with estimated grades</small></span></label>
+                <h4 style="display:flex;justify-content:space-between;align-items:center">Brands <span><button type="button" class="btn ghost sm" id="br-all">All</button><button type="button" class="btn ghost sm" id="br-none">None</button></span></h4>
+                <div class="brand-grid" id="brand-grid"></div>
+              </div>
+            </div>
+            <div class="sheet-foot"><button type="button" class="btn" data-reset>Reset</button><button type="button" class="btn dark" data-close-filters id="sheet-go">Show phones</button></div>
+          </div>
+        </div>
+        <div class="activebar" id="activebar"></div>
+        <div class="bestfor" role="group" aria-label="Sort by" id="bestfor"></div>
+        <div class="lb-note" id="lb-sub" aria-live="polite"></div>
+        <div class="tbl-wrap"><table class="lb" id="lb"></table></div>
+        <div class="more" id="more-wrap"><button type="button" class="btn" id="b-more"></button></div>
+      </div>
     </div>
   </section>
 
   <!-- ================= CHARTS ================= -->
   <section class="view" id="v-charts" aria-labelledby="h-ch">
-    <div class="hero"><div><h1 id="h-ch">Charts</h1><p>Same phones, four angles. Point at a phone in one chart to light it up in all of them. Search, budget and filters from the Ranking tab apply here too.</p></div></div>
+    <div class="page-head"><h1 id="h-ch">Charts</h1><p class="lede">Each grade plotted against price. Point at a phone in one chart to find it in the others. Your search, budget and filters apply here too.</p></div>
     <div class="grid2">
-      <div class="panel"><h2>Score vs price</h2><div class="sub">Higher and further left is better value.</div><div class="chart" id="sm-total"></div></div>
-      <div class="panel"><h2>Camera vs price</h2><div class="sub">Camera grade, 0–10.</div><div class="chart" id="sm-camera"></div></div>
-      <div class="panel"><h2>Performance vs price</h2><div class="sub">Geekbench 6 multicore ÷ 1,100.</div><div class="chart" id="sm-cpu"></div></div>
-      <div class="panel"><h2>Display vs price</h2><div class="sub">Display grade, 0–10.</div><div class="chart" id="sm-display"></div></div>
+      <div class="card"><div class="card-head"><div><h2>Score vs price</h2><div class="sub">Up and to the left is better value.</div></div></div><div class="card-body"><div class="chart" id="sm-total"></div></div></div>
+      <div class="card"><div class="card-head"><div><h2>Camera vs price</h2><div class="sub">Camera grade out of 10.</div></div></div><div class="card-body"><div class="chart" id="sm-camera"></div></div></div>
+      <div class="card"><div class="card-head"><div><h2>Performance vs price</h2><div class="sub">Geekbench 6 multicore ÷ 1,100.</div></div></div><div class="card-body"><div class="chart" id="sm-cpu"></div></div></div>
+      <div class="card"><div class="card-head"><div><h2>Display vs price</h2><div class="sub">Display grade out of 10.</div></div></div><div class="card-body"><div class="chart" id="sm-display"></div></div></div>
     </div>
-    <div class="legend" style="margin:-4px 0 14px"><span><i class="sw-dot"></i>Phone</span><span><i class="sw-est"></i>Estimated grades</span><span><i class="sw-hi"></i>In your compare list</span><span><i class="sw-line"></i>Value frontier: no cheaper phone scores higher</span></div>
-    <div class="panel">
-      <h2>Camera vs performance</h2><div class="sub">Price left out. Top right = best all-rounders. Bigger dot = higher price.</div>
-      <div class="chart" id="scatter2"></div>
-    </div>
+    <div class="legend" style="margin:14px 0 20px"><span><i class="sw-dot"></i>Phone</span><span><i class="sw-est"></i>Estimated grades</span><span><i class="sw-hi"></i>In compare</span><span><i class="sw-line"></i>Best value line</span></div>
+    <div class="card"><div class="card-head"><div><h2>Camera vs performance</h2><div class="sub">Price left out. Top right is the best all-rounder. Bigger dot means higher price.</div></div></div><div class="card-body"><div class="chart" id="scatter2"></div></div></div>
   </section>
 
   <!-- ================= COMPARE ================= -->
   <section class="view" id="v-compare" aria-labelledby="h-cmp">
-    <div class="hero"><div><h1 id="h-cmp">Compare phones</h1><p>Add up to 4 phones. Green ✓ = better. ≈ = too close to matter.</p></div></div>
-    <div class="panel">
-      <div class="slots" id="slots"></div>
-      <div class="cmp-tools" id="cmp-tools"></div>
-    </div>
-    <div id="cmp-body"></div>
+    <div class="page-head"><h1 id="h-cmp">Compare</h1><p class="lede">Up to four phones side by side. Green marks the better phone in each row; ≈ means the gap is too small to matter.</p></div>
+    <div class="slots" id="slots"></div>
+    <div class="cmp-tools" id="cmp-tools"></div>
+    <div id="cmp-body" style="margin-top:20px"></div>
   </section>
 
   <!-- ================= OFFERS ================= -->
   <section class="view" id="v-offers" aria-labelledby="h-of">
-    <div class="hero"><div><h1 id="h-of">Prices, variants and offers</h1><p>Every variant with its lowest price, and each bank-card, exchange and student offer we found. The Ranking tab's search and brand filters apply here.</p></div></div>
-    <div class="panel">
-      <h2>What shop deals do to the score</h2><div class="sub" id="d-sub"></div>
-      <div class="chart" id="deals"></div>
-      <div class="legend"><span><i class="sw-hi"></i>Price at your settings</span><span><i class="sw-hollow"></i>Shop quote or claimed price</span><span><i class="sw-line" style="border-top-style:dashed"></i>Today's leader</span></div>
+    <div class="page-head"><h1 id="h-of">Prices &amp; offers</h1><p class="lede">Every variant with its lowest price, and each bank-card, exchange and student offer we found. Your search and brand filters apply here.</p></div>
+    <div class="stack-y">
+      <div class="card"><div class="card-head"><div><h2>What shop deals do to the score</h2><div class="sub" id="d-sub"></div></div></div><div class="card-body"><div class="chart" id="deals"></div>
+        <div class="legend"><span><i class="sw-hi"></i>Price at your settings</span><span><i class="sw-hollow"></i>Shop quote or claimed price</span><span><i class="sw-line" style="border-top-style:dashed"></i>Today's top phone</span></div></div></div>
+      <div class="card" id="offers"></div>
     </div>
-    <div class="panel" id="offers"></div>
   </section>
 
   <!-- ================= METHOD ================= -->
-  <section class="view method" id="v-method" aria-labelledby="h-m">
-    <div class="panel">
-      <h1 id="h-m">How the score works</h1>
-      <h3>The formula</h3>
-      <p>Score = 10 × (camera weight × camera grade + display weight × display grade + performance weight × performance grade + price weight × price score + size weight × size fit). Weights add up to 100%. Default: camera 35%, display 20%, performance 20%, price 25%, size 0%. Change them under <b>Rank for</b> on the Ranking tab.</p>
-      <h3>Grades (0–10)</h3>
+  <section class="view" id="v-method" aria-labelledby="h-m">
+    <div class="page-head"><h1 id="h-m">Method</h1><p class="lede">How each phone gets its score, where the prices come from, and what the score leaves out.</p></div>
+    <div class="card"><div class="card-body prose">
+      <h2>The formula</h2>
+      <div class="formula">Score = 10 × ( camera × w<sub>c</sub> + display × w<sub>d</sub> + performance × w<sub>p</sub> + price score × w<sub>$</sub> + size fit × w<sub>s</sub> )</div>
+      <p>The weights add up to 100%. The default is camera 35%, display 20%, performance 20%, price 25% and size 0%. Change them with the buttons above the ranking, or with Customize.</p>
+      <h2>Grades out of 10</h2>
       <ul>
         <li><b>Camera:</b> judgment based on lab camera scores (DXOMARK, PhoneArena) and reviews. Zoom and consistency count.</li>
         <li><b>Display:</b> judgment based on measured brightness, panel, refresh rate and reviews.</li>
@@ -494,34 +611,32 @@ footer{color:var(--text-2);font-size:12.5px;text-align:center;padding:10px 16px 
         <li><b>Price score:</b> 10 at or below <span id="m-base"></span>, then falls with the square root of the price. Doubling the price costs about 29% of the price score.</li>
         <li><b>Size fit:</b> 10 at your preferred screen size, minus 2 points per 0.1″ away. Unknown sizes count as 5.</li>
       </ul>
-      <h3>Prices and offers</h3>
+      <h2>Prices and offers</h2>
       <ul>
-        <li><b>Listed price:</b> lowest price found for the variant across the brand store, Amazon, Flipkart, Croma, Reliance Digital and Vijay Sales, preferring in-stock listings.</li>
-        <li><b>Bank card:</b> subtracts the best instant bank-card discount or coupon at one store. You need that bank's card. Each offer applies only to its own store's price, and the Buy button opens that store.</li>
-        <li><b>Old phone to exchange:</b> subtracts the exchange bonus. This is extra money on top of your old phone's trade-in value, and it is an "up to" amount. Where a store says bank and exchange offers cannot be combined, the bigger one is used.</li>
+        <li><b>Listed price:</b> the lowest price for the variant across the brand store, Amazon, Flipkart, Croma, Reliance Digital and Vijay Sales, preferring in-stock listings.</li>
+        <li><b>Bank card:</b> subtracts the best instant bank-card discount or coupon at one store. Each offer applies only to its own store's price, and the Buy button opens that store.</li>
+        <li><b>Old phone to exchange:</b> subtracts the exchange bonus. This is extra money on top of your old phone's trade-in value, and it is an "up to" amount. Where a store says the offers cannot be combined, the bigger one is used.</li>
         <li><b>Student ID:</b> uses the brand store's student price (for example Samsung Student Advantage) when it beats the other offers. It is never added to them.</li>
         <li><b>Budget</b> filters on the price you pay after the offers you ticked.</li>
-        <li><b>Launch price only:</b> a few newer midrange phones only have their launch price.</li>
-        <li><b>US:</b> launch MSRP for the base model.</li>
+        <li><b>US:</b> launch price for the base model.</li>
       </ul>
-      <h3>Search</h3>
-      <p>Search accepts small typos and spoken numbers, so "galxy s twenty five", "onepls" and "iphone eighteen" all work.</p>
-      <h3>Limits</h3>
+      <h2>Limits</h2>
       <ul>
         <li>Gaps under 1 point are too small to decide on.</li>
-        <li><span class="badge" style="margin:0">Estimated</span> means no lab tests yet; grades come from specs and early reviews.</li>
-        <li>Battery life, software updates and weight are not in the score. They are shown in each phone's panel and in Compare.</li>
+        <li><span class="tag est" style="margin:0">Estimated</span> means no lab tests yet. Those grades come from specs and early reviews.</li>
+        <li>Battery life, software updates and weight are not in the score. They are shown on each phone's page and in Compare.</li>
         <li>Prices and offers change daily. Check the store before you buy.</li>
       </ul>
-      <p class="muted">Data, scoring code and this page are open source on <a href="https://github.com/sohitqwer-del/phone-index">GitHub</a>. Corrections with a source link are welcome.</p>
-    </div>
+      <p style="margin-top:20px">Data, scoring code and this page are open source on <a href="https://github.com/sohitqwer-del/phone-index">GitHub</a>. Corrections with a source link are welcome.</p>
+    </div></div>
   </section>
 </main>
-<footer id="foot"></footer>
+<footer><div class="wrap" id="foot"></div></footer>
 
 <div class="tray" id="tray" role="region" aria-label="Compare list">
+  <span class="tl">Compare</span>
   <div class="tchips" id="tray-chips"></div>
-  <a class="btn primary" href="#compare" id="tray-go">Compare</a>
+  <a class="go" href="#compare" id="tray-go">Compare</a>
 </div>
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" tabindex="-1"></aside>
@@ -534,26 +649,29 @@ const DATA = /*__DATA_JSON__*/null;
 (function(){
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
+const ICON = (n, cls = "i") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const PRESETS = {
-  balanced:{label:"Balanced", w:{camera:35,display:20,cpu:20,price:25,size:0}},
-  camera:{label:"📷 Camera", w:{camera:55,display:15,cpu:10,price:20,size:0}},
-  gaming:{label:"🎮 Gaming", w:{camera:15,display:25,cpu:40,price:20,size:0}},
-  value:{label:"💰 Value", w:{camera:30,display:15,cpu:15,price:40,size:0}},
-  compact:{label:"🤏 Compact", w:{camera:30,display:15,cpu:15,price:20,size:20}, sizePref:6.3}
+  balanced:{label:"Balanced", sub:"A bit of everything", w:{camera:35,display:20,cpu:20,price:25,size:0}},
+  camera:{label:"Camera", sub:"Photos and video first", w:{camera:55,display:15,cpu:10,price:20,size:0}},
+  gaming:{label:"Gaming", sub:"Speed and screen", w:{camera:15,display:25,cpu:40,price:20,size:0}},
+  value:{label:"Value", sub:"Most for the money", w:{camera:30,display:15,cpu:15,price:40,size:0}},
+  compact:{label:"Compact", sub:"Small, one-hand phones", w:{camera:30,display:15,cpu:15,price:20,size:20}, sizePref:6.3}
 };
-const WCOL = { camera:"var(--s1)", display:"var(--s3)", cpu:"var(--s4)", price:"var(--s2)", size:"var(--dot)" };
+const BRAND_COL = { Samsung:"#1d4ed8", Apple:"var(--b-apple)", Google:"#3b82f6", OnePlus:"#dc2626", Xiaomi:"#f97316", Redmi:"#fb923c", POCO:"#eab308", vivo:"#7c3aed", iQOO:"#0d9488", OPPO:"#16a34a", realme:"#ca8a04", Motorola:"#db2777", Nothing:"var(--b-nothing)", Sony:"var(--b-sony)" };
+const bcol = b => BRAND_COL[b] || "#94a3b8";
+const WCOL = { camera:"#3a5bf0", display:"#0d9488", cpu:"#7c3aed", price:"#e8590c", size:"#94a3b8" };
 const WNAME = { camera:"Camera", display:"Display", cpu:"Performance", price:"Price", size:"Size" };
-const STATUS = { listed:"Listed", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch MSRP", tracker_price:"Tracker price", launch_price:"Launch price only", scenario:"Offer" };
-const BRACKETS_IN = [[0,0,"Any price"],[0,25000,"Under ₹25k"],[25000,40000,"₹25–40k"],[40000,60000,"₹40–60k"],[60000,90000,"₹60–90k"],[90000,120000,"₹90k–1.2L"],[120000,0,"Over ₹1.2L"]];
-const BRACKETS_US = [[0,0,"Any price"],[0,600,"Under $600"],[600,900,"$600–900"],[900,1200,"$900–1,200"],[1200,0,"Over $1,200"]];
-const BESTFOR = [["overall","Overall"],["camera","Best camera"],["cpu","Fastest"],["display","Best display"],["value","Best value"],["compact","Compact"]];
-const CMP_COLORS = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)"];
-const LB_STEP = 30;
+const STATUS = { listed:"In stock", out_of_stock:"Out of stock", unverified:"Stock unverified", preorder:"Pre-order", launch_msrp:"Launch price", tracker_price:"Tracker price", launch_price:"Launch price only", scenario:"Offer" };
+const BRACKETS_IN = [[0,0,"Any budget"],[0,25000,"Under ₹25,000"],[25000,40000,"₹25,000 – 40,000"],[40000,60000,"₹40,000 – 60,000"],[60000,90000,"₹60,000 – 90,000"],[90000,120000,"₹90,000 – 1.2 lakh"],[120000,0,"Over ₹1.2 lakh"]];
+const BRACKETS_US = [[0,0,"Any budget"],[0,600,"Under $600"],[600,900,"$600 – 900"],[900,1200,"$900 – 1,200"],[1200,0,"Over $1,200"]];
+const BESTFOR = [["overall","Overall"],["camera","Camera"],["cpu","Performance"],["display","Display"],["value","Value for money"],["compact","Compact"]];
+const CMP_COLORS = ["#3a5bf0","#e8590c","#0d9488","#7c3aed"];
+const LB_STEP = 25, BAR_N = 12;
 const byId = Object.fromEntries(DATA.phones.map(p => [p.id, p]));
 const brands = [...new Set(DATA.phones.map(p => p.brand))].sort((a,b) => a.localeCompare(b, "en", {sensitivity:"base"}));
 
 const state = { region:"IN", weights:{ ...PRESETS.balanced.w }, sizePref:6.5, bank:false, exch:false, student:false, storage:0, pick:{},
-  bracket:0, hidden:[], inStock:false, hideEst:false, q:"", shown:LB_STEP, view:"leaderboard", bestFor:"overall", compare:[], diffOnly:true, drawer:null,
+  bracket:0, hidden:[], inStock:false, hideEst:false, q:"", shown:LB_STEP, view:"leaderboard", bestFor:"overall", compare:[], diffOnly:true, drawer:null, itab:"bars",
   finder:{ bracket:4, storage:256, preset:"balanced", bank:false, exch:false, student:false } };
 try {
   const s = JSON.parse(localStorage.getItem("phone-index-v3") || "{}");
@@ -569,6 +687,7 @@ const fmtShort = p => IN() ? (p >= 100000 ? "₹" + (p/100000).toFixed(2).replac
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const stLabel = g => g >= 1024 ? g/1024 + " TB" : g + " GB";
 const offerMode = () => state.bank && state.exch ? "bank_exchange" : state.bank ? "bank" : state.exch ? "exchange" : "listed";
+const offersOn = () => IN() && (offerMode() !== "listed" || state.student);
 const brackets = () => IN() ? BRACKETS_IN : BRACKETS_US;
 const offerName = o => o.type === "bank" ? `${o.bank || "Bank"} ${o.card || "card"}` : o.type === "exchange" ? "Exchange bonus" : o.type === "student" ? "Student price" : "Coupon";
 const shortName = n => n.replace(/^Galaxy /, "").replace(/^Motorola /, "Moto ");
@@ -578,11 +697,11 @@ const siteName = s => String(s || "").replace(/ \(.*\)/, "");
 const NUMW = { two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50 };
 function norm(s){
   const t = String(s).toLowerCase().replace(/\+/g, " plus ").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean).map(w => NUMW[w] != null ? String(NUMW[w]) : w);
-  const out = []; // join "twenty five" -> "25"
+  const out = [];
   for (const w of t) { const prev = out[out.length - 1]; if (/^[2-9]0$/.test(prev || "") && /^[1-9]$/.test(w)) out[out.length - 1] = String(+prev + +w); else out.push(w); }
   return out.join(" ");
 }
-function dist(a, b){ // Damerau-Levenshtein (optimal string alignment)
+function dist(a, b){
   const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
   const d = Array.from({length:m+1}, (_, i) => [i].concat(Array(n).fill(0))); for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
@@ -592,7 +711,7 @@ function dist(a, b){ // Damerau-Levenshtein (optimal string alignment)
   return d[m][n];
 }
 const HAY = Object.fromEntries(DATA.phones.map(p => { const t = norm(p.name + " " + p.brand + " " + (p.chipset || "")); return [p.id, { toks: [...new Set(t.split(" "))], flat: norm(p.name).replace(/ /g, "") }]; }));
-function matchScore(id, q){ // 0 = perfect, Infinity = no match
+function matchScore(id, q){
   const nq = norm(q); if (!nq) return 0;
   const h = HAY[id], flatQ = nq.replace(/ /g, "");
   if (h.flat.includes(flatQ)) return 0;
@@ -641,27 +760,25 @@ function tipHTML(r){
   const lines = [
     ...(r.variantLabel ? [["Variant", esc(r.variantLabel)]] : []),
     ...(r.saved ? [["Listed", fmt(r.listed)]].concat(r.applied.map(a => [esc(offerName(a.offer)), "−" + fmt(Math.round(a.value))])) : []),
-    [r.saved ? "You pay" : "Price", "<b>" + fmt(r.price) + "</b>" + (r.site ? " · " + esc(siteName(r.site)) : "")],
-    ["Camera", r.grades.camera.toFixed(1) + (ev.dxomark_camera ? " (DXOMARK " + ev.dxomark_camera + ")" : "")],
-    ["Display", r.grades.display.toFixed(1) + (r.screen_in ? " · " + r.screen_in + "″" : "")],
-    ["Performance", r.grades.cpu.toFixed(1) + (ph.geekbench6_multi ? " (GB6 " + ph.geekbench6_multi.toLocaleString() + ")" : "")],
+    [r.saved ? "You pay" : "Price", fmt(r.price)],
+    ["Camera", r.grades.camera.toFixed(1) + (ev.dxomark_camera ? " · DXO " + ev.dxomark_camera : "")],
+    ["Display", r.grades.display.toFixed(1)],
+    ["Performance", r.grades.cpu.toFixed(1)],
     ["Score", "<b>" + r.total.toFixed(1) + "</b>"]
   ];
-  return `<b>${esc(r.name)}</b>${r.scenario ? ` <span class="badge grey">${esc(r.scenario)}</span>` : ""}${r.provisional ? '<span class="badge">Estimated</span>' : ""}<table>${lines.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("")}</table>`;
+  return `<b>${esc(r.name)}</b>${r.scenario ? ` <span class="tag">${esc(r.scenario)}</span>` : ""}${r.provisional ? '<span class="tag est">Estimated</span>' : ""}<table>${lines.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("")}</table>`;
 }
 function showTip(r, evt, anchor){
   tip.innerHTML = tipHTML(r); tip.style.display = "block";
   const box = anchor.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
   const mouse = evt && evt.type && evt.type.startsWith("mouse");
-  let x = (mouse ? evt.pageX : box.left + window.scrollX + box.width/2) + 14;
+  let x = (mouse ? evt.pageX : box.left + window.scrollX + box.width/2) + 16;
   let y = (mouse ? evt.pageY : box.top + window.scrollY) - th/2;
-  if (x + tw > window.scrollX + document.documentElement.clientWidth - 8) x -= tw + 28;
+  if (x + tw > window.scrollX + document.documentElement.clientWidth - 8) x -= tw + 32;
   tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
 }
 const hideTip = () => tip.style.display = "none";
-function highlight(id, on){
-  document.querySelectorAll(`.pt[data-id="${CSS.escape(id)}"]`).forEach(g => g.classList.toggle("hl", on));
-}
+function highlight(id, on){ document.querySelectorAll(`.pt[data-id="${CSS.escape(id)}"]`).forEach(g => g.classList.toggle("hl", on)); }
 function bindTip(node, r){
   node.addEventListener("mousemove", e => showTip(r, e, node));
   node.addEventListener("mouseenter", () => highlight(r.id, true));
@@ -681,63 +798,66 @@ function setCompare(ids){
 function toggleCompare(id){
   if (state.compare.includes(id)) setCompare(state.compare.filter(x => x !== id));
   else if (state.compare.length >= 4) toast("Compare holds 4 phones. Remove one first.");
-  else { setCompare(state.compare.concat(id)); if (state.view !== "compare") toast(`${shortName(byId[id].name)} added to compare (${state.compare.length}/4)`); }
+  else setCompare(state.compare.concat(id));
 }
 function syncTray(){
   const n = state.compare.length;
   document.querySelectorAll("[data-count]").forEach(c => { c.hidden = !n; c.textContent = n; });
   $("tray").classList.toggle("on", n > 0 && state.view !== "compare" && !state.drawer);
-  $("tray-chips").innerHTML = state.compare.map(id => `<span class="tchip">${esc(shortName(byId[id].name))}<button type="button" data-uncmp="${id}" aria-label="Remove ${esc(byId[id].name)} from compare">✕</button></span>`).join("");
-  $("tray-go").textContent = n < 2 ? "Add 1 more" : `Compare ${n} →`;
+  $("tray-chips").innerHTML = state.compare.map(id => `<span class="tchip">${esc(shortName(byId[id].name))}<button type="button" data-uncmp="${id}" aria-label="Remove ${esc(byId[id].name)} from compare">${ICON("x")}</button></span>`).join("");
+  $("tray-go").innerHTML = n < 2 ? "Add one more" : `Compare ${n} ${ICON("arrow")}`;
   $("tray-go").setAttribute("href", n < 2 ? "#compare" : "#compare=" + state.compare.join(","));
-  document.querySelectorAll("[data-cmp]").forEach(b => { const on = state.compare.includes(b.dataset.cmp); b.setAttribute("aria-pressed", on); b.textContent = on ? "✓" : "+"; b.setAttribute("aria-label", (on ? "Remove " : "Add ") + byId[b.dataset.cmp].name + (on ? " from compare" : " to compare")); });
+  document.querySelectorAll("[data-cmp]").forEach(b => { const on = state.compare.includes(b.dataset.cmp); b.setAttribute("aria-pressed", on); b.innerHTML = ICON(on ? "check" : "plus"); b.setAttribute("aria-label", (on ? "Remove " : "Add ") + byId[b.dataset.cmp].name + (on ? " from compare" : " to compare")); });
 }
 let toastT;
 function toast(msg){
-  let t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;top:68px;transform:translateX(-50%);z-index:95;background:var(--text);color:var(--surface);padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 24px)"; document.body.appendChild(t); }
+  let t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:95;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);max-width:calc(100% - 24px)"; document.body.appendChild(t); }
   t.textContent = msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = "none", 2200);
 }
 
 /* ---------- ranking view ---------- */
+function activePreset(){
+  return Object.entries(PRESETS).find(([, p]) => CATEGORIES.every(k => +(p.w[k] || 0) === +(state.weights[k] || 0)) && (!p.sizePref || +p.sizePref === +state.sizePref));
+}
 function weightsUI(){
   const w = normaliseWeights(state.weights), keys = CATEGORIES.filter(k => k !== "size" || state.weights.size > 0);
   const tot = keys.reduce((s, k) => s + w[k], 0) || 1;
-  $("wbar").innerHTML = keys.map(k => `<span style="width:${w[k] / tot * 100}%;background:${WCOL[k]}"></span>`).join("");
-  $("wbar").setAttribute("aria-label", "Weights: " + keys.map(k => `${WNAME[k]} ${Math.round(w[k] / tot * 100)}%`).join(", "));
-  $("wlegend").innerHTML = keys.map(k => `<span><i style="background:${WCOL[k]}"></i>${WNAME[k]} ${Math.round(w[k] / tot * 100)}%${k === "size" ? " (" + (+state.sizePref).toFixed(1) + "″)" : ""}</span>`).join("");
-  const active = Object.entries(PRESETS).find(([, p]) => CATEGORIES.every(k => +(p.w[k] || 0) === +(state.weights[k] || 0)) && (!p.sizePref || +p.sizePref === +state.sizePref));
-  $("presets").innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button type="button" class="chip" data-preset="${k}" aria-pressed="${!!active && active[0] === k}">${p.label}</button>`).join("");
-  $("custom-badge").innerHTML = active ? "" : `<span class="badge grey" style="margin:0">Custom</span>`;
+  const active = activePreset();
+  $("presets").innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button type="button" data-preset="${k}" aria-pressed="${!!active && active[0] === k}">${p.label}</button>`).join("") + (active ? "" : `<button type="button" aria-pressed="true" data-open-tune>Custom</button>`);
+  $("wdesc").innerHTML = keys.map(k => `${WNAME[k]} <b class="num">${Math.round(w[k] / tot * 100)}%</b>`).join(" · ") + (state.weights.size > 0 ? ` <span class="faint">(${(+state.sizePref).toFixed(1)}″)</span>` : "");
   for (const k of CATEGORIES) { $("w-" + k).value = state.weights[k] || 0; $("o-" + k).textContent = Math.round(w[k] * 100) + "%"; }
   $("f-size").value = state.sizePref; $("o-sz").textContent = (+state.sizePref).toFixed(1) + "″"; $("f-size").disabled = !(state.weights.size > 0);
 }
 function activeFilters(){
   const out = [], b = brackets()[state.bracket];
-  if (state.q.trim()) out.push(["q", `Search: <b>${esc(state.q.trim())}</b>`]);
-  if (state.bracket) out.push(["bracket", `<b>${esc(b[2])}</b>`]);
-  if (IN() && state.bank) out.push(["bank", "💳 <b>Bank card</b>"]);
-  if (IN() && state.exch) out.push(["exch", "🔁 <b>Exchange</b>"]);
-  if (IN() && state.student) out.push(["student", "🎓 <b>Student</b>"]);
-  if (IN() && +state.storage) out.push(["storage", `<b>${stLabel(+state.storage)}+</b>`]);
-  if (state.hidden.length) out.push(["hidden", `<b>${brands.length - state.hidden.length}</b> of ${brands.length} brands`]);
-  if (state.inStock) out.push(["inStock", "<b>In stock</b> only"]);
-  if (state.hideEst) out.push(["hideEst", "No <b>estimates</b>"]);
+  if (state.q.trim()) out.push(["q", `“${esc(state.q.trim())}”`]);
+  if (state.bracket) out.push(["bracket", esc(b[2])]);
+  if (IN() && state.bank) out.push(["bank", "Bank card offers"]);
+  if (IN() && state.exch) out.push(["exch", "Exchange bonus"]);
+  if (IN() && state.student) out.push(["student", "Student price"]);
+  if (IN() && +state.storage) out.push(["storage", `${stLabel(+state.storage)}+ storage`]);
+  if (state.hidden.length) out.push(["hidden", `${brands.length - state.hidden.length} of ${brands.length} brands`]);
+  if (state.inStock) out.push(["inStock", "In stock"]);
+  if (state.hideEst) out.push(["hideEst", "Lab-tested only"]);
   return out;
 }
 function filtersUI(count){
-  $("brackets").innerHTML = brackets().map((b, i) => `<button type="button" class="chip" data-bracket="${i}" aria-pressed="${state.bracket === i}">${b[2]}</button>`).join("");
+  $("f-budget").innerHTML = brackets().map((b, i) => `<option value="${i}"${state.bracket === i ? " selected" : ""}>${b[2]}</option>`).join("");
   document.querySelectorAll(".in-only").forEach(n => n.style.display = IN() ? "" : "none");
   $("o-bank").checked = state.bank; $("o-exch").checked = state.exch; $("f-student").checked = state.student;
   $("f-storage").value = state.storage; $("f-stock").checked = state.inStock; $("f-est").checked = state.hideEst;
   if (document.activeElement !== $("q")) $("q").value = state.q;
-  $("b-brands").textContent = (state.hidden.length ? `${brands.length - state.hidden.length} of ${brands.length} brands` : "All brands") + " ▾";
+  $("q").placeholder = `Search ${DATA.phones.filter(p => p.prices[state.region]).length} phones (typos are fine)`;
   $("brand-grid").querySelectorAll("input").forEach(i => i.checked = !state.hidden.includes(i.value));
+  const nOff = [state.bank, state.exch, state.student].filter(Boolean).length;
+  $("offers-n").innerHTML = nOff ? `<span class="count">${nOff}</span>` : "";
+  const nMore = [state.inStock, state.hideEst, state.hidden.length > 0].filter(Boolean).length;
+  $("more-n").innerHTML = nMore ? `<span class="count">${nMore}</span>` : "";
   const af = activeFilters();
-  const n = af.filter(a => a[0] !== "q" && a[0] !== "bracket").length;
+  const n = af.filter(a => a[0] !== "q").length;
   $("f-count").hidden = !n; $("f-count").textContent = n;
   $("sheet-go").textContent = `Show ${count} phone${count === 1 ? "" : "s"}`;
-  $("activebar").innerHTML = af.length ? af.map(([k, l]) => `<button type="button" class="chip active" data-clear="${k}" aria-label="Remove filter: ${esc(l.replace(/<[^>]+>/g, ""))}">${l} ✕</button>`).join("") + `<button type="button" class="btn small ghost" data-reset>Reset all</button>` : "";
-  $("offer-hint").innerHTML = state.student && (state.bank || state.exch) ? "🎓 The student price is used only when it beats your bank or exchange price; the two are never added." : (!state.bank && !state.exch && !state.student ? "Prices shown are the lowest listed price. Tick an offer in Filters to see what you would really pay." : "");
+  $("activebar").innerHTML = af.length ? af.map(([k, l]) => `<button type="button" class="achip" data-clear="${k}" aria-label="Remove filter ${esc(l.replace(/<[^>]+>/g, ""))}">${l}${ICON("x")}</button>`).join("") + `<button type="button" class="btn ghost sm" data-reset>Clear all</button>` : "";
 }
 function bestForSort(list){
   const k = state.bestFor;
@@ -746,55 +866,76 @@ function bestForSort(list){
   if (k === "compact") return list.filter(r => r.screen_in && r.screen_in <= 6.4);
   return list;
 }
-const BF_NOTE = { overall:"Ranked by Score at your weights.", camera:"Sorted by camera grade; ties broken by Score.", cpu:"Sorted by performance grade (Geekbench 6).", display:"Sorted by display grade.", value:"Most Score for the money, so cheaper phones rise.", compact:"Phones with screens of 6.4″ or smaller, ranked by Score." };
+const BF_NOTE = { overall:"Sorted by score at your settings.", camera:"Sorted by camera grade.", cpu:"Sorted by performance grade (Geekbench 6).", display:"Sorted by display grade.", value:"Most score for the money, so cheaper phones rise.", compact:"Screens of 6.4″ or smaller, sorted by score." };
 let sort = { key:null, dir:-1 };
+function indexBars(base){
+  const top = base.slice(0, BAR_N);
+  const max = 100, min = Math.max(0, Math.floor(((top[top.length - 1] || {}).total || 50) / 10) * 10 - 10);
+  const priceWord = IN() ? (offersOn() ? "price after your offers" : "lowest listed price") : "US launch price";
+  $("idx-title").textContent = state.bracket ? `Phone Index · ${brackets()[state.bracket][2]}` : "Phone Index";
+  $("idx-sub").textContent = top.length ? `Top ${top.length} of ${base.length} at your settings · ${priceWord}` : "";
+  $("idx-bars").innerHTML = top.length ? top.map((r, i) => {
+    const w = (r.total - min) / (max - min) * 100;
+    return `<button type="button" class="ibar${state.compare.includes(r.id) ? " sel" : ""}" data-open="${r.id}" aria-label="${i + 1}. ${esc(r.name)}, score ${r.total.toFixed(1)}, ${fmt(r.price)}">
+      <span class="rk">${i + 1}</span>
+      <span class="nm"><i class="bdot" style="background:${bcol(r.brand)}"></i><span>${esc(r.name)}</span>${r.provisional ? '<span class="tag est">Est.</span>' : ""}</span>
+      <span class="track"><span class="fill" style="width:${w}%;background:${bcol(r.brand)}"></span><span class="val" style="left:${w}%">${r.total.toFixed(1)}</span></span>
+      <span class="pr">${fmt(r.price)}</span></button>`;
+  }).join("") : `<div class="empty">No phones match your filters. <div class="btns"><button type="button" class="btn sm" data-reset>Clear filters</button></div></div>`;
+  const bs = [...new Set(top.map(r => r.brand))];
+  $("blegend").innerHTML = bs.map(b => `<span><i class="bdot" style="background:${bcol(b)}"></i>${esc(b)}</span>`).join("");
+  $("idx-all").innerHTML = `All ${base.length} phones ${ICON("down")}`;
+}
 function leaderboard(){
   weightsUI();
-  const base = rows(); // ranked by score, before search
+  const base = rows();
   const rankOf = Object.fromEntries(base.map((r, i) => [r.id, i + 1]));
+  document.querySelectorAll("[data-itab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.itab === state.itab));
+  $("idx-bars").hidden = state.itab !== "bars"; $("idx-scatter").hidden = state.itab !== "scatter";
+  indexBars(base);
+  if (state.itab === "scatter") heroChart(base);
   let list = bestForSort(base);
   const q = state.q.trim();
   if (q) list = list.filter(r => matchScore(r.id, q) < Infinity).sort((a,b) => matchScore(a.id, q) - matchScore(b.id, q) || b.total - a.total);
   if (sort.key) list = list.slice().sort((a,b) => { const g = r => sort.key === "name" ? r.name : sort.key === "price" ? r.price : sort.key === "total" ? r.total : r.grades[sort.key]; const x = g(a), y = g(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sort.dir; });
   filtersUI(list.length);
-  $("finder-cta").style.display = IN() ? "" : "none";
   $("bestfor").innerHTML = BESTFOR.map(([k, l]) => `<button type="button" data-bestfor="${k}" aria-pressed="${state.bestFor === k}">${l}</button>`).join("");
-  const priceWord = IN() ? ({listed:"lowest listed price", bank:"price with a bank card", exchange:"price with exchange bonus", bank_exchange:"price with bank card and exchange bonus"})[offerMode()] + (state.student ? " or student price" : "") : "US launch price";
-  $("lb-sub").textContent = `${BF_NOTE[state.bestFor]} ${list.length} phone${list.length === 1 ? "" : "s"} · ${priceWord}.`;
+  $("lb-sub").textContent = `${list.length} phone${list.length === 1 ? "" : "s"} · ${BF_NOTE[state.bestFor]}`;
   const shown = list.slice(0, state.shown);
+  const bestG = k => Math.max(...list.map(r => r.grades[k]));
+  const top = { camera:bestG("camera"), display:bestG("display"), cpu:bestG("cpu") };
+  const sMax = Math.max(...list.map(r => r.total)), sMin = Math.min(...list.map(r => r.total)) - 2;
   const col = (k, l, cls = "", title = "") => `<th scope="col" class="${cls}" aria-sort="${sort.key === k ? (sort.dir < 0 ? "descending" : "ascending") : "none"}"${title ? ` title="${esc(title)}"` : ""}><button type="button" data-sort="${k}">${l}</button></th>`;
-  const head = `<thead><tr><th scope="col" class="rk">#</th>${col("name","Phone","l")}${col("total","Score","","0–100 at your weights")}${col("camera","Camera","hide-m","Camera grade 0–10")}${col("display","Display","hide-m","Display grade 0–10")}${col("cpu","Perf.","hide-m","Performance grade 0–10 (Geekbench 6)")}${col("price", IN() && (offerMode() !== "listed" || state.student) ? "You pay" : "Price","","Price after the offers you ticked")}<th scope="col"><span class="sr">Compare</span></th></tr></thead>`;
-  const gb = v => `<span class="gbar">${v.toFixed(1)}<i style="width:${Math.max(4, v * 4.6)}px"></i></span>`;
+  const head = `<thead><tr><th scope="col" class="l">#</th>${col("name","Phone","l")}${col("total","Score","","Out of 100 at your settings")}${col("camera","Camera","hide-m","Out of 10")}${col("display","Display","hide-m","Out of 10")}${col("cpu","Perf.","hide-m","Out of 10 (Geekbench 6)")}${col("price", offersOn() ? "You pay" : "Price")}<th scope="col"><span class="sr">Compare</span></th></tr></thead>`;
   const body = shown.map(r => {
-    const badges = (r.provisional ? '<span class="badge" title="No lab tests yet: grades estimated from specs and early reviews">Estimated</span>' : "") + (r.status !== "listed" ? `<span class="badge grey">${STATUS[r.status] || r.status}</span>` : "");
-    const brk = r.saved ? `<span class="brk"><s>${fmt(r.listed)}</s> <span class="save">−${fmt(r.saved)}</span></span>` : (r.site ? `<span class="brk">${esc(siteName(r.site))}</span>` : "");
+    const tags = (r.provisional ? '<span class="tag est" title="No lab tests yet: grades estimated from specs and early reviews">Estimated</span>' : "") + (r.status !== "listed" ? `<span class="tag">${STATUS[r.status] || r.status}</span>` : "");
+    const below = r.saved ? `<small class="save">−${fmt(r.saved)} offer</small>` : (r.site ? `<small>${esc(siteName(r.site))}</small>` : "");
+    const g = k => `<td class="g hide-m${r.grades[k] === top[k] ? " hi" : ""}">${r.grades[k].toFixed(1)}</td>`;
     return `<tr tabindex="0" data-open="${r.id}" aria-label="${rankOf[r.id]}. ${esc(r.name)}, score ${r.total.toFixed(1)}, ${fmt(r.price)}">
       <td class="rk">${rankOf[r.id] || ""}</td>
-      <td class="l"><div class="ph-name">${esc(r.name)}${badges}</div><div class="ph-sub"><span class="hide-m">${esc(r.brand)}${r.variantLabel ? " · " : ""}</span>${r.variantLabel ? esc(r.variantLabel) : ""}${r.screen_in ? " · " + r.screen_in + "″" : ""}</div><div class="ph-grades" aria-hidden="true">📷 ${r.grades.camera.toFixed(1)} · 🖥 ${r.grades.display.toFixed(1)} · ⚡ ${r.grades.cpu.toFixed(1)}</div></td>
-      <td><div class="idx"><span class="tr"><span class="fill" style="width:${r.total}%"></span></span><b>${r.total.toFixed(1)}</b></div></td>
-      <td class="hide-m">${gb(r.grades.camera)}</td><td class="hide-m">${gb(r.grades.display)}</td><td class="hide-m">${gb(r.grades.cpu)}</td>
-      <td class="pay"><b>${fmt(r.price)}</b>${brk}</td>
-      <td><button type="button" class="cmp-btn" data-cmp="${r.id}" aria-pressed="false">+</button></td></tr>`;
+      <td class="l"><div class="pn"><i class="bdot" style="background:${bcol(r.brand)}"></i><div><b>${esc(r.name)}</b>${tags}<small>${r.variantLabel ? esc(r.variantLabel) : esc(r.brand)}${r.screen_in ? " · " + r.screen_in + "″" : ""}</small><span class="mg" aria-hidden="true">Cam ${r.grades.camera.toFixed(1)} · Disp ${r.grades.display.toFixed(1)} · Perf ${r.grades.cpu.toFixed(1)}</span></div></div></td>
+      <td><span class="score"><span class="tr"><i style="width:${Math.max(3, (r.total - sMin) / ((sMax - sMin) || 1) * 100)}%"></i></span><b>${r.total.toFixed(1)}</b></span></td>
+      ${g("camera")}${g("display")}${g("cpu")}
+      <td class="pay"><b>${fmt(r.price)}</b>${below}</td>
+      <td><button type="button" class="cmp-btn" data-cmp="${r.id}" aria-pressed="false"></button></td></tr>`;
   }).join("");
   let empty = "";
   if (!list.length) {
     const dym = q && didYouMean(q);
     const nf = activeFilters().filter(a => a[0] !== "q").length;
-    const unfiltered = q && nf && rank(DATA, opts({ includeOutOfStock:true })).some(r => matchScore(r.id, q) < Infinity);
-    const msg = q ? (unfiltered ? `“${esc(q)}” is hidden by your filters or budget.` : `No phone matches “${esc(q)}”.`) : state.bestFor === "compact" ? "No compact phones (6.4″ or smaller) match your filters." : "No phones match your filters or budget.";
-    empty = `<tr><td colspan="8" class="empty">${msg}
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">${dym && !unfiltered ? `<button type="button" class="btn small primary" data-dym="${esc(dym.name)}">Did you mean ${esc(dym.name)}?</button>` : ""}${q ? `<button type="button" class="btn small" data-clear="q">Clear search</button>` : ""}${nf ? `<button type="button" class="btn small${unfiltered ? " primary" : ""}" data-reset-keep-q>Reset filters</button>` : ""}</div></td></tr>`;
+    const unfiltered = q && nf && allRanked().some(r => matchScore(r.id, q) < Infinity);
+    const msg = q ? (unfiltered ? `“${esc(q)}” is hidden by your filters.` : `No phone matches “${esc(q)}”.`) : state.bestFor === "compact" ? "No compact phones (6.4″ or smaller) match your filters." : "No phones match your filters.";
+    empty = `<tr><td colspan="8" class="empty">${msg}<div class="btns">${dym && !unfiltered ? `<button type="button" class="btn dark sm" data-dym="${esc(dym.name)}">Did you mean ${esc(dym.name)}?</button>` : ""}${q ? `<button type="button" class="btn sm" data-clear="q">Clear search</button>` : ""}${nf ? `<button type="button" class="btn sm${unfiltered ? " dark" : ""}" data-reset-keep-q>Clear filters</button>` : ""}</div></td></tr>`;
   }
   $("lb").innerHTML = head + `<tbody>${body || empty}</tbody>`;
-  $("b-more").hidden = list.length <= state.shown;
-  $("b-more").textContent = `Show more (${list.length - state.shown} left)`;
-  heroChart(base);
+  $("more-wrap").hidden = list.length <= state.shown;
+  $("b-more").textContent = `Show ${Math.min(LB_STEP, list.length - state.shown)} more`;
 }
 function heroChart(list){
   const host = $("hero-chart");
   const pts = list.map(r => ({ row:r, x:r.price, y:r.total, hi:state.compare.includes(r.id), provisional:r.provisional }));
-  scatter(host, pts, { xLog:true, xTicks:priceTicks(host), xFmt:fmtShort, xLabel:"Price you pay (log scale)", yLabel:"Score", frontier:true, labelTop:3,
-    zone: pts.length > 3 ? { x:median(pts.map(p => p.x)), y:median(pts.map(p => p.y)) } : null, height: host.clientWidth < 560 ? 270 : 330, aria:"Score against price" });
+  scatter(host, pts, { xLog:true, xTicks:priceTicks(host), xFmt:fmtShort, xLabel:"Price (log scale)", yLabel:"Score", frontier:true, labelTop:3,
+    zone: pts.length > 3 ? { x:median(pts.map(p => p.x)), y:median(pts.map(p => p.y)) } : null, height: host.clientWidth < 560 ? 300 : 380, aria:"Score against price" });
 }
 
 /* ---------- svg ---------- */
@@ -807,7 +948,7 @@ function scatter(host, pts, o){
   if (!pts.length) { host.innerHTML = '<p class="empty">No phones match your filters.</p>'; return; }
   const W = host.clientWidth || 600, narrow = W < 520;
   const H = o.height || (narrow ? 250 : 290);
-  const m = { l: 40, r: narrow ? 10 : 18, t: 12, b: 38 };
+  const m = { l: 38, r: narrow ? 8 : 16, t: 10, b: 40 };
   const svg = el("svg", { viewBox:`0 0 ${W} ${H}`, height:H, role:"img", "aria-label":o.aria }, host);
   const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
   let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -815,47 +956,48 @@ function scatter(host, pts, o){
   const py = (y1 - y0) * .1 || 1; y0 -= py; y1 += py;
   const X = o.xLog ? v => m.l + (Math.log(v) - Math.log(x0)) / (Math.log(x1) - Math.log(x0)) * (W - m.l - m.r) : v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
   const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
-  if (o.zone) el("rect", { x:m.l, y:m.t, width:Math.max(0, X(o.zone.x) - m.l), height:Math.max(0, Y(o.zone.y) - m.t), fill:"var(--zone)" }, svg);
-  for (const v of niceTicks(y0, y1, narrow ? 4 : 6)) { el("line", { class:"gl", x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v) }, svg); const t = el("text", { x:m.l - 6, y:Y(v) + 4, "text-anchor":"end" }, svg); t.textContent = v; }
+  if (o.zone) el("rect", { x:m.l, y:m.t, width:Math.max(0, X(o.zone.x) - m.l), height:Math.max(0, Y(o.zone.y) - m.t), fill:"var(--zone)", rx:4 }, svg);
+  for (const v of niceTicks(y0, y1, narrow ? 4 : 6)) { el("line", { class:"gl", x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v) }, svg); const t = el("text", { x:m.l - 8, y:Y(v) + 3.5, "text-anchor":"end" }, svg); t.textContent = v; }
   const xt = o.xTicks ? o.xTicks.filter(v => v >= x0 && v <= x1) : niceTicks(x0, x1, narrow ? 4 : 7);
-  for (const v of xt) { el("line", { class:"gl", y1:m.t, y2:H - m.b, x1:X(v), x2:X(v) }, svg); const t = el("text", { x:X(v), y:H - m.b + 15, "text-anchor":"middle" }, svg); t.textContent = o.xFmt ? o.xFmt(v) : v; }
+  for (const v of xt) { const t = el("text", { x:X(v), y:H - m.b + 16, "text-anchor":"middle" }, svg); t.textContent = o.xFmt ? o.xFmt(v) : v; }
   el("line", { class:"ax", x1:m.l, x2:W - m.r, y1:H - m.b, y2:H - m.b }, svg);
-  const xl = el("text", { x:(m.l + W - m.r)/2, y:H - 4, "text-anchor":"middle" }, svg); xl.textContent = o.xLabel;
-  const yl = el("text", { x:11, y:(m.t + H - m.b)/2, transform:`rotate(-90 11 ${(m.t + H - m.b)/2})`, "text-anchor":"middle" }, svg); yl.textContent = o.yLabel;
+  const xl = el("text", { class:"axl", x:W - m.r, y:H - 4, "text-anchor":"end" }, svg); xl.textContent = o.xLabel + " →";
+  const yl = el("text", { class:"axl", x:m.l, y:m.t - 0, "text-anchor":"start", dy:"-2" }, svg); yl.textContent = "";
   let front = [];
   if (o.frontier) {
     let best = -Infinity;
     for (const p of pts.slice().sort((a,b) => a.x - b.x || b.y - a.y)) if (p.y > best) { front.push(p); best = p.y; }
-    if (front.length > 1) el("polyline", { points:front.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill:"none", stroke:"var(--s2)", "stroke-width":2, "stroke-linejoin":"round" }, svg);
+    if (front.length > 1) el("polyline", { points:front.map(p => `${X(p.x)},${Y(p.y)}`).join(" "), fill:"none", stroke:"var(--frontier)", "stroke-width":1.75, "stroke-linejoin":"round" }, svg);
   }
   const frontSet = new Set(front);
   for (const p of pts.slice().sort((a,b) => (a.hi - b.hi) || (b.r||5) - (a.r||5))) {
     const g = el("g", { class:"pt", tabindex:0, role:"button", "data-id":p.row.id, "aria-label":`${p.row.name}: ${fmt(p.row.price)}, ${o.yLabel} ${p.y.toFixed(1)}. Open details.` }, svg);
     el("circle", { cx:X(p.x), cy:Y(p.y), r:11, fill:"transparent" }, g);
-    const r = p.r || (narrow ? 4.5 : 5.5);
-    el("circle", p.provisional && !p.hi ? { cx:X(p.x), cy:Y(p.y), r, fill:"var(--pc)", stroke:"var(--dot)", "stroke-width":1.6, "stroke-dasharray":"2 1.6" }
-      : { cx:X(p.x), cy:Y(p.y), r, fill:p.hi ? "var(--s1)" : "var(--dot)", stroke:"var(--pc)", "stroke-width":1.4 }, g);
+    const r = p.r || (narrow ? 4 : 5);
+    el("circle", p.provisional && !p.hi ? { cx:X(p.x), cy:Y(p.y), r, fill:"var(--surface)", stroke:"var(--dot)", "stroke-width":1.5, "stroke-dasharray":"2 1.6" }
+      : { cx:X(p.x), cy:Y(p.y), r, fill:p.hi ? "var(--accent)" : (o.brandColor ? bcol(p.row.brand) : "var(--dot)"), "fill-opacity": p.hi ? 1 : .9, stroke:"var(--surface)", "stroke-width":1.25 }, g);
     bindTip(g, p.row);
   }
   const placed = [], seen = new Set();
   const want = pts.filter(p => p.hi).concat(pts.filter(p => frontSet.has(p)), pts.slice().sort((a,b) => b.y - a.y).slice(0, o.labelTop || 4));
   for (const p of want) {
     if (seen.has(p)) continue; seen.add(p);
-    const txt = shortName(p.row.name), w = txt.length * 5.9 + 4, h = 12;
-    let x = X(p.x) + 8, y = Y(p.y) + 4;
-    if (x + w > W - m.r) x = X(p.x) - 8 - w;
+    const txt = shortName(p.row.name), w = txt.length * 6.1 + 4, h = 13;
+    let x = X(p.x) + 9, y = Y(p.y) + 4;
+    if (x + w > W - m.r) x = X(p.x) - 9 - w;
     const box = { x, y: y - 10, w, h };
     if (placed.some(b => !(box.x + box.w < b.x || b.x + b.w < box.x || box.y + box.h < b.y || b.y + b.h < box.y))) continue;
     placed.push(box);
     const t = el("text", { x, y, class:"lab" }, svg); t.textContent = txt;
   }
+  const yt = el("text", { class:"axl", x:4, y:m.t + 2, "text-anchor":"start", transform:`rotate(-90 4 ${m.t + 2})`, dy:"10" }, svg); yt.setAttribute("text-anchor", "end"); yt.textContent = o.yLabel + " →";
 }
 
 /* ---------- charts view ---------- */
 function charts(){
   const list = rows({ search:true });
   const mk = (id, f, yLabel) => scatter($(id), list.map(r => ({ row:r, x:r.price, y:f(r), hi:state.compare.includes(r.id), provisional:r.provisional })),
-    { xLog:true, xTicks:priceTicks($(id)), xFmt:fmtShort, xLabel:"Price (log scale)", yLabel, frontier:true, labelTop:2, aria:`${yLabel} against price` });
+    { xLog:true, xTicks:priceTicks($(id)), xFmt:fmtShort, xLabel:"Price", yLabel, frontier:true, labelTop:2, aria:`${yLabel} against price` });
   mk("sm-total", r => r.total, "Score");
   mk("sm-camera", r => r.grades.camera, "Camera");
   mk("sm-cpu", r => r.grades.cpu, "Performance");
@@ -864,7 +1006,7 @@ function charts(){
   const pmin = Math.min(...list.map(r => r.price)), pmax = Math.max(...list.map(r => r.price));
   scatter($("scatter2"), list.map(r => ({ row:r, x:r.grades.cpu, y:r.grades.camera, hi:state.compare.includes(r.id), provisional:r.provisional,
     r: 3.5 + 6 * Math.sqrt((r.price - pmin) / ((pmax - pmin) || 1)) })),
-    { xLabel:"Performance grade", yLabel:"Camera grade", aria:"Camera grade against performance grade", height: $("scatter2").clientWidth < 520 ? 300 : 360 });
+    { xLabel:"Performance", yLabel:"Camera", brandColor:true, aria:"Camera grade against performance grade", height: $("scatter2").clientWidth < 520 ? 300 : 380 });
 }
 
 /* ---------- compare ---------- */
@@ -881,7 +1023,7 @@ function bindPicker(id, onPick, exclude = []){
     items = (q ? all.filter(r => matchScore(r.id, q) < Infinity).sort((a,b) => matchScore(a.id, q) - matchScore(b.id, q) || b.total - a.total) : all).filter(r => !exclude.includes(r.id)).slice(0, 8);
     sel = 0;
     const dym = !items.length && didYouMean(q);
-    list.innerHTML = items.length ? items.map((r, i) => `<button type="button" role="option" data-pk="${r.id}" aria-selected="${i === sel}"><span><b>${esc(r.name)}</b></span><span class="muted">${fmtShort(r.price)} · ${r.total.toFixed(1)}</span></button>`).join("") : `<div class="empty" style="padding:12px">No match.${dym ? ` <button type="button" data-pk="${dym.id}" style="display:inline;width:auto;min-height:0;padding:0;color:var(--s1)">Add ${esc(dym.name)}?</button>` : ""}</div>`;
+    list.innerHTML = items.length ? items.map((r, i) => `<button type="button" role="option" data-pk="${r.id}" aria-selected="${i === sel}"><span style="display:flex;align-items:center;gap:8px"><i class="bdot" style="background:${bcol(r.brand)}"></i>${esc(r.name)}</span><span class="num">${fmtShort(r.price)} · ${r.total.toFixed(1)}</span></button>`).join("") : `<div class="empty" style="padding:14px">No match.${dym ? ` <button type="button" data-pk="${dym.id}" style="display:inline;width:auto;height:auto;padding:0;color:var(--accent)">Add ${esc(dym.name)}?</button>` : ""}</div>`;
     list.classList.add("open"); inp.setAttribute("aria-expanded", "true");
   };
   inp.addEventListener("focus", draw); inp.addEventListener("input", draw);
@@ -899,17 +1041,17 @@ function radar(rs){
   const ang = i => -Math.PI/2 + i * 2 * Math.PI / n;
   const P = (i, v) => [c + Math.cos(ang(i)) * R * v / 10, c + Math.sin(ang(i)) * R * v / 10];
   let s = `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="Radar chart of grades">`;
-  for (const lv of [2.5,5,7.5,10]) s += `<polygon points="${axes.map((a,i) => P(i, lv).join(",")).join(" ")}" fill="none" stroke="var(--grid)"/>`;
-  axes.forEach(([, l], i) => { const [x, y] = P(i, 10), [lx, ly] = P(i, 12); s += `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--grid)"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11.5" fill="var(--text-2)">${l}</text>`; });
-  rs.forEach((r, j) => { const vals = axes.map(([k]) => k === "priceScore" || k === "sizeFit" ? (r[k] || 0) : r.grades[k]); s += `<polygon points="${vals.map((v,i) => P(i, v).join(",")).join(" ")}" fill="${CMP_COLORS[j]}" fill-opacity=".1" stroke="${CMP_COLORS[j]}" stroke-width="2"/>`; });
+  for (const lv of [2.5,5,7.5,10]) s += `<polygon points="${axes.map((a,i) => P(i, lv).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`;
+  axes.forEach(([, l], i) => { const [x, y] = P(i, 10), [lx, ly] = P(i, 12.2); s += `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11.5" font-family="var(--sans)" fill="var(--ink-3)">${l}</text>`; });
+  rs.forEach((r, j) => { const vals = axes.map(([k]) => k === "priceScore" || k === "sizeFit" ? (r[k] || 0) : r.grades[k]); s += `<polygon points="${vals.map((v,i) => P(i, v).join(",")).join(" ")}" fill="${CMP_COLORS[j]}" fill-opacity=".08" stroke="${CMP_COLORS[j]}" stroke-width="1.75" stroke-linejoin="round"/>`; });
   return s + "</svg>";
 }
 function compareView(){
   const all = allRanked();
   const rs = state.compare.map(id => all.find(r => r.id === id)).filter(Boolean);
   const leader = rs.length ? rs.slice().sort((a,b) => b.total - a.total)[0] : null;
-  $("slots").innerHTML = rs.map((r, i) => `<div class="slot"><span class="bar" style="background:${CMP_COLORS[i]}"></span>${rs.length > 1 && r === leader ? '<span class="crown">👑 Top score</span>' : ""}<span class="nm"><a href="#phone=${r.id}" data-open="${r.id}" style="color:inherit;text-decoration:none">${esc(r.name)}</a></span><span class="muted" style="font-size:12.5px">${esc(r.variantLabel || r.brand)}</span><span><b>${r.total.toFixed(1)}</b> <span class="muted">·</span> <b>${fmt(r.price)}</b></span><button type="button" class="x" data-uncmp="${r.id}" aria-label="Remove ${esc(r.name)}">✕</button></div>`).join("")
-    + (rs.length < 4 ? `<div class="slot add"><span class="lbl" style="margin-bottom:6px">${rs.length ? "+ Add phone" : "+ Add first phone"}</span>${pickerHTML("cmp-pick", "Type a phone name")}</div>` : "");
+  $("slots").innerHTML = rs.map((r, i) => `<div class="slot"><span class="bar" style="background:${CMP_COLORS[i]}"></span>${rs.length > 1 && r === leader ? '<span class="top-tag">Top score</span>' : ""}<a class="nm" href="#phone=${r.id}" data-open="${r.id}">${esc(r.name)}</a><span class="meta">${esc(r.variantLabel || r.brand)}</span><span class="fig"><span><span class="faint">Score</span> ${r.total.toFixed(1)}</span><span>${fmt(r.price)}</span></span><button type="button" class="x" data-uncmp="${r.id}" aria-label="Remove ${esc(r.name)}">${ICON("x")}</button></div>`).join("")
+    + (rs.length < 4 ? `<div class="slot add"><span class="lbl" style="margin-bottom:8px">${rs.length ? "Add a phone" : "Add your first phone"}</span>${pickerHTML("cmp-pick", "Search phones")}</div>` : "");
   bindPicker("cmp-pick", id => { setCompare(state.compare.concat(id)); setTimeout(() => $("cmp-pick") && state.compare.length < 2 && $("cmp-pick").focus(), 0); }, state.compare);
   let sug = "";
   if (rs.length === 1) {
@@ -918,16 +1060,16 @@ function compareView(){
     const near = take(pool.filter(r => Math.abs(r.price - a.price) / a.price < .15).sort((x,y) => y.total - x.total), 3);
     const cam = take(pool.filter(r => r.price <= a.price * 1.05 && r.grades.camera > a.grades.camera).sort((x,y) => y.grades.camera - x.grades.camera), 2);
     const brand = take(pool.filter(r => r.brand === a.brand).sort((x,y) => y.total - x.total), 2);
-    const chip = (r, why) => `<button type="button" class="chip" data-addcmp="${r.id}">+ ${esc(shortName(r.name))} <span class="muted">${why}</span></button>`;
-    sug = `<span class="lbl" style="width:100%">Compare with</span>` + near.map(r => chip(r, "similar price")).join("") + cam.map(r => chip(r, "better camera")).join("") + brand.map(r => chip(r, "same brand")).join("");
+    const chip = (r, why) => `<button type="button" class="btn sm" data-addcmp="${r.id}">${ICON("plus")}${esc(shortName(r.name))} <small>${why}</small></button>`;
+    sug = `<span class="lbl" style="margin-right:4px">Suggestions</span>` + near.map(r => chip(r, "similar price")).join("") + cam.map(r => chip(r, "better camera")).join("") + brand.map(r => chip(r, "same brand")).join("");
   } else if (!rs.length) {
-    sug = `<span class="lbl" style="width:100%">Popular comparisons</span>` + SUGGEST.filter(g => g.every(id => byId[id])).map((g, i) => `<button type="button" class="chip" data-sug="${i}">${g.map(id => shortName(byId[id].name)).join(" vs ")}</button>`).join("");
+    sug = `<span class="lbl" style="margin-right:4px">Popular</span>` + SUGGEST.filter(g => g.every(id => byId[id])).map((g, i) => `<button type="button" class="btn sm" data-sug="${i}">${g.map(id => shortName(byId[id].name)).join(" vs ")}</button>`).join("");
   }
-  const tools = rs.length >= 2 ? `<label class="toggle"><input type="checkbox" id="diff-only"${state.diffOnly ? " checked" : ""}> Differences only</label><button type="button" class="btn small" id="copy-link">🔗 Copy link</button><button type="button" class="btn small ghost" id="cmp-clear">Clear all</button>` : "";
-  $("cmp-tools").innerHTML = `<div class="chips" style="align-items:center;flex:1 1 400px">${sug}</div>${tools}`;
-  document.title = rs.length >= 2 ? rs.map(r => shortName(r.name)).join(" vs ") + " · Phone Index" : "Compare phones · Phone Index";
+  const tools = rs.length >= 2 ? `<label class="check" style="min-height:30px"><input type="checkbox" id="diff-only"${state.diffOnly ? " checked" : ""}><span>Differences only</span></label><button type="button" class="btn sm" id="copy-link">${ICON("link")}Copy link</button><button type="button" class="btn ghost sm" id="cmp-clear">Clear</button>` : "";
+  $("cmp-tools").innerHTML = `<div class="sugg">${sug}</div>${tools}`;
+  document.title = rs.length >= 2 ? rs.map(r => shortName(r.name)).join(" vs ") + " · Phone Index" : "Compare · Phone Index";
   const body = $("cmp-body");
-  if (rs.length < 2) { body.innerHTML = `<div class="panel empty">${rs.length ? `Add one more phone to compare with <b>${esc(rs[0].name)}</b>.` : "Type a phone name above, tap + next to any phone on the Ranking tab, or pick a popular comparison."}</div>`; return; }
+  if (rs.length < 2) { body.innerHTML = `<div class="card empty">${rs.length ? `Add one more phone to compare with <b>${esc(rs[0].name)}</b>.` : "Search for a phone above, press + next to any phone in the ranking, or start from a popular comparison."}</div>`; return; }
 
   const ph = rs.map(r => byId[r.id]), ev = ph.map(p => p.evidence || {});
   const near = (a, b, tol) => tol && tol.pct ? Math.abs(a - b) <= Math.max(Math.abs(a), Math.abs(b)) * tol.pct : Math.abs(a - b) <= (tol || 0) + 1e-9;
@@ -938,46 +1080,46 @@ function compareView(){
     if (winners.filter(Boolean).length === ok.length) return vals.map(v => v != null ? "tie" : "");
     return winners.map(w => w ? "win" : "");
   };
-  const mark = (h0, j) => { const html = String(h0), m = j === "win" ? ' <span aria-label="better">✓</span>' : j === "tie" ? ' <span class="tie" title="About the same" aria-label="about the same">≈</span>' : ""; const k = html.indexOf('<div class="'); return k < 0 ? html + m : html.slice(0, k) + m + html.slice(k); };
+  const mark = (h0, j) => { const html = String(h0), m = j === "win" ? `<span class="mk" aria-label="better">✓</span>` : j === "tie" ? ' <span class="tie mk" title="About the same" aria-label="about the same">≈</span>' : ""; const k = html.indexOf('<div class="'); return k < 0 ? html + m : html.slice(0, k) + m + html.slice(k); };
   const rankIdx = Object.fromEntries(all.map((r, i) => [r.id, i + 1]));
   const bar = (v, i, max = 10) => `<div class="minibar"><span style="width:${v / max * 100}%;background:${CMP_COLORS[i]}"></span></div>`;
+  const N = v => `<span class="n">${v}</span>`;
   const ROWS = [
     ["Score", [
-      ["Score (0–100)", r => r.total, (v, i) => `<b style="font-size:17px">${v.toFixed(1)}</b>${bar(v, i, 100)}`, "max", 0.5, true],
-      ["Rank", r => rankIdx[r.id] || null, v => "#" + v, "min", 0],
+      ["Score", r => r.total, (v, i) => `<span class="n" style="font-size:18px;font-weight:600">${v.toFixed(1)}</span>${bar(v, i, 100)}`, "max", 0.5, true],
+      ["Rank", r => rankIdx[r.id] || null, v => N("#" + v), null],
     ]],
     ["Price", [
-      [IN() && (offerMode() !== "listed" || state.student) ? "You pay" : "Price", r => r.price, (v, i) => `<b>${fmt(v)}</b>${rs[i].site ? `<div class="muted" style="font-size:12px">${esc(siteName(rs[i].site))}</div>` : ""}`, "min", {pct:.02}, true],
+      [offersOn() ? "You pay" : "Price", r => r.price, (v, i) => `${N(fmt(v))}${rs[i].site ? `<div class="faint" style="font-size:12px">${esc(siteName(rs[i].site))}</div>` : ""}`, "min", {pct:.02}, true],
       ...(IN() ? [
-        ["Listed price", r => r.listed, v => fmt(v), null],
+        ["Listed price", r => r.listed, v => N(fmt(v)), null],
         ["Offer used", r => r.applied.length ? r.applied.map(a => offerName(a.offer) + " −" + fmt(Math.round(a.value))).join(", ") : null, v => `<span class="save">${esc(v)}</span>`, null],
-        ["Variants", r => variantsOf(byId[r.id].prices.IN).map(x => `${variantLabel(x)}: ${fmtShort(x.price)}`).join("\n") || null, v => esc(v).replace(/\n/g, "<br>"), null],
+        ["Variants", r => variantsOf(byId[r.id].prices.IN).map(x => `${variantLabel(x)} · ${fmtShort(x.price)}`).join("\n") || null, v => `<span style="font-size:12.5px">${esc(v).replace(/\n/g, "<br>")}</span>`, null],
       ] : []),
     ]],
-    ["Grades (0–10)", [
-      ["Camera", r => r.grades.camera, (v, i) => `${v.toFixed(1)}${bar(v, i)}`, "max", 0.15, true],
-      ["Display", r => r.grades.display, (v, i) => `${v.toFixed(1)}${bar(v, i)}`, "max", 0.15, true],
-      ["Performance", r => r.grades.cpu, (v, i) => `${v.toFixed(1)}${bar(v, i)}`, "max", 0.15, true],
-      ["Price score", r => r.priceScore, (v, i) => `${v.toFixed(1)}${bar(v, i)}`, "max", 0.15],
-      ...(state.weights.size > 0 ? [[`Size fit (${(+state.sizePref).toFixed(1)}″)`, r => r.sizeFit, v => v.toFixed(1), "max", 0.5]] : []),
-      ["Lab tested?", r => r.provisional ? "No, estimated" : "Yes", v => esc(v), null],
+    ["Grades out of 10", [
+      ["Camera", r => r.grades.camera, (v, i) => `${N(v.toFixed(1))}${bar(v, i)}`, "max", 0.15, true],
+      ["Display", r => r.grades.display, (v, i) => `${N(v.toFixed(1))}${bar(v, i)}`, "max", 0.15, true],
+      ["Performance", r => r.grades.cpu, (v, i) => `${N(v.toFixed(1))}${bar(v, i)}`, "max", 0.15, true],
+      ["Price score", r => r.priceScore, (v, i) => `${N(v.toFixed(1))}${bar(v, i)}`, "max", 0.15],
+      ...(state.weights.size > 0 ? [[`Size fit (${(+state.sizePref).toFixed(1)}″)`, r => r.sizeFit, v => N(v.toFixed(1)), "max", 0.5]] : []),
+      ["Lab tested", r => r.provisional ? "No, estimated" : "Yes", v => esc(v), null],
     ]],
-    ["Lab evidence", [
-      ["DXOMARK camera", (r, i) => ev[i].dxomark_camera || null, v => v, "max", 2],
-      ["PhoneArena camera", (r, i) => ev[i].phonearena_camera || null, v => v, "max", 2],
-      ["Geekbench 6 multi", (r, i) => ph[i].geekbench6_multi || null, v => v.toLocaleString(), "max", {pct:.03}],
-      ["Brightness (nits)", (r, i) => ev[i].display_nits_20apl || ev[i].peak_nits || null, (v, i) => v.toLocaleString() + (ev[i].display_nits_20apl ? " (20% APL)" : " peak"), null],
-      ["Battery test", (r, i) => ev[i].battery_browsing_hours || null, v => v + " h browsing", "max", {pct:.04}],
+    ["Lab results", [
+      ["DXOMARK camera", (r, i) => ev[i].dxomark_camera || null, v => N(v), "max", 2],
+      ["PhoneArena camera", (r, i) => ev[i].phonearena_camera || null, v => N(v), "max", 2],
+      ["Geekbench 6 multi", (r, i) => ph[i].geekbench6_multi || null, v => N(v.toLocaleString()), "max", {pct:.03}],
+      ["Brightness", (r, i) => ev[i].display_nits_20apl || ev[i].peak_nits || null, (v, i) => N(v.toLocaleString() + " nits") + `<div class="faint" style="font-size:12px">${ev[i].display_nits_20apl ? "20% APL" : "peak"}</div>`, null],
+      ["Battery test", (r, i) => ev[i].battery_browsing_hours || null, v => N(v + " h"), "max", {pct:.04}],
     ]],
     ["Hardware", [
       ["Chipset", (r, i) => ph[i].chipset || null, v => esc(v), null],
-      ["Screen", (r, i) => ph[i].screen_in || null, v => v + "″", null],
-      ["Battery", (r, i) => ph[i].battery_mah || null, v => v.toLocaleString() + " mAh", "max", {pct:.03}],
-      ["Weight", (r, i) => ph[i].weight_g || null, v => v + " g", "min", {pct:.03}],
+      ["Screen", (r, i) => ph[i].screen_in || null, v => N(v + "″"), null],
+      ["Battery", (r, i) => ph[i].battery_mah || null, v => N(v.toLocaleString() + " mAh"), "max", {pct:.03}],
+      ["Weight", (r, i) => ph[i].weight_g || null, v => N(v + " g"), "min", {pct:.03}],
       ["Stock", r => STATUS[r.status] || r.status, v => esc(v), null],
     ]],
   ];
-  // reasons to buy each phone, ranked by size of the advantage
   const reasons = rs.map(() => []);
   rs.forEach((r, i) => {
     const others = rs.filter((_, j) => j !== i), op = others.map(o => byId[o.id]);
@@ -989,10 +1131,10 @@ function compareView(){
     const cheaper = Math.min(...others.map(o => o.price)) - r.price;
     if (cheaper >= (IN() ? 2000 : 30)) add(cheaper / r.price * 10, `<b>${fmt(cheaper)} cheaper</b>${others.length > 1 ? " than the next cheapest" : ""}`);
     const bat = ph[i].battery_mah, ob = Math.max(...op.map(p => p.battery_mah || 0));
-    if (bat && ob && bat - ob >= 300) add((bat - ob) / 500, `<b>${(bat - ob).toLocaleString()} mAh</b> bigger battery (${bat.toLocaleString()} mAh)`);
+    if (bat && ob && bat - ob >= 300) add((bat - ob) / 500, `<b>${(bat - ob).toLocaleString()} mAh</b> bigger battery`);
     const wt = ph[i].weight_g, ow = Math.min(...op.map(p => p.weight_g || 999));
     if (wt && ow < 999 && ow - wt >= 10) add((ow - wt) / 15, `<b>${ow - wt} g</b> lighter`);
-    if (ph[i].screen_in && op.every(p => p.screen_in && p.screen_in - ph[i].screen_in >= 0.2)) add(.8, `Smaller, easier to hold: <b>${ph[i].screen_in}″</b>`);
+    if (ph[i].screen_in && op.every(p => p.screen_in && p.screen_in - ph[i].screen_in >= 0.2)) add(.8, `Smaller and easier to hold: <b>${ph[i].screen_in}″</b>`);
     if (ph[i].screen_in && op.every(p => p.screen_in && ph[i].screen_in - p.screen_in >= 0.2)) add(.5, `Bigger screen: <b>${ph[i].screen_in}″</b>`);
     const maxSt = p => Math.max(0, ...variantsOf(p.prices[state.region]).map(v => v.storage_gb || 0));
     const st = maxSt(ph[i]), ost = Math.max(...op.map(maxSt));
@@ -1001,12 +1143,12 @@ function compareView(){
     if (!r.provisional && others.some(o => o.provisional)) add(.6, "Grades backed by lab tests");
   });
   const catWins = rs.map(() => []);
-  for (const [k, l] of [["camera","📷 Camera"],["display","🖥 Display"],["cpu","⚡ Speed"]]) judge(rs.map(r => r.grades[k]), "max", 0.15).forEach((v, i) => v === "win" && catWins[i].push(l));
-  judge(rs.map(r => r.price), "min", {pct:.02}).forEach((v, i) => v === "win" && catWins[i].push("💰 Price"));
+  for (const [k, l] of [["camera","Camera"],["display","Display"],["cpu","Speed"]]) judge(rs.map(r => r.grades[k]), "max", 0.15).forEach((v, i) => v === "win" && catWins[i].push(l));
+  judge(rs.map(r => r.price), "min", {pct:.02}).forEach((v, i) => v === "win" && catWins[i].push("Price"));
   const second = rs.slice().sort((a,b) => b.total - a.total)[1], gap = leader.total - second.total;
   const cheapest = rs.slice().sort((a,b) => a.price - b.price)[0];
-  const verdict = `<p class="verdict"><b>${esc(leader.name)}</b> has the top score at your settings (${leader.total.toFixed(1)}). ${gap < 1 ? `It is only ${gap.toFixed(1)} ahead of ${esc(second.name)}, which is too close to call. Pick on the reasons below.` : `That is ${gap.toFixed(1)} points ahead of ${esc(second.name)}.`}${cheapest !== leader ? ` ${esc(cheapest.name)} costs ${fmt(leader.price - cheapest.price)} less.` : ""}</p>`;
-  const reasonCards = rs.map((r, i) => `<div class="reason"><h3><i style="background:${CMP_COLORS[i]}"></i>Why ${esc(shortName(r.name))}</h3>${reasons[i].length ? `<ul>${reasons[i].sort((a,b) => b[0] - a[0]).slice(0, 5).map(x => `<li>${x[1]}</li>`).join("")}</ul>` : '<p class="muted" style="margin:0;font-size:13.5px">No clear advantage over the others.</p>'}<div class="catwin">${catWins[i].map(c => `<span class="badge good" style="margin:0">${c}</span>`).join("")}</div></div>`).join("");
+  const verdict = `<p class="verdict"><b>${esc(leader.name)}</b> has the highest score at your settings, ${leader.total.toFixed(1)}. ${gap < 1 ? `That is only ${gap.toFixed(1)} ahead of ${esc(second.name)}, too close to call, so decide on the reasons below.` : `That is ${gap.toFixed(1)} points ahead of ${esc(second.name)}.`}${cheapest !== leader ? ` ${esc(cheapest.name)} costs ${fmt(leader.price - cheapest.price)} less.` : ""}</p>`;
+  const reasonCards = rs.map((r, i) => `<div class="reason"><h3><i class="bdot" style="background:${CMP_COLORS[i]};border-radius:50%"></i>Why ${esc(shortName(r.name))}</h3>${reasons[i].length ? `<ul>${reasons[i].sort((a,b) => b[0] - a[0]).slice(0, 5).map(x => `<li>${x[1]}</li>`).join("")}</ul>` : '<p class="faint" style="font-size:13px">No clear advantage over the others.</p>'}${catWins[i].length ? `<div class="catwin">${catWins[i].map(c => `<span class="tag good">Best ${c.toLowerCase()}</span>`).join("")}</div>` : ""}</div>`).join("");
   let hidden = 0;
   const tableRows = ROWS.map(([g, list]) => {
     const lines = list.map(([label, get, show, better, tol, keep]) => {
@@ -1015,19 +1157,19 @@ function compareView(){
       const same = vals.every(v => v != null && (typeof v === "number" ? near(v, vals[0], tol && tol.pct ? tol : 0) : v === vals[0]));
       if (state.diffOnly && same && !keep) { hidden++; return ""; }
       const j = judge(vals, better, tol);
-      return `<tr><th scope="row">${label}</th>${vals.map((v, i) => `<td class="${j[i]}">${v == null ? '<span class="muted">—</span>' : mark(show(v, i), j[i])}</td>`).join("")}</tr>`;
+      return `<tr><th scope="row">${label}</th>${vals.map((v, i) => `<td class="${j[i]}">${v == null ? '<span class="faint">—</span>' : mark(show(v, i), j[i])}</td>`).join("")}</tr>`;
     }).join("");
     return lines ? `<tr class="grp"><th colspan="${rs.length + 1}" scope="colgroup">${g}</th></tr>${lines}` : "";
   }).join("");
-  const labelW = window.innerWidth < 760 ? 84 : 170;
-  body.innerHTML = `<div class="grid2"><div class="panel"><h2 style="margin-bottom:8px">Verdict</h2>${verdict}<h3 style="margin:14px 0 8px">Reasons to pick each</h3><div class="reasons">${reasonCards}</div></div><div class="panel"><h2>Grades at a glance</h2>${radar(rs)}<div class="legend" style="justify-content:center">${rs.map((r,i) => `<span><i style="width:10px;height:10px;border-radius:50%;background:${CMP_COLORS[i]}"></i>${esc(shortName(r.name))}</span>`).join("")}</div></div></div>
-    <div class="panel" style="padding-top:0">
-      <div class="stickybar" style="grid-template-columns:${labelW}px repeat(${rs.length}, minmax(0,1fr))"><div class="muted" style="align-self:end;font-size:12px">${hidden ? `${hidden} same rows hidden` : "Full specs"}</div>${rs.map((r, i) => `<div style="border-top:3px solid ${CMP_COLORS[i]};padding-top:4px"><b>${esc(shortName(r.name))}</b><span class="muted">${r.total.toFixed(1)} · ${fmtShort(r.price)}</span></div>`).join("")}</div>
+  const labelW = window.innerWidth < 760 ? 92 : 190;
+  body.innerHTML = `<div class="grid2" style="margin-bottom:20px"><div class="card"><div class="card-body"><h2 style="font-size:15px;margin-bottom:10px">Verdict</h2>${verdict}<div class="reasons" style="margin-top:18px">${reasonCards}</div></div></div><div class="card"><div class="card-head"><h2>Grades at a glance</h2></div><div class="card-body">${radar(rs)}<div class="legend" style="justify-content:center">${rs.map((r,i) => `<span><i class="bdot" style="background:${CMP_COLORS[i]};border-radius:50%"></i>${esc(shortName(r.name))}</span>`).join("")}</div></div></div></div>
+    <div class="card">
+      <div class="stickybar" style="grid-template-columns:${labelW - 20}px repeat(${rs.length}, minmax(0,1fr))"><div class="faint" style="align-self:end;font-size:12px;padding-left:0">${hidden ? `${hidden} identical rows hidden` : ""}</div>${rs.map((r, i) => `<div><span class="bdot" style="background:${CMP_COLORS[i]};border-radius:50%;margin-right:6px"></span><b style="display:inline">${esc(shortName(r.name))}</b><div class="num">${r.total.toFixed(1)} · ${fmtShort(r.price)}</div></div>`).join("")}</div>
       <table class="cmp"><colgroup><col style="width:${labelW}px">${rs.map(() => "<col>").join("")}</colgroup><tbody>${tableRows}</tbody></table>
     </div>`;
 }
 
-/* ---------- drawer (phone panel) ---------- */
+/* ---------- drawer (phone page) ---------- */
 let lastFocus = null;
 function openDrawer(id, fromHash = false){
   if (!byId[id]) return;
@@ -1045,7 +1187,6 @@ function closeDrawer(fromPop = false){
   syncTray();
 }
 function storeRows(p, r){
-  // One row per store for the scored variant, with that store's best offer at your settings.
   const v = r.variant; if (!v || !IN() || !v.price) return [];
   const offs = (p.offers && p.offers.IN) || [];
   const seen = new Set();
@@ -1061,8 +1202,8 @@ function drawer(){
   const id = state.drawer; if (!id) return;
   const p = byId[id], r = rowFor(id), ev = p.evidence || {};
   const d = $("drawer");
-  const head = `<div class="dr-head"><div style="flex:1;min-width:0"><div class="muted" style="font-size:13px">${esc(p.brand)}${p.chipset ? " · " + esc(p.chipset) : ""}</div><h2 id="dr-title">${esc(p.name)}${p.provisional ? '<span class="badge">Estimated</span>' : ""}</h2></div><button type="button" class="close" data-close aria-label="Close">×</button></div>`;
-  if (!r) { d.innerHTML = head + `<div class="dr-body"><p class="muted" style="margin-top:12px">${esc((p.not_sold_note && p.not_sold_note[state.region]) || "No price for this region.")}</p></div>`; return; }
+  const head = `<div class="dr-head"><div style="flex:1;min-width:0"><div class="meta"><i class="bdot" style="background:${bcol(p.brand)}"></i>${esc(p.brand)}${p.chipset ? " · " + esc(p.chipset) : ""}</div><h2 id="dr-title">${esc(p.name)}${p.provisional ? '<span class="tag est">Estimated</span>' : ""}</h2></div><button type="button" class="close" data-close aria-label="Close">${ICON("x")}</button></div>`;
+  if (!r) { d.innerHTML = head + `<div class="dr-body"><p class="muted" style="margin-top:16px">${esc((p.not_sold_note && p.not_sold_note[state.region]) || "No price for this region.")}</p></div>`; return; }
   const w = normaliseWeights(state.weights), hasSize = state.weights.size > 0, scale = hasSize ? 1 : 1 / ((1 - w.size) || 1);
   const parts = [["camera", r.grades.camera], ["display", r.grades.display], ["cpu", r.grades.cpu], ["price", r.priceScore]].concat(hasSize ? [["size", r.sizeFit || 0]] : []).map(([k, g]) => [k, w[k] * g * 10 * scale]);
   const all = allRanked(), rk = all.findIndex(x => x.id === id) + 1;
@@ -1073,36 +1214,36 @@ function drawer(){
   const days = pr.checked ? Math.max(0, Math.round((Date.now() - new Date(pr.checked).getTime()) / 864e5)) : null;
   const stores = storeRows(p, r);
   const noOffers = IN() && offerMode() === "listed" && !state.student;
-  const fine = o => [o.min_spend && "Min spend " + fmt(o.min_spend), o.cap && "Up to " + fmt(o.cap), o.storage_gb && o.storage_gb.map(stLabel).join(" / ") + " only", o.stacks === false && "Not with other offers", o.site && "At " + siteName(o.site)].filter(Boolean);
+  const fine = o => [o.min_spend && "Min spend " + fmt(o.min_spend), o.cap && "Up to " + fmt(o.cap), o.storage_gb && o.storage_gb.map(stLabel).join(" / ") + " only", o.stacks === false && "Not with other offers", o.site && siteName(o.site)].filter(Boolean);
   d.innerHTML = head + `<div class="dr-body">
     <div class="kv">
       <div><span>Score</span><b>${r.total.toFixed(1)}</b></div>
-      <div><span>Rank</span><b>${rk ? "#" + rk : "—"}</b> <span class="muted" style="font-size:12px">of ${all.length}</span></div>
-      <div><span>${r.saved ? "You pay" : "Price"}</span><b>${fmt(r.price)}</b></div>
-      <div><span>Stock</span><b style="font-size:13.5px">${STATUS[r.status] || r.status}</b></div>
+      <div><span>Rank</span><b>${rk ? "#" + rk : "—"}</b><span style="display:inline;margin-left:4px">of ${all.length}</span></div>
+      <div><span>${r.saved ? "You pay" : "Price"}</span><b>${fmtShort(r.price)}</b></div>
+      <div><span>Stock</span><b class="t">${STATUS[r.status] || r.status}</b></div>
     </div>
-    ${vs.length > 1 ? `<h3>Choose variant</h3><div class="vchips">${vs.map(v => `<button type="button" class="chip" data-pick="${id}" data-gb="${v.storage_gb}" aria-pressed="${!!r.variant && v.storage_gb === r.variant.storage_gb}">${esc(variantLabel(v))}<small>${fmt(v.price)}${v.site ? " · " + esc(siteName(v.site)) : ""}</small></button>`).join("")}</div>` : ""}
-    ${stores.length ? `<h3>Where to buy${r.variantLabel ? " · " + esc(r.variantLabel) : ""}</h3>
-    <table class="mini"><thead><tr><th>Store</th><th>Price</th><th>Offer</th><th>You pay</th></tr></thead><tbody>${stores.map((s, i) => `<tr class="${i === 0 && s.in_stock && stores.length > 1 ? "best" : ""}"><td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(siteName(s.site))} ↗</a>` : esc(siteName(s.site))}${s.in_stock ? "" : ' <span class="badge grey">Out of stock</span>'}</td><td>${fmt(s.price)}</td><td class="save">${s.applied.map(a => esc(offerName(a.offer)) + " −" + fmt(Math.round(a.value))).join("<br>") || '<span class="muted">—</span>'}</td><td><b>${fmt(s.pay)}</b></td></tr>`).join("")}</tbody></table>
-    ${noOffers && offs.length ? `<p class="hint">Offers are off. <button type="button" class="btn small" data-enable-offers>💳 Show with bank-card offers</button></p>` : ""}
-    <p class="hint">Prices checked ${esc(pr.checked || DATA.meta.updated)}${days != null ? ` (${days === 0 ? "today" : days + " day" + (days === 1 ? "" : "s") + " ago"})` : ""}${days > 10 ? ' <span class="badge">May be out of date</span>' : ""}. ${r.status === "launch_price" ? "Only the launch price was available." : ""}</p>` : ""}
-    <h3>How the score is built</h3>
-    <div class="stack" role="img" aria-label="Score contributions">${parts.map(([k, v]) => `<span style="width:${v}%;background:${WCOL[k]}"></span>`).join("")}</div>
-    <div class="wlegend">${parts.map(([k, v]) => `<span><i style="background:${WCOL[k]}"></i>${WNAME[k]} ${v.toFixed(1)}</span>`).join("")}<span>= <b>${r.total.toFixed(1)}</b></span></div>
+    ${vs.length > 1 ? `<h3>Storage</h3><div class="vchips">${vs.map(v => `<button type="button" class="vchip" data-pick="${id}" data-gb="${v.storage_gb}" aria-pressed="${!!r.variant && v.storage_gb === r.variant.storage_gb}">${esc(variantLabel(v))}<small>${fmt(v.price)}</small></button>`).join("")}</div>` : ""}
+    ${stores.length ? `<h3>Where to buy</h3>
+    <table class="mini"><thead><tr><th>Store</th><th>Price</th><th>Offer</th><th>You pay</th></tr></thead><tbody>${stores.map((s, i) => `<tr class="${i === 0 && s.in_stock && stores.length > 1 ? "best" : ""}"><td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(siteName(s.site))}</a>` : esc(siteName(s.site))}${s.in_stock ? "" : '<span class="tag">Out of stock</span>'}</td><td class="n">${fmt(s.price)}</td><td class="save" style="font-size:12.5px">${s.applied.map(a => esc(offerName(a.offer)) + " −" + fmt(Math.round(a.value))).join("<br>") || '<span class="faint">—</span>'}</td><td class="n"><b>${fmt(s.pay)}</b></td></tr>`).join("")}</tbody></table>
+    ${noOffers && offs.length ? `<div style="margin-top:10px"><button type="button" class="btn sm" data-enable-offers>Show prices with bank-card offers</button></div>` : ""}
+    <p class="hint">Checked ${esc(pr.checked || DATA.meta.updated)}${days != null ? ` (${days === 0 ? "today" : days + " day" + (days === 1 ? "" : "s") + " ago"})` : ""}${days > 10 ? ' <span class="tag est">May be out of date</span>' : ""}. ${r.status === "launch_price" ? "Only the launch price was available." : ""}</p>` : ""}
+    <h3>How the score adds up</h3>
+    <div class="sbar" role="img" aria-label="Score contributions">${parts.map(([k, v]) => `<span style="width:${v}%;background:${WCOL[k]}"></span>`).join("")}</div>
+    <div class="slegend">${parts.map(([k, v]) => `<span><i style="background:${WCOL[k]}"></i>${WNAME[k]} <span class="num">${v.toFixed(1)}</span></span>`).join("")}<span>= <b class="num">${r.total.toFixed(1)}</b></span></div>
     <h3>Grades and evidence</h3>
     <table class="mini"><tbody>
-      <tr><th>Camera</th><td><b>${r.grades.camera.toFixed(1)}</b></td><td class="muted">${[ev.dxomark_camera && "DXOMARK " + ev.dxomark_camera, ev.phonearena_camera && "PhoneArena " + ev.phonearena_camera].filter(Boolean).join(" · ") || "No lab score yet"}</td></tr>
-      <tr><th>Display</th><td><b>${r.grades.display.toFixed(1)}</b></td><td class="muted">${[p.screen_in && p.screen_in + "″", ev.display_nits_20apl ? ev.display_nits_20apl.toLocaleString() + " nits (20% APL)" : ev.peak_nits && ev.peak_nits.toLocaleString() + " nits peak"].filter(Boolean).join(" · ") || "—"}</td></tr>
-      <tr><th>Performance</th><td><b>${r.grades.cpu.toFixed(1)}</b></td><td class="muted">${p.geekbench6_multi ? "Geekbench 6 multi " + p.geekbench6_multi.toLocaleString() : "Estimated from chipset"}</td></tr>
-      <tr><th>Battery · weight</th><td colspan="2" class="muted">${[p.battery_mah && p.battery_mah.toLocaleString() + " mAh", ev.battery_browsing_hours && ev.battery_browsing_hours + " h browsing test", p.weight_g && p.weight_g + " g"].filter(Boolean).join(" · ") || "—"}</td></tr>
+      <tr><th>Camera</th><td class="n"><b>${r.grades.camera.toFixed(1)}</b></td><td class="faint">${[ev.dxomark_camera && "DXOMARK " + ev.dxomark_camera, ev.phonearena_camera && "PhoneArena " + ev.phonearena_camera].filter(Boolean).join(" · ") || "No lab score yet"}</td></tr>
+      <tr><th>Display</th><td class="n"><b>${r.grades.display.toFixed(1)}</b></td><td class="faint">${[p.screen_in && p.screen_in + "″", ev.display_nits_20apl ? ev.display_nits_20apl.toLocaleString() + " nits (20% APL)" : ev.peak_nits && ev.peak_nits.toLocaleString() + " nits peak"].filter(Boolean).join(" · ") || "—"}</td></tr>
+      <tr><th>Performance</th><td class="n"><b>${r.grades.cpu.toFixed(1)}</b></td><td class="faint">${p.geekbench6_multi ? "Geekbench 6 multi " + p.geekbench6_multi.toLocaleString() : "Estimated from chipset"}</td></tr>
+      <tr><th>Battery</th><td colspan="2" class="faint">${[p.battery_mah && p.battery_mah.toLocaleString() + " mAh", ev.battery_browsing_hours && ev.battery_browsing_hours + " h browsing test", p.weight_g && p.weight_g + " g"].filter(Boolean).join(" · ") || "—"}</td></tr>
     </tbody></table>
     ${p.provisional_note ? `<p class="hint">${esc(p.provisional_note)}</p>` : ""}
-    ${offs.length ? `<h3>All offers found (${offs.length})</h3><table class="mini"><tbody>${offs.map(o => `<tr><td><b>${esc(offerName(o))}</b><div class="fine">${fine(o).map(f => `<span>${esc(f)}</span>`).join("")}</div>${o.note ? `<div class="muted" style="font-size:12px;margin-top:3px">${esc(o.note)}</div>` : ""}</td><td class="save" style="white-space:nowrap">${o.amount ? fmt(o.amount) : ""}${o.percent ? (o.amount ? " or " : "") + o.percent + "%" : ""}${o.url ? `<div><a href="${esc(o.url)}" target="_blank" rel="noopener" style="font-weight:400;font-size:12px">Source</a></div>` : ""}</td></tr>`).join("")}</tbody></table>` : (IN() ? '<h3>Offers</h3><p class="muted">No offers found when checked.</p>' : "")}
-    ${(p.scenarios || []).filter(s => s.region === state.region).map(s => `<p class="muted" style="font-size:13px"><b>${esc(s.label)}:</b> ${fmt(s.price)}. ${esc(s.note || "")}</p>`).join("")}
-    ${pr.note ? `<h3>Notes</h3><p class="muted" style="font-size:13px">${esc(pr.note)}</p>` : ""}
-    ${(ev.urls || []).length ? `<h3>Sources</h3><ul style="padding-left:18px;margin:0;font-size:13px">${ev.urls.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60))}</a></li>`).join("")}</ul>` : ""}
+    ${offs.length ? `<h3>All offers (${offs.length})</h3><table class="mini"><tbody>${offs.map(o => `<tr><td><b style="font-weight:550">${esc(offerName(o))}</b><div class="fine">${fine(o).map(f => `<span>${esc(f)}</span>`).join("")}</div>${o.note ? `<div class="faint" style="font-size:12px;margin-top:4px">${esc(o.note)}</div>` : ""}</td><td class="save n" style="white-space:nowrap;text-align:right">${o.amount ? fmt(o.amount) : ""}${o.percent ? (o.amount ? " or " : "") + o.percent + "%" : ""}${o.url ? `<div><a href="${esc(o.url)}" target="_blank" rel="noopener" style="font-weight:400;font-size:12px;color:var(--ink-3)">Source</a></div>` : ""}</td></tr>`).join("")}</tbody></table>` : (IN() ? '<h3>Offers</h3><p class="faint">No offers found when checked.</p>' : "")}
+    ${(p.scenarios || []).filter(s => s.region === state.region).map(s => `<p class="hint"><b>${esc(s.label)}:</b> ${fmt(s.price)}. ${esc(s.note || "")}</p>`).join("")}
+    ${pr.note ? `<h3>Notes</h3><p class="hint" style="margin:0">${esc(pr.note)}</p>` : ""}
+    ${(ev.urls || []).length ? `<h3>Sources</h3><ul style="padding-left:16px;margin:0;font-size:12.5px;color:var(--ink-3)">${ev.urls.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60))}</a></li>`).join("")}</ul>` : ""}
   </div>
-  <div class="dr-foot"><button type="button" class="btn ${inCmp ? "" : "primary"}" data-dcmp="${id}">${inCmp ? "✓ In compare" : "+ Compare"}</button>${r.source ? `<a class="btn" href="${esc(r.source)}" target="_blank" rel="noopener">Buy${r.site ? " on " + esc(siteName(r.site)) : ""} ↗</a>` : ""}</div>`;
+  <div class="dr-foot"><button type="button" class="btn${inCmp ? "" : " dark"}" data-dcmp="${id}">${ICON(inCmp ? "check" : "plus")}${inCmp ? "In compare" : "Compare"}</button>${r.source ? `<a class="btn" href="${esc(r.source)}" target="_blank" rel="noopener">Buy${r.site ? " on " + esc(siteName(r.site)) : ""} ${ICON("ext")}</a>` : ""}</div>`;
 }
 
 /* ---------- finder ---------- */
@@ -1120,21 +1261,22 @@ function finderResults(){
 }
 function finder(){
   const f = state.finder, res = finderResults();
-  const chipset = (key, list) => list.map(([v, l]) => `<button type="button" class="chip" data-fd="${key}" data-v="${v}" aria-pressed="${String(f[key]) === String(v)}">${l}</button>`).join("");
+  const seg = (key, list) => `<div class="seg">${list.map(([v, l]) => `<button type="button" data-fd="${key}" data-v="${v}" aria-pressed="${String(f[key]) === String(v)}">${l}</button>`).join("")}</div>`;
   const why = r => { const t = [], g = r.grades; if (g.camera >= 9.3) t.push("top-tier camera"); if (g.cpu >= 9.5) t.push("flagship speed"); if (g.display >= 9.3) t.push("excellent display"); if (r.saved) t.push(`${fmt(r.saved)} off with your offers`); if (r.screen_in && r.screen_in <= 6.4) t.push(`compact ${r.screen_in}″`); return t.slice(0, 2).join(", ") || "best balance at this price"; };
-  $("finder").innerHTML = `<div class="dr-head"><h2 id="fd-title" style="flex:1">Find my phone</h2><button type="button" class="close" data-close-finder aria-label="Close">×</button></div>
+  const shortB = ["Any","Under 25k","25–40k","40–60k","60–90k","90k–1.2L","1.2L+"];
+  $("finder").innerHTML = `<div class="dr-head"><div style="flex:1"><h2 id="fd-title">Find my phone</h2><p class="hint" style="margin-top:4px">Four questions. Your top three update as you answer.</p></div><button type="button" class="close" data-close-finder aria-label="Close">${ICON("x")}</button></div>
   <div class="dr-body">
-    <div class="q"><span class="lbl">1 · Budget (what you pay after offers)</span><div class="chips">${chipset("bracket", BRACKETS_IN.map((b, i) => [i, b[2]]))}</div></div>
-    <div class="q"><span class="lbl">2 · Storage you need</span><div class="chips">${chipset("storage", [[0,"Any"],[256,"256 GB+"],[512,"512 GB+"],[1024,"1 TB"]])}</div></div>
-    <div class="q"><span class="lbl">3 · What matters most</span><div class="chips">${chipset("preset", Object.entries(PRESETS).map(([k, p]) => [k, p.label]))}</div></div>
-    <div class="q"><span class="lbl">4 · Offers you can use</span><div class="chips">
-      <button type="button" class="chip" data-fdt="bank" aria-pressed="${f.bank}">💳 I have a bank credit card</button>
-      <button type="button" class="chip" data-fdt="exch" aria-pressed="${f.exch}">🔁 I have an old phone</button>
-      <button type="button" class="chip" data-fdt="student" aria-pressed="${f.student}">🎓 I'm a student</button></div></div>
-    <h3>Your top 3 <span class="muted" style="font-weight:400;font-size:13px">(in stock, updates as you choose)</span></h3>
-    <div class="pick3" aria-live="polite">${res.length ? res.map((r, i) => `<button type="button" data-open="${r.id}"><span class="n">${i + 1}</span><span><b>${esc(r.name)}</b>${r.provisional ? '<span class="badge">Estimated</span>' : ""}<div class="muted" style="font-size:13px">${esc(r.variantLabel)}${r.variantLabel ? " · " : ""}${why(r)}</div></span><span style="text-align:right"><b>${fmt(r.price)}</b><div class="muted" style="font-size:12px">${r.site ? esc(siteName(r.site)) + " · " : ""}score ${r.total.toFixed(1)}</div></span></button>`).join("") : '<p class="empty">Nothing in stock matches. Try a higher budget or less storage.</p>'}</div>
+    <div class="q"><span class="lbl"><b>1</b>Budget, after offers</span>${seg("bracket", shortB.map((l, i) => [i, l]))}</div>
+    <div class="q"><span class="lbl"><b>2</b>Storage you need</span>${seg("storage", [[0,"Any"],[256,"256 GB+"],[512,"512 GB+"],[1024,"1 TB"]])}</div>
+    <div class="q"><span class="lbl"><b>3</b>What matters most</span>${seg("preset", Object.entries(PRESETS).map(([k, p]) => [k, p.label]))}</div>
+    <div class="q"><span class="lbl"><b>4</b>Offers you can use</span><div class="opts3">
+      <button type="button" class="opt" data-fdt="bank" aria-pressed="${f.bank}"><b>Bank card</b><small>I have a credit card</small></button>
+      <button type="button" class="opt" data-fdt="exch" aria-pressed="${f.exch}"><b>Exchange</b><small>I have an old phone</small></button>
+      <button type="button" class="opt" data-fdt="student" aria-pressed="${f.student}"><b>Student</b><small>I have a student ID</small></button></div></div>
+    <h3 style="margin-top:28px">Your top three <span class="faint" style="font-weight:400">· in stock</span></h3>
+    <div class="pick3" aria-live="polite">${res.length ? res.map((r, i) => `<button type="button" data-open="${r.id}"><span class="n">${i + 1}</span><span><b>${esc(r.name)}</b>${r.provisional ? '<span class="tag est">Est.</span>' : ""}<small>${esc(r.variantLabel)}${r.variantLabel ? " · " : ""}${why(r)}</small></span><span class="r"><b>${fmt(r.price)}</b><small>${r.site ? esc(siteName(r.site)) + " · " : ""}${r.total.toFixed(1)}</small></span></button>`).join("") : '<p class="empty">Nothing in stock matches. Try a higher budget or less storage.</p>'}</div>
   </div>
-  <div class="dr-foot"><button type="button" class="btn" data-close-finder>Close</button><button type="button" class="btn primary" data-apply-finder>See full ranking</button></div>`;
+  <div class="dr-foot"><button type="button" class="btn" data-close-finder>Close</button><button type="button" class="btn dark" data-apply-finder>See the full ranking</button></div>`;
 }
 
 /* ---------- offers view ---------- */
@@ -1143,25 +1285,25 @@ function deals(){
   const list = rank(DATA, opts({ includeScenarios:true, includeOutOfStock:false }));
   const withScn = [...new Set(list.filter(r => r.scenario).map(r => r.id))];
   const leader = list.find(r => !r.scenario);
-  if (!withScn.length || !leader) { host.innerHTML = '<p class="muted">No shop quotes recorded for this region yet.</p>'; $("d-sub").textContent = ""; return; }
-  $("d-sub").textContent = `Shop quotes and claimed prices against today's leader, ${leader.name} at ${leader.total.toFixed(1)}.`;
-  const W = host.clientWidth || 700, rowH = 64, m = { l: 12, r: 16, t: 8, b: 30 }, H = m.t + m.b + rowH * withScn.length;
+  if (!withScn.length || !leader) { host.innerHTML = '<p class="faint">No shop quotes recorded for this region yet.</p>'; $("d-sub").textContent = ""; return; }
+  $("d-sub").textContent = `Shop quotes and claimed prices against today's top phone, ${leader.name} at ${leader.total.toFixed(1)}.`;
+  const W = host.clientWidth || 700, rowH = 64, m = { l: 4, r: 12, t: 8, b: 30 }, H = m.t + m.b + rowH * withScn.length;
   const svg = el("svg", { viewBox:`0 0 ${W} ${H}`, height:H, role:"img", "aria-label":"Score at listed and offer prices" }, host);
   const vals = list.filter(r => withScn.includes(r.id)).map(r => r.total).concat(leader.total);
   const v0 = Math.floor(Math.min(...vals) - 1), v1 = Math.ceil(Math.max(...vals) + 1);
   const X = v => m.l + (v - v0) / (v1 - v0) * (W - m.l - m.r);
-  for (const v of niceTicks(v0, v1, 6)) { el("line", { class:"gl", x1:X(v), x2:X(v), y1:m.t, y2:H - m.b }, svg); const t = el("text", { x:X(v), y:H - m.b + 15, "text-anchor":"middle" }, svg); t.textContent = v; }
-  el("line", { x1:X(leader.total), x2:X(leader.total), y1:m.t, y2:H - m.b, stroke:"var(--s2)", "stroke-width":2, "stroke-dasharray":"5 4" }, svg);
-  const ll = el("text", { x:X(leader.total) - 4, y:m.t + 10, "text-anchor":"end", class:"lab" }, svg); ll.textContent = `${shortName(leader.name)} ${leader.total.toFixed(1)}`;
+  for (const v of niceTicks(v0, v1, 6)) { el("line", { class:"gl", x1:X(v), x2:X(v), y1:m.t, y2:H - m.b }, svg); const t = el("text", { x:X(v), y:H - m.b + 16, "text-anchor":"middle" }, svg); t.textContent = v; }
+  el("line", { x1:X(leader.total), x2:X(leader.total), y1:m.t, y2:H - m.b, stroke:"var(--frontier)", "stroke-width":1.5, "stroke-dasharray":"4 4" }, svg);
+  const ll = el("text", { x:X(leader.total) - 6, y:m.t + 10, "text-anchor":"end", class:"lab" }, svg); ll.textContent = `${shortName(leader.name)} ${leader.total.toFixed(1)}`;
   withScn.forEach((id, i) => {
     const yRow = m.t + i * rowH, cy = yRow + 40;
-    const t = el("text", { x:m.l, y:yRow + 16, class:"lab", "font-weight":600 }, svg); t.textContent = byId[id].name;
+    const t = el("text", { x:m.l, y:yRow + 16, class:"lab" }, svg); t.textContent = byId[id].name;
     const rs = list.filter(r => r.id === id).sort((a,b) => a.total - b.total);
-    el("line", { x1:X(rs[0].total), x2:X(rs[rs.length-1].total), y1:cy, y2:cy, stroke:"var(--line)", "stroke-width":3 }, svg);
+    el("line", { x1:X(rs[0].total), x2:X(rs[rs.length-1].total), y1:cy, y2:cy, stroke:"var(--line-2)", "stroke-width":2 }, svg);
     rs.forEach((r, k) => {
       const g = el("g", { class:"pt", tabindex:0, role:"button", "data-id":r.id + (r.scenario ? "-s" : ""), "aria-label":`${r.name} at ${fmt(r.price)}${r.scenario ? " (" + r.scenario + ")" : ""}: ${r.total.toFixed(1)}` }, svg);
       el("circle", { cx:X(r.total), cy, r:12, fill:"transparent" }, g);
-      el("circle", r.scenario ? { cx:X(r.total), cy, r:6, fill:"var(--pc)", stroke:"var(--s1)", "stroke-width":2 } : { cx:X(r.total), cy, r:6, fill:"var(--s1)", stroke:"var(--pc)", "stroke-width":1.5 }, g);
+      el("circle", r.scenario ? { cx:X(r.total), cy, r:5.5, fill:"var(--surface)", stroke:"var(--accent)", "stroke-width":2 } : { cx:X(r.total), cy, r:5.5, fill:"var(--accent)", stroke:"var(--surface)", "stroke-width":1.5 }, g);
       const lt = el("text", { x:X(r.total), y: k % 2 ? cy + 20 : cy - 11, "text-anchor":"middle" }, svg); lt.textContent = `${fmtShort(r.price)} · ${r.total.toFixed(1)}`;
       bindTip(g, r);
     });
@@ -1170,19 +1312,19 @@ function deals(){
 function offersList(){
   deals();
   const host = $("offers"), q = state.q.trim();
-  if (!IN()) { host.innerHTML = '<p class="muted">Variants and offers are tracked for India only.</p>'; return; }
+  if (!IN()) { host.innerHTML = '<div class="card-body faint">Variants and offers are tracked for India only.</div>'; return; }
   const scored = Object.fromEntries(allRanked().map(r => [r.id, r]));
   const phones = DATA.phones.filter(p => p.prices.IN && !state.hidden.includes(p.brand) && (!q || matchScore(p.id, q) < Infinity))
     .sort((a,b) => ((scored[b.id] || {}).total || 0) - ((scored[a.id] || {}).total || 0));
-  host.innerHTML = `<h2 style="margin-bottom:6px">All phones (${phones.length})</h2>` + (q ? `<p class="muted">Showing phones matching “${esc(q)}”. <button type="button" class="btn small" data-clear="q">Clear search</button></p>` : "") + phones.map(p => {
+  host.innerHTML = `<div class="card-head" style="padding-bottom:14px;border-bottom:1px solid var(--line)"><div><h2>All phones · ${phones.length}</h2><div class="sub">Lowest listed price, with a bank card, and with a bank card plus exchange bonus.</div></div>${q ? `<button type="button" class="btn sm" data-clear="q">Clear “${esc(q)}”</button>` : ""}</div>` + phones.map(p => {
     const pr = p.prices.IN, vs = variantsOf(pr), offs = (p.offers && p.offers.IN) || [], r = scored[p.id];
     if (!vs.length) return "";
     const best = Math.min(...vs.map(v => effectivePrice(v.price, offs, { offerMode:"bank", variant:v }).price));
-    const vRows = vs.map(v => { const e = effectivePrice(v.price, offs, { offerMode:"bank", variant:v }), e2 = effectivePrice(v.price, offs, { offerMode:"bank_exchange", variant:v }); return `<tr><td>${esc(variantLabel(v) || "—")}</td><td><b>${fmt(v.price)}</b>${v.site ? " · " + (v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(siteName(v.site))}</a>` : esc(siteName(v.site))) : ""}</td><td>${e.saved ? fmt(e.price) : "—"}</td><td>${e2.saved ? fmt(e2.price) : "—"}</td></tr>`; }).join("");
-    return `<details class="ph"><summary><b>${esc(p.name)}</b><span class="muted">${vs.length} variant${vs.length === 1 ? "" : "s"} · from ${fmt(vs[0].price)}${best < vs[0].price ? ` · <span class="save">${fmt(best)} with a bank card</span>` : ""} · ${offs.length} offer${offs.length === 1 ? "" : "s"}${r ? " · score " + r.total.toFixed(1) : ""}</span>${p.provisional ? '<span class="badge">Estimated</span>' : ""}${pr.status !== "listed" ? `<span class="badge grey">${STATUS[pr.status] || pr.status}</span>` : ""}</summary>
-      <table><thead><tr><th>Variant</th><th>Lowest listed</th><th>With bank card</th><th>Bank + exchange</th></tr></thead><tbody>${vRows}</tbody></table>
-      <p><button type="button" class="btn small" data-open="${p.id}">Open stores, offers and evidence</button></p></details>`;
-  }).join("") + (DATA.phones.some(p => !p.prices.IN && p.not_sold_note) ? `<h3 style="margin:16px 0 4px">Not sold in India</h3>` + DATA.phones.filter(p => !p.prices.IN && p.not_sold_note).map(p => `<details class="ph"><summary><b>${esc(p.name)}</b><span class="muted">camera ${p.grades.camera.toFixed(1)} · display ${p.grades.display.toFixed(1)} · performance ${p.grades.cpu.toFixed(1)} · not ranked</span></summary><p class="muted">${esc(p.not_sold_note.IN)}</p></details>`).join("") : "");
+    const vRows = vs.map(v => { const e = effectivePrice(v.price, offs, { offerMode:"bank", variant:v }), e2 = effectivePrice(v.price, offs, { offerMode:"bank_exchange", variant:v }); return `<tr><td>${esc(variantLabel(v) || "—")}</td><td class="n">${fmt(v.price)}${v.site ? ` <span class="faint" style="font-family:var(--sans);font-size:12px">${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(siteName(v.site))}</a>` : esc(siteName(v.site))}</span>` : ""}</td><td class="n">${e.saved ? fmt(e.price) : "—"}</td><td class="n">${e2.saved ? fmt(e2.price) : "—"}</td></tr>`; }).join("");
+    return `<details class="ph"><summary><b><i class="bdot" style="background:${bcol(p.brand)}"></i>${esc(p.name)}${p.provisional ? '<span class="tag est">Est.</span>' : ""}</b><span class="num">from ${fmt(vs[0].price)}${best < vs[0].price ? ` · <span class="save">${fmt(best)} with a bank card</span>` : ""}</span><span class="faint" style="font-size:12.5px">${vs.length} variant${vs.length === 1 ? "" : "s"} · ${offs.length} offer${offs.length === 1 ? "" : "s"}${r ? " · score " + r.total.toFixed(1) : ""}</span></summary>
+      <div class="inner"><table><thead><tr><th>Variant</th><th>Lowest listed</th><th>With bank card</th><th>Bank + exchange</th></tr></thead><tbody>${vRows}</tbody></table>
+      <div style="margin-top:12px"><button type="button" class="btn sm" data-open="${p.id}">Stores, offers and evidence ${ICON("arrow")}</button></div></div></details>`;
+  }).join("") + (DATA.phones.some(p => !p.prices.IN && p.not_sold_note) ? `<div class="card-head" style="padding-bottom:10px;border-top:1px solid var(--line)"><h2>Not sold in India</h2></div>` + DATA.phones.filter(p => !p.prices.IN && p.not_sold_note).map(p => `<details class="ph"><summary><b>${esc(p.name)}</b><span class="faint" style="font-size:12.5px">Camera ${p.grades.camera.toFixed(1)} · Display ${p.grades.display.toFixed(1)} · Performance ${p.grades.cpu.toFixed(1)}</span><span></span></summary><div class="inner hint">${esc(p.not_sold_note.IN)}</div></details>`).join("") : "");
 }
 
 /* ---------- render + routing ---------- */
@@ -1192,11 +1334,13 @@ function render(){
   document.querySelectorAll("[data-region]").forEach(b => b.setAttribute("aria-pressed", b.dataset.region === state.region));
   document.querySelectorAll("nav a[data-view]").forEach(a => { if (a.dataset.view === state.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + state.view));
-  $("tagline").textContent = IN() ? "India" : "United States";
   if (state.view !== "compare") document.title = "Phone Index · " + (IN() ? "India" : "US");
-  $("h-lb").textContent = IN() ? "Best phones in India, ranked for you" : "Best phones in the US (launch prices)";
+  const nPh = DATA.phones.filter(p => p.prices[state.region]).length;
+  const upd = new Date(DATA.meta.updated).toLocaleDateString("en-IN", { day:"numeric", month:"long", year:"numeric" });
+  $("eyebrow").textContent = `${nPh} phones · prices checked ${upd}`;
+  $("h-lb").textContent = IN() ? "Which phone is worth your money?" : "Which phone is worth your money? (US)";
   $("m-base").textContent = formatPrice(DATA.meta.regions[state.region].price_full_credit_at, state.region, DATA);
-  $("foot").innerHTML = `Phone Index ${esc(DATA.meta.version)} · ${DATA.phones.filter(p => p.prices[state.region]).length} phones · prices checked ${esc(DATA.meta.updated)} · scores are opinions backed by the evidence shown · <a href="https://github.com/sohitqwer-del/phone-index">Open source on GitHub</a>`;
+  $("foot").innerHTML = `<span>Phone Index ${esc(DATA.meta.version)} · Scores are opinions backed by the evidence shown on each phone.</span><a href="https://github.com/sohitqwer-del/phone-index">Open source on GitHub</a>`;
   if (state.view === "leaderboard") leaderboard();
   if (state.view === "charts") charts();
   if (state.view === "compare") compareView();
@@ -1209,6 +1353,7 @@ const VIEWS = ["leaderboard","charts","compare","offers","method"];
 function route(){
   const h = decodeURIComponent(location.hash.slice(1)), [view, arg] = h.split("=");
   if (view === "phone") { if (byId[arg]) openDrawer(arg, true); return; }
+  if (view === "lb-card") return;
   if (state.drawer) closeDrawer(true);
   if (view === "compare" && arg) state.compare = arg.split(",").filter((id, i, a) => byId[id] && a.indexOf(id) === i).slice(0, 4);
   const next = VIEWS.includes(view) ? view : "leaderboard";
@@ -1219,13 +1364,16 @@ function route(){
 window.addEventListener("hashchange", route);
 
 /* ---------- events ---------- */
-for (const b of brands) { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" value="${esc(b)}"> ${esc(b)}`; $("brand-grid").appendChild(l); }
+for (const b of brands) { const l = document.createElement("label"); l.className = "check"; l.innerHTML = `<input type="checkbox" value="${esc(b)}"><span style="display:flex;align-items:center;gap:7px"><i class="bdot" style="background:${bcol(b)}"></i>${esc(b)}</span>`; $("brand-grid").appendChild(l); }
 $("brand-grid").addEventListener("change", e => { const v = e.target.value; state.hidden = e.target.checked ? state.hidden.filter(x => x !== v) : state.hidden.concat(v); state.shown = LB_STEP; render(); });
 $("br-all").addEventListener("click", () => { state.hidden = []; render(); });
 $("br-none").addEventListener("click", () => { state.hidden = brands.slice(); render(); });
-$("b-brands").addEventListener("click", e => { e.stopPropagation(); const p = $("brands-panel"), on = !p.classList.contains("open"); p.classList.toggle("open", on); e.currentTarget.setAttribute("aria-expanded", on); });
-document.addEventListener("click", e => { if (!e.target.closest(".pop")) { $("brands-panel").classList.remove("open"); $("b-brands").setAttribute("aria-expanded", "false"); } });
-$("b-tune").addEventListener("click", e => { const on = !$("tune").classList.contains("open"); $("tune").classList.toggle("open", on); e.currentTarget.setAttribute("aria-expanded", on); e.currentTarget.textContent = on ? "Fine-tune ▴" : "Fine-tune ▾"; });
+function togglePop(btn, panel){ const on = !panel.classList.contains("open"); document.querySelectorAll(".pop-panel.open").forEach(p => p.classList.remove("open")); document.querySelectorAll(".pop>.btn").forEach(b => b.setAttribute("aria-expanded", "false")); panel.classList.toggle("open", on); btn.setAttribute("aria-expanded", on); }
+$("b-offers").addEventListener("click", e => { e.stopPropagation(); togglePop(e.currentTarget, $("offers-pop")); });
+$("b-more-f").addEventListener("click", e => { e.stopPropagation(); togglePop(e.currentTarget, $("more-pop")); });
+document.addEventListener("click", e => { if (!e.target.closest(".pop")) { document.querySelectorAll(".pop-panel.open").forEach(p => p.classList.remove("open")); document.querySelectorAll(".pop>.btn").forEach(b => b.setAttribute("aria-expanded", "false")); } });
+function setTune(on){ $("tune").classList.toggle("open", on); $("b-tune").setAttribute("aria-expanded", on); }
+$("b-tune").addEventListener("click", () => setTune(!$("tune").classList.contains("open")));
 $("b-filters").addEventListener("click", () => { $("filters").classList.add("open"); $("backdrop").classList.add("on"); document.body.classList.add("lock"); $("b-filters").setAttribute("aria-expanded", "true"); });
 function closeFilters(){ $("filters").classList.remove("open"); if (!state.drawer && !$("finder").classList.contains("on")) { $("backdrop").classList.remove("on"); document.body.classList.remove("lock"); } $("b-filters").setAttribute("aria-expanded", "false"); }
 for (const k of CATEGORIES) $("w-" + k).addEventListener("input", e => { state.weights[k] = +e.target.value; render(); });
@@ -1234,11 +1382,13 @@ document.querySelectorAll("[data-region]").forEach(b => b.addEventListener("clic
 $("o-bank").addEventListener("change", e => { state.bank = e.target.checked; render(); });
 $("o-exch").addEventListener("change", e => { state.exch = e.target.checked; render(); });
 $("f-student").addEventListener("change", e => { state.student = e.target.checked; render(); });
+$("f-budget").addEventListener("change", e => { state.bracket = +e.target.value; state.shown = LB_STEP; render(); });
 $("f-storage").addEventListener("change", e => { state.storage = +e.target.value; state.pick = {}; render(); });
 $("f-stock").addEventListener("change", e => { state.inStock = e.target.checked; render(); });
 $("f-est").addEventListener("change", e => { state.hideEst = e.target.checked; render(); });
 let qt; $("q").addEventListener("input", e => { state.q = e.target.value; state.shown = LB_STEP; clearTimeout(qt); qt = setTimeout(render, 150); });
 $("b-more").addEventListener("click", () => { state.shown += LB_STEP; leaderboard(); syncTray(); });
+$("idx-all").addEventListener("click", e => { e.preventDefault(); $("lb-card").scrollIntoView({ behavior:"smooth", block:"start" }); });
 function resetFilters(keepQ){ Object.assign(state, { bracket:0, bank:false, exch:false, student:false, storage:0, pick:{}, hidden:[], inStock:false, hideEst:false, shown:LB_STEP, bestFor:"overall" }); if (!keepQ) state.q = ""; render(); }
 document.addEventListener("change", e => { if (e.target.id === "diff-only") { state.diffOnly = e.target.checked; compareView(); save(); } });
 document.addEventListener("click", e => {
@@ -1256,7 +1406,8 @@ document.addEventListener("click", e => {
   else if (d.clear) { const k = d.clear; if (k === "q") state.q = ""; else if (k === "bracket") state.bracket = 0; else if (k === "storage") { state.storage = 0; state.pick = {}; } else if (k === "hidden") state.hidden = []; else state[k] = false; render(); }
   else if (d.dym) { state.q = d.dym; $("q").value = d.dym; render(); }
   else if (d.preset) { const p = PRESETS[d.preset]; state.weights = { ...p.w }; if (p.sizePref) state.sizePref = p.sizePref; render(); }
-  else if (d.bracket != null) { state.bracket = +d.bracket; state.shown = LB_STEP; render(); }
+  else if (d.openTune != null) setTune(true);
+  else if (d.itab) { state.itab = d.itab; leaderboard(); syncTray(); }
   else if (d.bestfor) { state.bestFor = d.bestfor; sort = { key:null, dir:-1 }; state.shown = LB_STEP; leaderboard(); syncTray(); }
   else if (d.sort) { const k = d.sort; sort = { key:k, dir: sort.key === k ? -sort.dir : (k === "name" || k === "price" ? 1 : -1) }; leaderboard(); syncTray(); }
   else if (d.dcmp) { toggleCompare(d.dcmp); }
@@ -1271,14 +1422,12 @@ document.addEventListener("click", e => {
   else if (t.id === "cmp-clear") { setCompare([]); }
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if ($("finder").classList.contains("on")) closeFinder(); else if ($("filters").classList.contains("open")) closeFilters(); else if (state.drawer) closeDrawer(); }
+  if (e.key === "Escape") { if ($("finder").classList.contains("on")) closeFinder(); else if ($("filters").classList.contains("open")) closeFilters(); else if (state.drawer) closeDrawer(); else document.querySelectorAll(".pop-panel.open").forEach(p => p.classList.remove("open")); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("tr[data-open]")) { e.preventDefault(); openDrawer(e.target.dataset.open); }
 });
-$("lb").addEventListener("mouseover", e => { const tr = e.target.closest("tr[data-open]"); if (tr) highlight(tr.dataset.open, true); });
-$("lb").addEventListener("mouseout", e => { const tr = e.target.closest("tr[data-open]"); if (tr) highlight(tr.dataset.open, false); });
 $("backdrop").addEventListener("click", () => { if ($("finder").classList.contains("on")) closeFinder(); else if ($("filters").classList.contains("open")) closeFilters(); else closeDrawer(); });
 window.addEventListener("popstate", () => { if (state.drawer && !location.hash.startsWith("#phone=")) closeDrawer(true); });
-let rt, lastW = window.innerWidth; window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (state.view === "charts") charts(); if (state.view === "leaderboard") heroChart(rows()); if (state.view === "compare") compareView(); }, 150); });
+let rt, lastW = window.innerWidth; window.addEventListener("resize", () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (state.view === "charts") charts(); if (state.view === "leaderboard" && state.itab === "scatter") heroChart(rows()); if (state.view === "compare") compareView(); }, 150); });
 if (location.hash.startsWith("#phone=")) { const id = decodeURIComponent(location.hash.slice(7)); history.replaceState(null, "", "#leaderboard"); render(); if (byId[id]) openDrawer(id); }
 else route();
 })();
