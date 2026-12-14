@@ -89,7 +89,7 @@ export function effectivePrice(price, offers, { offerMode = "listed", student = 
   let best = { price, saved: 0, applied: [] };
   const consider = (base, applied) => {
     const pay = base - applied.reduce((s, a) => s + a.value, 0);
-    if (pay < best.price) best = { price: pay, saved: price - pay, applied: applied.map(a => ({ ...a, base })) };
+    if (pay < best.price) best = { price: pay, saved: price - pay, applied: applied.map(a => ({ ...a, base })), store: applied[0] && (applied[0].offer.store_site || applied[0].offer.site) };
   };
   const list = offers || [];
   const stores = [...new Set(list.map(o => storeKey(o.site)))];
@@ -99,10 +99,11 @@ export function effectivePrice(price, offers, { offerMode = "listed", student = 
       const site = (here[0] || {}).site;
       const base = priceAt(variant, site, price);
       const top = types => { let t = null; for (const o of here) if (types.includes(o.type)) { const v = offerValue(o, base, variant); if (v > 0 && (!t || v > t.value)) t = { offer: o, value: v }; } return t; };
-      const b = top(["bank", "coupon"]);
-      const coupon = b && b.offer.type === "coupon" ? null : top(["coupon"]);
+      const useBank = offerMode === "bank" || offerMode === "bank_exchange";
+      const b = useBank ? top(["bank", "coupon"]) : null;
+      const coupon = !useBank || (b && b.offer.type === "coupon") ? null : top(["coupon"]);
       const parts = [b, coupon].filter(Boolean);
-      if (offerMode === "bank_exchange") {
+      if (offerMode === "bank_exchange" || offerMode === "exchange") {
         const e = top(["exchange"]);
         if (e) {
           if (b && (b.offer.stacks === false || e.offer.stacks === false)) { if (e.value > b.value) parts[0] = e; }
@@ -118,12 +119,12 @@ export function effectivePrice(price, offers, { offerMode = "listed", student = 
       if (v > 0) consider(base, [{ offer: o, value: v }]);
     }
   }
-  return { price: Math.round(best.price), saved: Math.round(best.saved), applied: best.applied };
+  return { price: Math.round(best.price), saved: Math.round(best.saved), applied: best.applied, store: best.store || null };
 }
 
 // Rank every phone that has a price in `region`. Optionally add deal scenarios
 // as extra rows (flagged with `scenario`).
-export function rank(data, { region = "IN", weights, maxPrice = Infinity, includeOutOfStock = true, includeScenarios = false, excludeBrands = [], storage = 0, pick = {}, offerMode = "listed", student = false, sizePref = null } = {}) {
+export function rank(data, { region = "IN", weights, maxPrice = Infinity, minPrice = 0, includeOutOfStock = true, includeScenarios = false, excludeBrands = [], storage = 0, pick = {}, offerMode = "listed", student = false, sizePref = null } = {}) {
   const r = data.meta.regions[region];
   if (!r) throw new Error(`Unknown region: ${region}`);
   const w = { size: 0, ...(weights || data.meta.default_weights) };
@@ -136,11 +137,19 @@ export function rank(data, { region = "IN", weights, maxPrice = Infinity, includ
     if (variant && (includeOutOfStock || pr.status !== "out_of_stock")) {
       const offers = (ph.offers && ph.offers[region]) || [];
       const eff = effectivePrice(variant.price, offers, { offerMode, student, variant });
-      if (eff.price <= maxPrice) rows.push(makeRow(ph, eff.price, pr, null, r, w, { variant, listed: variant.price, saved: eff.saved, applied: eff.applied, sizePref }));
+      // Buy link: the store whose offer produced this price, else the cheapest listing.
+      let buySite = null, buyUrl = null;
+      if (eff.store) {
+        const k = storeKey(eff.store);
+        const l = storeKey(variant.site) === k ? { site: variant.site, url: variant.url } : (variant.listed || []).find(l => storeKey(l.site) === k);
+        buySite = l ? l.site : eff.store;
+        buyUrl = (l && l.url) || (eff.applied[0] && eff.applied[0].offer.url) || null;
+      }
+      if (eff.price <= maxPrice && eff.price >= minPrice) rows.push(makeRow(ph, eff.price, pr, null, r, w, { variant, listed: variant.price, saved: eff.saved, applied: eff.applied, sizePref, buySite, buyUrl }));
     }
     if (includeScenarios && ph.scenarios) {
       for (const s of ph.scenarios) {
-        if (s.region === region && s.price <= maxPrice) rows.push(makeRow(ph, s.price, pr, s, r, w, { variant: s.storage_gb ? { storage_gb: s.storage_gb, ram_gb: s.ram_gb || null } : null, listed: s.price, saved: 0, applied: [], sizePref }));
+        if (s.region === region && s.price <= maxPrice && s.price >= minPrice) rows.push(makeRow(ph, s.price, pr, s, r, w, { variant: s.storage_gb ? { storage_gb: s.storage_gb, ram_gb: s.ram_gb || null } : null, listed: s.price, saved: 0, applied: [], sizePref }));
       }
     }
   }
@@ -175,8 +184,8 @@ export function makeRow(ph, price, listing, scenario, r, w, x = {}) {
     compact: !!ph.compact,
     scenario: scenario ? scenario.label : null,
     note: (scenario && scenario.note) || (listing && listing.note) || ph.provisional_note || null,
-    source: (scenario && scenario.source) || (x.variant && x.variant.url) || (listing && listing.source) || null,
-    site: (x.variant && x.variant.site) || null,
+    source: (scenario && scenario.source) || x.buyUrl || (x.variant && x.variant.url) || (listing && listing.source) || null,
+    site: x.buySite || (x.variant && x.variant.site) || null,
   };
 }
 

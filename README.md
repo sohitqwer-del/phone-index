@@ -9,14 +9,17 @@ and the lab figures behind every grade.
 ## What you get
 
 - **Ranking** of 115 phones sold new in India in 2026, from ₹16,000 budget phones to ₹1.9 lakh flagships and foldables. Phones not sold in India (such as the Sony Xperia 1 VIII) are listed with grades but not ranked.
-- **Your preferences.** Weight camera, display, performance, price and **screen size fit** (pick your preferred size, e.g. 6.3″). Presets: Balanced, Camera first, Gaming, Value, Compact.
-- **Compare** up to 4 phones side by side: verdict, radar chart, winner in every row, prices, offers, lab evidence and hardware. The link is shareable (`#compare=galaxy-s25-ultra,oneplus-15`).
-- **Phone panel.** Click any phone for its score breakdown, variants, store prices, offers and sources.
-- **Filters.** Search, budget, brands, storage, price mode, student offers and stock.
-- **Score vs price scatter** with an **efficient-frontier line** (no cheaper phone scores higher) and a **best-value zone**. Switch the vertical axis between Index, Camera, Performance and Display.
-- **Camera vs performance** scatter, with dot size showing price.
+- **Find my phone.** Four questions (budget after offers, storage, what matters most, which offers you can use) give a live top 3 with a reason for each.
+- **Your preferences.** One-tap presets (Balanced, Camera, Gaming, Value, Compact) and a Fine-tune panel to weight camera, display, performance, price and **screen size fit**. A bar under the title always shows the weights in use.
+- **Best for tabs.** Re-sort the ranking by Overall, Best camera, Fastest, Best display, Best value or Compact.
+- **Search that forgives typos and voice input.** "galxy s25", "onepls 15", "pixle", "iphone eighteen pro" and "galaxy s twenty five" all find the right phone, with a "did you mean" suggestion.
+- **Budget brackets** (under ₹25k up to over ₹1.2 lakh) on the price you actually pay, and **Offers I can use** checkboxes: bank card, old phone to exchange, student ID. Active filters show as chips you can remove one by one. On phones, filters open in a bottom sheet.
+- **Compare** up to 4 phones: verdict, "reasons to pick each" with the size of every advantage, category winner badges, radar chart, and a full table with ✓ for the winner and ≈ for ties. "Differences only" hides identical rows. Suggestions (similar price, better camera, same brand), a copy-link button and a shareable URL (`#compare=galaxy-s25-ultra,oneplus-15`).
+- **Phone panel** (`#phone=<id>`, Back closes it): score breakdown, variant picker, a **where to buy** table with each store's price, best offer and final price, how old the prices are, every offer with its conditions, lab evidence and sources. The Buy button opens the store whose offer gives the best price.
+- **Charts:** score, camera, performance and display each plotted against price, with linked highlighting and an **efficient-frontier line** (no cheaper phone scores higher), plus camera vs performance.
+- **Mobile layout** with a bottom tab bar, 44 px touch targets and 16 px inputs.
 - **Every variant.** Each phone lists its RAM and storage options with the lowest price found on Amazon, Flipkart, Croma, the brand store and others. Score the cheapest variant, set a minimum storage (256 GB, 512 GB, 1 TB), or pick a variant for one phone.
-- **Offers.** Score by listed price, after the best bank-card offer, or after bank card plus exchange bonus. Turn on student offers. Every card, exchange and student offer is listed with its conditions and source.
+- **Offers.** Score by listed price, after a bank-card offer, after an exchange bonus, or both. Turn on student offers. Every card, exchange and student offer is listed with its conditions and source.
 - **Shop quotes and claims.** See how a shop quote or a claimed launch price would change a phone's rank.
 - **Evidence table** with lab camera scores, measured brightness, Geekbench 6 results, stock status and source links.
 - **India ₹ and US $ views.** Brands not sold in the US drop out of the US view.
